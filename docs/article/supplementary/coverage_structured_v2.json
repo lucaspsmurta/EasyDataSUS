@@ -1,0 +1,3650 @@
+{
+  "constructed_on": "2026-11-22",
+  "scope": "Retrospective descriptive mapping, not a prespecified coverage target or independent validation. Class counts overlap and include repeated tasks. No claim of statistical sufficiency.",
+  "classification_rules": {
+    "record_count": "\\bcount(?:If)?\\s*\\(",
+    "distinct_entities": "\\buniqExact\\s*\\(|\\bSELECT\\s+DISTINCT\\b",
+    "capacity_sums": "\\bsum\\s*\\(",
+    "grouping": "\\bGROUP\\s+BY\\b",
+    "conditional_count": "\\bcountIf\\s*\\(",
+    "ratio_or_percentage": "Analytical ratios/percentages: Q5,6,11,36,38,39,40,43,48,52,58,67. Excludes age conversion in Q42 and median arithmetic in Q68.",
+    "multibase_join": "\\bJOIN\\b",
+    "explicit_order": "\\bORDER\\s+BY\\b",
+    "calendar_grouping": "formatDateTime|toYear",
+    "latest_bed_period": "max\\s*\\(\\s*COMP\\s*\\)",
+    "age_bands": "multiIf",
+    "extreme_with_ties": "WHERE\\s+(?:\\w+\\.)?(?:total|percentual|n)\\s*=\\s*\\(SELECT\\s+(?:max|min)\\s*\\(",
+    "median_thresholds": "median_notifications"
+  },
+  "cases_per_class": {
+    "record_count": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "grouping": [
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      32,
+      33,
+      34,
+      40,
+      42,
+      49,
+      50,
+      53,
+      55,
+      56,
+      58,
+      59,
+      60,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "extreme_with_ties": [
+      2,
+      7,
+      8,
+      11,
+      12,
+      14,
+      18,
+      20,
+      21,
+      24,
+      27,
+      30,
+      33,
+      40,
+      42,
+      45,
+      49,
+      53,
+      55,
+      56,
+      58,
+      60,
+      65,
+      66
+    ],
+    "conditional_count": [
+      3,
+      4,
+      5,
+      6,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45
+    ],
+    "ratio_or_percentage": [
+      5,
+      6,
+      11,
+      36,
+      38,
+      39,
+      40,
+      43,
+      48,
+      52,
+      58,
+      67
+    ],
+    "age_bands": [
+      7,
+      9,
+      42
+    ],
+    "calendar_grouping": [
+      13,
+      14,
+      32
+    ],
+    "distinct_entities": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      35,
+      56,
+      61,
+      62,
+      67,
+      68
+    ],
+    "capacity_sums": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      60,
+      63,
+      64,
+      65,
+      66,
+      68
+    ],
+    "latest_bed_period": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      63,
+      64,
+      65,
+      66,
+      68
+    ],
+    "multibase_join": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "explicit_order": [
+      62
+    ],
+    "median_thresholds": [
+      68
+    ]
+  },
+  "counts": {
+    "record_count": 37,
+    "grouping": 42,
+    "extreme_with_ties": 24,
+    "conditional_count": 13,
+    "ratio_or_percentage": 12,
+    "age_bands": 3,
+    "calendar_grouping": 3,
+    "distinct_entities": 21,
+    "capacity_sums": 19,
+    "latest_bed_period": 20,
+    "multibase_join": 8,
+    "explicit_order": 1,
+    "median_thresholds": 1
+  },
+  "identical_reference_sql_groups": [
+    [
+      17,
+      26
+    ],
+    [
+      18,
+      27
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      63,
+      64
+    ]
+  ],
+  "case_count": 68,
+  "unique_reference_sql_count": 64,
+  "cases": [
+    {
+      "id": 1,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Quantas doses de vacina contra a COVID-19 foram registradas no conjunto de dados carregado?",
+      "executed_question": "Objetivo:\n- Contar os registros de aplicação de vacinas.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantos registros de aplicação existem no total?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar os registros de aplicação de vacinas."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantos registros de aplicação existem no total?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT count() AS total FROM vacinacao",
+      "classes": [
+        "record_count"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 2,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado apresentou o maior número de registros de primeira dose de COVID-19?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com mais registros de primeira dose.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre as UFs de residência com sigla não nula e diferente da string vazia, qual tem a maior contagem de registros cuja descrição de dose é exatamente '1ª Dose'?\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com mais registros de primeira dose."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre as UFs de residência com sigla não nula e diferente da string vazia, qual tem a maior contagem de registros cuja descrição de dose é exatamente '1ª Dose'?"
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT paciente_endereco_uf AS uf, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND vacina_descricao_dose = '1ª Dose' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 3,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Quantos registros de segunda dose contra a COVID-19 existem no conjunto de dados carregado?",
+      "executed_question": "Objetivo:\n- Contar os registros de segunda dose.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantos registros têm descrição de dose exatamente igual a '2ª Dose'?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar os registros de segunda dose."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantos registros têm descrição de dose exatamente igual a '2ª Dose'?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT countIf(vacina_descricao_dose = '2ª Dose') AS total FROM vacinacao",
+      "classes": [
+        "record_count",
+        "conditional_count"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 4,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a diferença entre registros de primeira dose e segunda dose por estado?",
+      "executed_question": "Objetivo:\n- Comparar as contagens de primeira e segunda dose por UF.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada UF de residência com sigla não nula e diferente da string vazia, calcule a contagem de registros de '1ª Dose' menos a contagem de '2ª Dose', usando essas descrições exatas.\n- Inclua todas as UFs presentes, mesmo quando uma ou ambas as contagens forem zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,diferenca.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Comparar as contagens de primeira e segunda dose por UF."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada UF de residência com sigla não nula e diferente da string vazia, calcule a contagem de registros de '1ª Dose' menos a contagem de '2ª Dose', usando essas descrições exatas.",
+          "Inclua todas as UFs presentes, mesmo quando uma ou ambas as contagens forem zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,diferenca.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT paciente_endereco_uf AS uf, toInt64(countIf(vacina_descricao_dose = '1ª Dose')) - toInt64(countIf(vacina_descricao_dose = '2ª Dose')) AS diferenca FROM vacinacao WHERE paciente_endereco_uf != '' GROUP BY uf",
+      "classes": [
+        "record_count",
+        "grouping",
+        "conditional_count"
+      ],
+      "output_columns": [
+        "uf",
+        "diferenca"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 5,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Quantos registros de doses de reforço existem em relação aos registros de primeira dose?",
+      "executed_question": "Objetivo:\n- Calcular a razão entre registros de reforço e primeira dose.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a razão entre a contagem de registros cuja descrição da dose contém 'reforço', sem distinguir maiúsculas de minúsculas, e a contagem com descrição exatamente '1ª Dose'?\n- Retorne razão, não percentual, com pelo menos seis casas decimais; retorne nulo se o denominador for zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: razao.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Calcular a razão entre registros de reforço e primeira dose."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a razão entre a contagem de registros cuja descrição da dose contém 'reforço', sem distinguir maiúsculas de minúsculas, e a contagem com descrição exatamente '1ª Dose'?",
+          "Retorne razão, não percentual, com pelo menos seis casas decimais; retorne nulo se o denominador for zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: razao.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT countIf(positionCaseInsensitiveUTF8(ifNull(vacina_descricao_dose,''), 'reforço') > 0) / nullIf(countIf(vacina_descricao_dose = '1ª Dose'),0) AS razao FROM vacinacao",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "razao"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 1e-06
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 6,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual é o percentual de mulheres em relação a homens na campanha de vacinação?",
+      "executed_question": "Objetivo:\n- Calcular a distribuição percentual dos registros entre as categorias F e M.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é o percentual de registros com paciente_enumSexoBiologico igual a F e igual a M?\n- Use como denominador somente a soma dos registros F e M, excluindo outras categorias.\n- Retorne as duas categorias; se o denominador for zero, seus percentuais devem ser nulos.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: sexo,percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Calcular a distribuição percentual dos registros entre as categorias F e M."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é o percentual de registros com paciente_enumSexoBiologico igual a F e igual a M?",
+          "Use como denominador somente a soma dos registros F e M, excluindo outras categorias.",
+          "Retorne as duas categorias; se o denominador for zero, seus percentuais devem ser nulos."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: sexo,percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT 'F' AS sexo, 100.0 * countIf(paciente_enumSexoBiologico = 'F') / nullIf(countIf(paciente_enumSexoBiologico IN ('F','M')),0) AS percentual FROM vacinacao UNION ALL SELECT 'M' AS sexo, 100.0 * countIf(paciente_enumSexoBiologico = 'M') / nullIf(countIf(paciente_enumSexoBiologico IN ('F','M')),0) AS percentual FROM vacinacao",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "sexo",
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 7,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual faixa etária teve menor número de registros de vacinação?",
+      "executed_question": "Objetivo:\n- Identificar a faixa etária com menos registros de vacinação.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre as faixas de idade 0 a 18, 19 a 59 e 60 anos ou mais presentes nos registros, qual tem a menor contagem?\n- Use paciente_idade em anos e exclua idades nulas ou negativas.\n\nFiltros e informações ausentes:\n- Não inclua faixas sem registros; use os rótulos 0-18, 19-59 e 60+.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: faixa,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar a faixa etária com menos registros de vacinação."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre as faixas de idade 0 a 18, 19 a 59 e 60 anos ou mais presentes nos registros, qual tem a menor contagem?",
+          "Use paciente_idade em anos e exclua idades nulas ou negativas."
+        ],
+        "Filtros e informações ausentes": [
+          "Não inclua faixas sem registros; use os rótulos 0-18, 19-59 e 60+."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: faixa,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT multiIf(paciente_idade < 0, 'ignorada', paciente_idade <= 18, '0-18', paciente_idade <= 59, '19-59', '60+') AS faixa, count() AS total FROM vacinacao WHERE paciente_idade >= 0 GROUP BY faixa) SELECT faixa,total FROM grouped WHERE total = (SELECT min(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "age_bands",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "faixa",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 8,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Quais municípios apresentam maior número de registros de vacinação contra a COVID-19?",
+      "executed_question": "Objetivo:\n- Identificar os municípios com mais registros de vacinação, acompanhados da UF.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quais combinações de UF e código IBGE de residência têm a maior contagem de registros?\n\nFiltros e informações ausentes:\n- Exclua UF ou código municipal nulo ou igual à string vazia; identifique o município pelo código acompanhado da UF.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,municipio,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os municípios com mais registros de vacinação, acompanhados da UF."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quais combinações de UF e código IBGE de residência têm a maior contagem de registros?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua UF ou código municipal nulo ou igual à string vazia; identifique o município pelo código acompanhado da UF."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,municipio,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT paciente_endereco_uf AS uf, paciente_endereco_coIbgeMunicipio AS municipio, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND notEmpty(ifNull(paciente_endereco_coIbgeMunicipio,'')) GROUP BY uf,municipio) SELECT uf,municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 9,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de vacinados por faixa etária e estado (análise de duas dimensões)?",
+      "executed_question": "Objetivo:\n- Contar registros de vacinação por UF e faixa etária.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem por UF de residência e faixa etária de 0 a 18, 19 a 59 e 60 anos ou mais?\n- Use paciente_idade em anos; exclua idades nulas ou negativas e UFs nulas ou iguais à string vazia.\n- Inclua todos os grupos presentes e use os rótulos 0-18, 19-59 e 60+.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,faixa,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar registros de vacinação por UF e faixa etária."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem por UF de residência e faixa etária de 0 a 18, 19 a 59 e 60 anos ou mais?",
+          "Use paciente_idade em anos; exclua idades nulas ou negativas e UFs nulas ou iguais à string vazia.",
+          "Inclua todos os grupos presentes e use os rótulos 0-18, 19-59 e 60+."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,faixa,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT paciente_endereco_uf AS uf, multiIf(paciente_idade < 0, 'ignorada', paciente_idade <= 18, '0-18', paciente_idade <= 59, '19-59', '60+') AS faixa, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND paciente_idade >= 0 GROUP BY uf,faixa",
+      "classes": [
+        "record_count",
+        "grouping",
+        "age_bands"
+      ],
+      "output_columns": [
+        "uf",
+        "faixa",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 10,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de doses registradas por sistema de origem dos dados?",
+      "executed_question": "Objetivo:\n- Contar registros por sistema de origem.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de registros por sistema_origem?\n- Retorne todos os grupos, incluindo valores nulos como um grupo nulo e strings vazias como um grupo separado.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: sistema_origem,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar registros por sistema de origem."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de registros por sistema_origem?",
+          "Retorne todos os grupos, incluindo valores nulos como um grupo nulo e strings vazias como um grupo separado."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: sistema_origem,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT sistema_origem, count() AS total FROM vacinacao GROUP BY sistema_origem",
+      "classes": [
+        "record_count",
+        "grouping"
+      ],
+      "output_columns": [
+        "sistema_origem",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 11,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual vacina foi mais utilizada na campanha (em % de doses totais)?",
+      "executed_question": "Objetivo:\n- Identificar a vacina mais registrada e seu percentual sobre o total.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual vacina_nome não nulo e diferente da string vazia tem a maior contagem de registros, e qual é o percentual desse grupo sobre todas as linhas da base, incluindo no denominador aquelas sem nome de vacina?\n- Retorne o nome da vacina e o percentual.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: vacina,percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar a vacina mais registrada e seu percentual sobre o total."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual vacina_nome não nulo e diferente da string vazia tem a maior contagem de registros, e qual é o percentual desse grupo sobre todas as linhas da base, incluindo no denominador aquelas sem nome de vacina?",
+          "Retorne o nome da vacina e o percentual."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: vacina,percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT vacina_nome AS vacina, 100.0 * count() / nullIf((SELECT count() FROM vacinacao),0) AS percentual FROM vacinacao WHERE notEmpty(ifNull(vacina_nome,'')) GROUP BY vacina) SELECT vacina,percentual FROM grouped WHERE percentual = (SELECT max(percentual) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "extreme_with_ties",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "vacina",
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 12,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual fabricante aparece com maior número de registros de doses aplicadas?",
+      "executed_question": "Objetivo:\n- Identificar os fabricantes com mais registros de vacinação.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual fabricante tem a maior contagem de registros?\n- Agrupe por vacina_fabricante_nome, excluindo valores nulos e iguais à string vazia; preserve os demais nomes como estão armazenados.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: fabricante,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os fabricantes com mais registros de vacinação."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual fabricante tem a maior contagem de registros?",
+          "Agrupe por vacina_fabricante_nome, excluindo valores nulos e iguais à string vazia; preserve os demais nomes como estão armazenados."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: fabricante,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT vacina_fabricante_nome AS fabricante, count() AS total FROM vacinacao WHERE notEmpty(ifNull(vacina_fabricante_nome,'')) GROUP BY fabricante) SELECT fabricante,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "fabricante",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 13,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a evolução temporal de doses aplicadas por mês (tendência da campanha)?",
+      "executed_question": "Objetivo:\n- Contar registros por ano e mês de aplicação.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem por ano e mês da data de aplicação vacina_dataAplicacao?\n\nFiltros e informações ausentes:\n- Exclua datas nulas, inclua todos os meses presentes e identifique cada mês no formato AAAA-MM.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: mes,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar registros por ano e mês de aplicação."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem por ano e mês da data de aplicação vacina_dataAplicacao?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua datas nulas, inclua todos os meses presentes e identifique cada mês no formato AAAA-MM."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: mes,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT formatDateTime(vacina_dataAplicacao,'%Y-%m') AS mes, count() AS total FROM vacinacao WHERE vacina_dataAplicacao IS NOT NULL GROUP BY mes",
+      "classes": [
+        "record_count",
+        "grouping",
+        "calendar_grouping"
+      ],
+      "output_columns": [
+        "mes",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Informação principal correta com diferenças"
+    },
+    {
+      "id": 14,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado teve o maior pico de vacinação em um único mês?",
+      "executed_question": "Objetivo:\n- Identificar as combinações de UF e mês com mais registros de vacinação.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual combinação de UF de residência e ano/mês de aplicação tem a maior contagem de registros?\n\nFiltros e informações ausentes:\n- Exclua UFs nulas ou iguais à string vazia e datas de aplicação nulas.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Identifique o mês no formato AAAA-MM.\n- Retorne somente estas colunas, nesta ordem: uf,mes,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as combinações de UF e mês com mais registros de vacinação."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual combinação de UF de residência e ano/mês de aplicação tem a maior contagem de registros?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua UFs nulas ou iguais à string vazia e datas de aplicação nulas."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Identifique o mês no formato AAAA-MM.",
+          "Retorne somente estas colunas, nesta ordem: uf,mes,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT paciente_endereco_uf AS uf, formatDateTime(vacina_dataAplicacao,'%Y-%m') AS mes, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND vacina_dataAplicacao IS NOT NULL GROUP BY uf,mes) SELECT uf,mes,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "calendar_grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "mes",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 15,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "original_question": "Quantos registros existem para cada tipo de dose de reforço (Reforço 1, Reforço 2, etc.)?",
+      "executed_question": "Objetivo:\n- Contar registros por descrição de dose de reforço.\n\nEscopo e população:\n- Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local.\n\nUnidade de contagem:\n- Conte registros de aplicação, não pessoas distintas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem por descrição de dose que contenha 'reforço', sem distinguir maiúsculas de minúsculas na seleção?\n- Preserve a descrição original no agrupamento e retorne todos os grupos encontrados.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: dose,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar registros por descrição de dose de reforço."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros da base de vacinação contra COVID-19 carregada, sem recorte adicional de data ou local."
+        ],
+        "Unidade de contagem": [
+          "Conte registros de aplicação, não pessoas distintas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem por descrição de dose que contenha 'reforço', sem distinguir maiúsculas de minúsculas na seleção?",
+          "Preserve a descrição original no agrupamento e retorne todos os grupos encontrados."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: dose,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT vacina_descricao_dose AS dose, count() AS total FROM vacinacao WHERE positionCaseInsensitiveUTF8(ifNull(vacina_descricao_dose,''), 'reforço') > 0 GROUP BY dose",
+      "classes": [
+        "record_count",
+        "grouping"
+      ],
+      "output_columns": [
+        "dose",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 16,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Quantas Unidades Básicas de Saúde (UBS) estão ativas no Brasil?",
+      "executed_question": "Objetivo:\n- Contar UBS distintas no cadastro.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas UBS distintas existem nesse cadastro?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS distintas no cadastro."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas UBS distintas existem nesse cadastro?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0",
+      "classes": [
+        "distinct_entities"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 17,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de UBS por estado?",
+      "executed_question": "Objetivo:\n- Contar UBS por código de UF.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de UBS por código de UF?\n\nFiltros e informações ausentes:\n- Exclua código de UF nulo ou cuja representação textual seja vazia e inclua todos os códigos presentes, sem convertê-los em siglas.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS por código de UF."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de UBS por código de UF?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua código de UF nulo ou cuja representação textual seja vazia e inclua todos os códigos presentes, sem convertê-los em siglas."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf",
+      "classes": [
+        "distinct_entities",
+        "grouping"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Incorreto"
+    },
+    {
+      "id": 18,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado tem o maior número absoluto de UBS cadastradas?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com mais UBS.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual código de UF tem a maior contagem de UBS?\n\nFiltros e informações ausentes:\n- Exclua código de UF nulo ou cuja representação textual seja vazia; retorne o código, sem convertê-lo em sigla.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com mais UBS."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual código de UF tem a maior contagem de UBS?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua código de UF nulo ou cuja representação textual seja vazia; retorne o código, sem convertê-lo em sigla."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 19,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Em quantos municípios há pelo menos uma UBS cadastrada?",
+      "executed_question": "Objetivo:\n- Contar municípios com UBS cadastradas.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantos códigos IBGE de município distintos e positivos possuem pelo menos uma UBS com CNES positivo?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar municípios com UBS cadastradas."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantos códigos IBGE de município distintos e positivos possuem pelo menos uma UBS com CNES positivo?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uniqExact(ibge) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0",
+      "classes": [
+        "distinct_entities"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 20,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Quais municípios possuem o maior número de UBS cadastradas?",
+      "executed_question": "Objetivo:\n- Identificar os municípios com mais UBS.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre os municípios com código IBGE positivo e pelo menos uma UBS com CNES positivo, quais têm a maior contagem de UBS?\n- Identifique cada município pelo código IBGE.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os municípios com mais UBS."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre os municípios com código IBGE positivo e pelo menos uma UBS com CNES positivo, quais têm a maior contagem de UBS?",
+          "Identifique cada município pelo código IBGE."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 21,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual município tem o maior número de UBS cadastradas no recorte carregado?",
+      "executed_question": "Objetivo:\n- Identificar os municípios com mais UBS.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre os municípios com código IBGE positivo e pelo menos uma UBS com CNES positivo, quais têm a maior contagem de UBS?\n- Identifique cada município pelo código IBGE.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os municípios com mais UBS."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre os municípios com código IBGE positivo e pelo menos uma UBS com CNES positivo, quais têm a maior contagem de UBS?",
+          "Identifique cada município pelo código IBGE."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 22,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual é o padrão de distribuição de UBS nos municípios da região Nordeste?",
+      "executed_question": "Objetivo:\n- Contar UBS por município nos estados do Nordeste especificados.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de UBS por código IBGE positivo de município nas UFs de códigos 21, 22, 23, 24, 25, 26, 27, 28 e 29, correspondentes ao Nordeste?\n- Inclua todos os municípios encontrados nesse recorte.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS por município nos estados do Nordeste especificados."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de UBS por código IBGE positivo de município nas UFs de códigos 21, 22, 23, 24, 25, 26, 27, 28 e 29, correspondentes ao Nordeste?",
+          "Inclua todos os municípios encontrados nesse recorte."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 AND uf IN ('21','22','23','24','25','26','27','28','29') GROUP BY municipio",
+      "classes": [
+        "distinct_entities",
+        "grouping"
+      ],
+      "output_columns": [
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 23,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Quantas UBS possuem informações completas de localização (latitude/longitude)?",
+      "executed_question": "Objetivo:\n- Contar UBS com coordenadas que atendem aos critérios de preenchimento.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas UBS têm pelo menos um registro com latitude diferente de zero e entre -90 e 90, e longitude diferente de zero e entre -180 e 180, incluindo os limites?\n- As duas condições devem ocorrer na mesma linha; essa regra é um critério operacional de preenchimento, não validação da localização real.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS com coordenadas que atendem aos critérios de preenchimento."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas UBS têm pelo menos um registro com latitude diferente de zero e entre -90 e 90, e longitude diferente de zero e entre -180 e 180, incluindo os limites?",
+          "As duas condições devem ocorrer na mesma linha; essa regra é um critério operacional de preenchimento, não validação da localização real."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND latitude != 0 AND longitude != 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180",
+      "classes": [
+        "distinct_entities"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 24,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Quais municípios possuem maior número de UBS com coordenadas geográficas registradas?",
+      "executed_question": "Objetivo:\n- Identificar os municípios com mais UBS que atendem aos critérios de coordenadas.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n- Considere somente municípios com UBS que atendam ao filtro.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quais municípios de código IBGE positivo têm a maior contagem de UBS com pelo menos uma linha contendo latitude diferente de zero e entre -90 e 90 e longitude diferente de zero e entre -180 e 180, incluindo os limites?\n- As condições devem ocorrer na mesma linha.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os municípios com mais UBS que atendem aos critérios de coordenadas."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.",
+          "Considere somente municípios com UBS que atendam ao filtro."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quais municípios de código IBGE positivo têm a maior contagem de UBS com pelo menos uma linha contendo latitude diferente de zero e entre -90 e 90 e longitude diferente de zero e entre -180 e 180, incluindo os limites?",
+          "As condições devem ocorrer na mesma linha."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 AND latitude != 0 AND longitude != 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 25,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de UBS por bairro no conjunto de dados carregado?",
+      "executed_question": "Objetivo:\n- Contar UBS por UF, município e bairro.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de UBS por código de UF, código IBGE municipal e bairro?\n- Preserve o nome original do bairro no agrupamento; não una bairros homônimos de municípios diferentes.\n- Retorne todos os grupos presentes.\n\nFiltros e informações ausentes:\n- Exclua UF nula ou cuja representação textual seja vazia, município não positivo e bairro nulo ou vazio após remover espaços nas extremidades.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,municipio,bairro,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS por UF, município e bairro."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de UBS por código de UF, código IBGE municipal e bairro?",
+          "Preserve o nome original do bairro no agrupamento; não una bairros homônimos de municípios diferentes.",
+          "Retorne todos os grupos presentes."
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua UF nula ou cuja representação textual seja vazia, município não positivo e bairro nulo ou vazio após remover espaços nas extremidades."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,municipio,bairro,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uf, ibge AS municipio, bairro, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' AND ibge > 0 AND trimBoth(bairro) != '' GROUP BY uf,municipio,bairro",
+      "classes": [
+        "distinct_entities",
+        "grouping"
+      ],
+      "output_columns": [
+        "uf",
+        "municipio",
+        "bairro",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 26,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de UBS por código de UF?",
+      "executed_question": "Objetivo:\n- Contar UBS por código de UF.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de UBS por código de UF?\n\nFiltros e informações ausentes:\n- Exclua código de UF nulo ou cuja representação textual seja vazia e inclua todos os códigos presentes, sem convertê-los em siglas.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS por código de UF."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de UBS por código de UF?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua código de UF nulo ou cuja representação textual seja vazia e inclua todos os códigos presentes, sem convertê-los em siglas."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf",
+      "classes": [
+        "distinct_entities",
+        "grouping"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Incorreto"
+    },
+    {
+      "id": 27,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual código de UF concentra o maior número de UBS cadastradas?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com mais UBS.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual código de UF tem a maior contagem de UBS?\n\nFiltros e informações ausentes:\n- Exclua código de UF nulo ou cuja representação textual seja vazia; retorne o código, sem convertê-lo em sigla.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com mais UBS."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual código de UF tem a maior contagem de UBS?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua código de UF nulo ou cuja representação textual seja vazia; retorne o código, sem convertê-lo em sigla."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 28,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Quantas UBS possuem logradouro e bairro registrados?",
+      "executed_question": "Objetivo:\n- Contar UBS com logradouro e bairro preenchidos.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas UBS têm pelo menos uma linha com logradouro e bairro ambos não nulos e não vazios após remover espaços nas extremidades?\n- As duas condições devem ocorrer na mesma linha.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS com logradouro e bairro preenchidos."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas UBS têm pelo menos uma linha com logradouro e bairro ambos não nulos e não vazios após remover espaços nas extremidades?",
+          "As duas condições devem ocorrer na mesma linha."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND trimBoth(logradouro) != '' AND trimBoth(bairro) != ''",
+      "classes": [
+        "distinct_entities"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 29,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de UBS por bairro no município com código IBGE 355030?",
+      "executed_question": "Objetivo:\n- Contar UBS por bairro no município especificado.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de UBS por bairro no município cujo código IBGE armazenado é 355030?\n- Preserve os bairros como armazenados e inclua todos os grupos, inclusive bairro vazio ou nulo, se presentes.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: bairro,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar UBS por bairro no município especificado."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de UBS por bairro no município cujo código IBGE armazenado é 355030?",
+          "Preserve os bairros como armazenados e inclua todos os grupos, inclusive bairro vazio ou nulo, se presentes."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: bairro,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT bairro, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge = 355030 GROUP BY bairro",
+      "classes": [
+        "distinct_entities",
+        "grouping"
+      ],
+      "output_columns": [
+        "bairro",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 30,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "original_question": "Quais municípios possuem menor número de UBS cadastradas entre os municípios presentes na base?",
+      "executed_question": "Objetivo:\n- Identificar os municípios cadastrados com menos UBS.\n\nEscopo e população:\n- Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional.\n\nUnidade de contagem:\n- Conte UBS por CNES distinto e positivo.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre os municípios de código IBGE positivo com pelo menos uma UBS de CNES positivo, quais têm a menor contagem de UBS?\n\nFiltros e informações ausentes:\n- Não inclua municípios ausentes do cadastro nem atribua zero a eles.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os municípios cadastrados com menos UBS."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS carregado, sem inferir situação ativa ou cobertura nacional."
+        ],
+        "Unidade de contagem": [
+          "Conte UBS por CNES distinto e positivo."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre os municípios de código IBGE positivo com pelo menos uma UBS de CNES positivo, quais têm a menor contagem de UBS?"
+        ],
+        "Filtros e informações ausentes": [
+          "Não inclua municípios ausentes do cadastro nem atribua zero a eles."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT min(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 31,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Quantos casos de SRAG foram notificados no período analisado?",
+      "executed_question": "Objetivo:\n- Contar notificações de SRAG.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas linhas de notificações existem no total?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar notificações de SRAG."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas linhas de notificações existem no total?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT count() AS total FROM srag",
+      "classes": [
+        "record_count"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 32,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a evolução semanal de notificações de SRAG?",
+      "executed_question": "Objetivo:\n- Contar notificações por ano e semana de notificação.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem por ano da data de notificação dt_notific e valor da semana sem_not?\n- Use sem_not como armazenada, sem recalcular a semana; retorne todos os grupos presentes.\n\nFiltros e informações ausentes:\n- Exclua dt_notific nula ou igual a '1970-01-01'.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: ano,semana,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar notificações por ano e semana de notificação."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem por ano da data de notificação dt_notific e valor da semana sem_not?",
+          "Use sem_not como armazenada, sem recalcular a semana; retorne todos os grupos presentes."
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua dt_notific nula ou igual a '1970-01-01'."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: ano,semana,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT toYear(dt_notific) AS ano, sem_not AS semana, count() AS total FROM srag WHERE dt_notific != toDate('1970-01-01') GROUP BY ano,semana",
+      "classes": [
+        "record_count",
+        "grouping",
+        "calendar_grouping"
+      ],
+      "output_columns": [
+        "ano",
+        "semana",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "normalization": "year"
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Incorreto"
+    },
+    {
+      "id": 33,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado apresentou o maior número de casos de SRAG no período?",
+      "executed_question": "Objetivo:\n- Identificar as UFs de notificação com mais registros de SRAG.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual UF de notificação, identificada por sg_uf_not não nula e diferente da string vazia, tem a maior contagem de linhas?\n- Não use a UF de residência.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs de notificação com mais registros de SRAG."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual UF de notificação, identificada por sg_uf_not não nula e diferente da string vazia, tem a maior contagem de linhas?",
+          "Não use a UF de residência."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT sg_uf_not AS uf, count() AS total FROM srag WHERE sg_uf_not != '' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 34,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de notificações de SRAG por estado?",
+      "executed_question": "Objetivo:\n- Contar notificações de SRAG por UF de notificação.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a contagem de linhas por UF de notificação sg_uf_not?\n\nFiltros e informações ausentes:\n- Exclua UF nula ou igual à string vazia, retorne todas as UFs presentes e não use a UF de residência.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar notificações de SRAG por UF de notificação."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a contagem de linhas por UF de notificação sg_uf_not?"
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua UF nula ou igual à string vazia, retorne todas as UFs presentes e não use a UF de residência."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT sg_uf_not AS uf, count() AS total FROM srag WHERE sg_uf_not != '' GROUP BY uf",
+      "classes": [
+        "record_count",
+        "grouping"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 35,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Em quantos municípios foram registrados casos de SRAG?",
+      "executed_question": "Objetivo:\n- Contar municípios de notificação presentes na base SRAG.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantos códigos de município de notificação co_mun_not distintos e positivos aparecem na base?\n- Não conte municípios de residência.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar municípios de notificação presentes na base SRAG."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantos códigos de município de notificação co_mun_not distintos e positivos aparecem na base?",
+          "Não conte municípios de residência."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT uniqExact(co_mun_not) AS total FROM srag WHERE co_mun_not > 0",
+      "classes": [
+        "distinct_entities"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 36,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a taxa de hospitalização entre os casos notificados de SRAG?",
+      "executed_question": "Objetivo:\n- Calcular o percentual de notificações com hospitalização indicada.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é o percentual de linhas com hospital = 1 sobre todas as linhas?\n- Multiplique a razão por 100 e retorne nulo se não houver linhas.\n\nFiltros e informações ausentes:\n- Mantenha registros com hospital nulo ou desconhecido no denominador.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Calcular o percentual de notificações com hospitalização indicada."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é o percentual de linhas com hospital = 1 sobre todas as linhas?",
+          "Multiplique a razão por 100 e retorne nulo se não houver linhas."
+        ],
+        "Filtros e informações ausentes": [
+          "Mantenha registros com hospital nulo ou desconhecido no denominador."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT 100.0 * countIf(hospital = 1) / nullIf(count(),0) AS percentual FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 37,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Quantos casos evoluíram para morte?",
+      "executed_question": "Objetivo:\n- Contar notificações com o código de evolução especificado.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas linhas têm evolucao = 2?\n- Conte somente esse código, sem inferir desfechos para valores ausentes ou diferentes.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar notificações com o código de evolução especificado."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas linhas têm evolucao = 2?",
+          "Conte somente esse código, sem inferir desfechos para valores ausentes ou diferentes."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT countIf(evolucao = 2) AS total FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Informação principal correta com diferenças"
+    },
+    {
+      "id": 38,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a taxa de mortalidade entre os casos hospitalizados?",
+      "executed_question": "Objetivo:\n- Calcular o percentual do código de evolução especificado entre notificações com hospitalização.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre as linhas com hospital = 1, qual é o percentual que também tem evolucao = 2?\n- O denominador inclui todas as linhas com hospital = 1, inclusive evolução nula ou desconhecida.\n- Multiplique a razão por 100 e retorne nulo se o denominador for zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Calcular o percentual do código de evolução especificado entre notificações com hospitalização."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre as linhas com hospital = 1, qual é o percentual que também tem evolucao = 2?",
+          "O denominador inclui todas as linhas com hospital = 1, inclusive evolução nula ou desconhecida.",
+          "Multiplique a razão por 100 e retorne nulo se o denominador for zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT 100.0 * countIf(evolucao = 2 AND hospital = 1) / nullIf(countIf(hospital = 1),0) AS percentual FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 39,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a taxa de internação em UTI entre todos os casos?",
+      "executed_question": "Objetivo:\n- Calcular o percentual de notificações com UTI indicada.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é o percentual de linhas com uti = 1 sobre todas as linhas?\n- Multiplique a razão por 100 e retorne nulo se não houver linhas.\n\nFiltros e informações ausentes:\n- Mantenha uti nula ou desconhecida no denominador.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Calcular o percentual de notificações com UTI indicada."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é o percentual de linhas com uti = 1 sobre todas as linhas?",
+          "Multiplique a razão por 100 e retorne nulo se não houver linhas."
+        ],
+        "Filtros e informações ausentes": [
+          "Mantenha uti nula ou desconhecida no denominador."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT 100.0 * countIf(uti = 1) / nullIf(count(),0) AS percentual FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 40,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado teve a maior taxa de mortalidade (por casos)?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com maior percentual do código de evolução especificado.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual UF de notificação sg_uf_not não nula e diferente da string vazia tem o maior percentual de linhas com evolucao = 2?\n- Use todas as linhas de cada UF no respectivo denominador, inclusive evolução nula ou desconhecida, e multiplique a razão por 100.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com maior percentual do código de evolução especificado."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual UF de notificação sg_uf_not não nula e diferente da string vazia tem o maior percentual de linhas com evolucao = 2?",
+          "Use todas as linhas de cada UF no respectivo denominador, inclusive evolução nula ou desconhecida, e multiplique a razão por 100."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT sg_uf_not AS uf, 100.0 * countIf(evolucao = 2) / count() AS percentual FROM srag WHERE sg_uf_not != '' GROUP BY uf) SELECT uf,percentual FROM grouped WHERE percentual = (SELECT max(percentual) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "conditional_count",
+        "extreme_with_ties",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "uf",
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 41,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de sintomas primários entre os casos (febre, tosse, dispneia, etc)?",
+      "executed_question": "Objetivo:\n- Contar separadamente as notificações com cada sintoma especificado.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas linhas têm valor 1 em cada indicador febre, tosse, garganta, dispneia, diarreia e vomito?\n- Conte cada indicador separadamente; uma mesma linha pode contribuir para vários indicadores.\n- Retorne uma única linha com as seis contagens.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: febre,tosse,garganta,dispneia,diarreia,vomito.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar separadamente as notificações com cada sintoma especificado."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas linhas têm valor 1 em cada indicador febre, tosse, garganta, dispneia, diarreia e vomito?",
+          "Conte cada indicador separadamente; uma mesma linha pode contribuir para vários indicadores.",
+          "Retorne uma única linha com as seis contagens."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: febre,tosse,garganta,dispneia,diarreia,vomito.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT countIf(febre = 1) AS febre, countIf(tosse = 1) AS tosse, countIf(garganta = 1) AS garganta, countIf(dispneia = 1) AS dispneia, countIf(diarreia = 1) AS diarreia, countIf(vomito = 1) AS vomito FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count"
+      ],
+      "output_columns": [
+        "febre",
+        "tosse",
+        "garganta",
+        "dispneia",
+        "diarreia",
+        "vomito"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Incorreto"
+    },
+    {
+      "id": 42,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a faixa etária mais acometida por SRAG no período?",
+      "executed_question": "Objetivo:\n- Identificar a faixa etária com mais notificações de SRAG.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual faixa etária presente tem a maior contagem de linhas: 0-18, 19-59 ou 60+?\n- Para este teste, use nu_idade_n como magnitude e tp_idade 1=dias, 2=meses e 3=anos.\n- Converta dias dividindo por 365.25 e meses por 12; anos permanecem iguais.\n- Classifique nos intervalos [0,19), [19,60) e [60,infinito), com rótulos '0-18', '19-59' e '60+'.\n\nFiltros e informações ausentes:\n- Exclua magnitudes nulas ou negativas e unidades diferentes de 1, 2 ou 3.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: faixa,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- Trata-se de conversão operacional aproximada.",
+      "specification": {
+        "Objetivo": [
+          "Identificar a faixa etária com mais notificações de SRAG."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual faixa etária presente tem a maior contagem de linhas: 0-18, 19-59 ou 60+?",
+          "Para este teste, use nu_idade_n como magnitude e tp_idade 1=dias, 2=meses e 3=anos.",
+          "Converta dias dividindo por 365.25 e meses por 12; anos permanecem iguais.",
+          "Classifique nos intervalos [0,19), [19,60) e [60,infinito), com rótulos '0-18', '19-59' e '60+'."
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua magnitudes nulas ou negativas e unidades diferentes de 1, 2 ou 3."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: faixa,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "Trata-se de conversão operacional aproximada."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT multiIf((multiIf(tp_idade = 1, nu_idade_n / 365.25, tp_idade = 2, nu_idade_n / 12.0, toFloat64(nu_idade_n))) < 19, '0-18', (multiIf(tp_idade = 1, nu_idade_n / 365.25, tp_idade = 2, nu_idade_n / 12.0, toFloat64(nu_idade_n))) < 60, '19-59', '60+') AS faixa, count() AS total FROM srag WHERE tp_idade IN (1,2,3) AND nu_idade_n IS NOT NULL AND nu_idade_n >= 0 GROUP BY faixa) SELECT faixa,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "grouping",
+        "age_bands",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "faixa",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "incorrect",
+      "manual_global": "Incorreto"
+    },
+    {
+      "id": 43,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a proporção de casos com comorbidades (diabetes, asma, cardiopatia, etc) entre os notificados?",
+      "executed_question": "Objetivo:\n- Calcular o percentual de notificações com pelo menos um dos fatores especificados.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é o percentual de linhas com pelo menos um dos indicadores cardiopati, hematologi, hepatica, asma, diabetes, neurologic, pneumopati, imunodepre, renal ou obesidade igual a 1?\n- Conte cada linha uma vez no numerador e use todas as linhas no denominador, inclusive valores nulos ou desconhecidos.\n- Multiplique a razão por 100 e retorne nulo se não houver linhas.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: percentual.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Calcular o percentual de notificações com pelo menos um dos fatores especificados."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é o percentual de linhas com pelo menos um dos indicadores cardiopati, hematologi, hepatica, asma, diabetes, neurologic, pneumopati, imunodepre, renal ou obesidade igual a 1?",
+          "Conte cada linha uma vez no numerador e use todas as linhas no denominador, inclusive valores nulos ou desconhecidos.",
+          "Multiplique a razão por 100 e retorne nulo se não houver linhas."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: percentual.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT 100.0 * countIf(cardiopati = 1 OR hematologi = 1 OR hepatica = 1 OR asma = 1 OR diabetes = 1 OR neurologic = 1 OR pneumopati = 1 OR imunodepre = 1 OR renal = 1 OR obesidade = 1) / nullIf(count(),0) AS percentual FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 44,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Quantos casos tiveram confirmação laboratorial (PCR positivo)?",
+      "executed_question": "Objetivo:\n- Contar notificações positivas em pelo menos um dos dois indicadores especificados.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantas linhas têm pcr_sars2 = 1 ou pos_pcrflu = 1?\n- Conte uma linha apenas uma vez, mesmo quando os dois indicadores forem iguais a 1.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar notificações positivas em pelo menos um dos dois indicadores especificados."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantas linhas têm pcr_sars2 = 1 ou pos_pcrflu = 1?",
+          "Conte uma linha apenas uma vez, mesmo quando os dois indicadores forem iguais a 1."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT countIf(pcr_sars2 = 1 OR pos_pcrflu = 1) AS total FROM srag",
+      "classes": [
+        "record_count",
+        "conditional_count"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 45,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "original_question": "Qual agente etiológico foi mais frequentemente identificado (SARS-CoV-2, Influenza, VSR, etc)?",
+      "executed_question": "Objetivo:\n- Identificar o indicador laboratorial com mais notificações positivas.\n\nEscopo e população:\n- Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final.\n\nUnidade de contagem:\n- Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios.\n\nMedidas, agrupamentos e regras de cálculo:\n- Entre pcr_sars2, pos_pcrflu e pcr_vsr, qual indicador tem a maior contagem de linhas com valor 1?\n- Compare os três indicadores, inclusive os que tenham contagem zero; uma linha pode contribuir para mais de um indicador.\n- Retorne o nome do indicador e sua contagem.\n\nSeleção e ordenação:\n- Inclua todos os indicadores empatados na maior contagem. Os três indicadores são sempre elegíveis; se a base estiver vazia ou todas as contagens forem zero, retorne os três indicadores, cada um com total zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: agente,total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Identificar o indicador laboratorial com mais notificações positivas."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas da base SRAG carregada, em todo o período disponível, sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Cada linha conta como uma notificação, sem deduplicação de pessoas ou episódios."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Entre pcr_sars2, pos_pcrflu e pcr_vsr, qual indicador tem a maior contagem de linhas com valor 1?",
+          "Compare os três indicadores, inclusive os que tenham contagem zero; uma linha pode contribuir para mais de um indicador.",
+          "Retorne o nome do indicador e sua contagem."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os indicadores empatados na maior contagem. Os três indicadores são sempre elegíveis; se a base estiver vazia ou todas as contagens forem zero, retorne os três indicadores, cada um com total zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: agente,total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT 'pcr_sars2' AS agente, countIf(pcr_sars2 = 1) AS total FROM srag UNION ALL SELECT 'pos_pcrflu' AS agente, countIf(pos_pcrflu = 1) AS total FROM srag UNION ALL SELECT 'pcr_vsr' AS agente, countIf(pcr_vsr = 1) AS total FROM srag) SELECT agente,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "record_count",
+        "conditional_count",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "agente",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "normalization": "casefold"
+          }
+        }
+      },
+      "automatic_status": "incorrect",
+      "manual_global": "Informação principal correta com diferenças"
+    },
+    {
+      "id": 46,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Quantos leitos totais de internação estão disponíveis no Brasil?",
+      "executed_question": "Objetivo:\n- Somar leitos existentes.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a soma de LEITOS_EXISTENTES em todas as linhas dessa competência?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar leitos existentes."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a soma de LEITOS_EXISTENTES em todas as linhas dessa competência?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 47,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Quantos desses são leitos SUS?",
+      "executed_question": "Objetivo:\n- Somar leitos destinados ao SUS.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a soma de LEITOS_SUS em todas as linhas dessa competência?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar leitos destinados ao SUS."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a soma de LEITOS_SUS em todas as linhas dessa competência?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT sum(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 48,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a proporção de leitos SUS em relação ao total (% de cobertura pública)?",
+      "executed_question": "Objetivo:\n- Calcular o percentual de leitos SUS sobre os leitos existentes.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é o percentual da soma de LEITOS_SUS sobre a soma de LEITOS_EXISTENTES nessa competência?\n- Divida as somas, multiplique por 100 e retorne nulo se o denominador for zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: percentual.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Calcular o percentual de leitos SUS sobre os leitos existentes."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é o percentual da soma de LEITOS_SUS sobre a soma de LEITOS_EXISTENTES nessa competência?",
+          "Divida as somas, multiplique por 100 e retorne nulo se o denominador for zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: percentual.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT 100.0 * sum(LEITOS_SUS) / nullIf(sum(LEITOS_EXISTENTES),0) AS percentual FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 49,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado possui maior capacidade absoluta de leitos?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com mais leitos existentes.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n- Considere todas as UFs presentes nessa competência, inclusive aquelas com soma zero.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual UF não nula e diferente da string vazia tem a maior soma de LEITOS_EXISTENTES?\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com mais leitos existentes."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.",
+          "Considere todas as UFs presentes nessa competência, inclusive aquelas com soma zero."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual UF não nula e diferente da string vazia tem a maior soma de LEITOS_EXISTENTES?"
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 50,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a quantidade de leitos existentes por estado na competência mais recente?",
+      "executed_question": "Objetivo:\n- Somar leitos existentes por UF.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a soma de LEITOS_EXISTENTES por UF não nula e diferente da string vazia?\n- Inclua todas as UFs presentes nessa competência, inclusive aquelas com soma zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar leitos existentes por UF."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a soma de LEITOS_EXISTENTES por UF não nula e diferente da string vazia?",
+          "Inclua todas as UFs presentes nessa competência, inclusive aquelas com soma zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT UF AS uf, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 51,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Quantos leitos de UTI estão disponíveis no Brasil no total?",
+      "executed_question": "Objetivo:\n- Somar leitos de UTI existentes.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a soma de UTI_TOTAL_EXIST em todas as linhas dessa competência?\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar leitos de UTI existentes."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a soma de UTI_TOTAL_EXIST em todas as linhas dessa competência?"
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT sum(UTI_TOTAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 52,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a proporção de leitos de UTI em relação aos leitos totais?",
+      "executed_question": "Objetivo:\n- Calcular o percentual de UTI sobre os leitos existentes.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é o percentual da soma de UTI_TOTAL_EXIST sobre a soma de LEITOS_EXISTENTES nessa competência?\n- Divida as somas, multiplique por 100 e retorne nulo se o denominador for zero.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: percentual.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Calcular o percentual de UTI sobre os leitos existentes."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é o percentual da soma de UTI_TOTAL_EXIST sobre a soma de LEITOS_EXISTENTES nessa competência?",
+          "Divida as somas, multiplique por 100 e retorne nulo se o denominador for zero."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: percentual.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT 100.0 * sum(UTI_TOTAL_EXIST) / nullIf(sum(LEITOS_EXISTENTES),0) AS percentual FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Informação principal correta com diferenças"
+    },
+    {
+      "id": 53,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual tipo de unidade (Hospital Geral, Pronto Socorro, etc) possui maior volume de leitos?",
+      "executed_question": "Objetivo:\n- Identificar os tipos de unidade com mais leitos existentes.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual categoria DS_TIPO_UNIDADE não nula e diferente da string vazia tem a maior soma de LEITOS_EXISTENTES?\n- Preserve a categoria como armazenada.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: tipo,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os tipos de unidade com mais leitos existentes."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual categoria DS_TIPO_UNIDADE não nula e diferente da string vazia tem a maior soma de LEITOS_EXISTENTES?",
+          "Preserve a categoria como armazenada."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: tipo,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT DS_TIPO_UNIDADE AS tipo, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND DS_TIPO_UNIDADE != '' GROUP BY tipo) SELECT tipo,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "tipo",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 54,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de especialidades de UTI (Adulto, Pediátrica, Neonatal, Coronariana, Queimados)?",
+      "executed_question": "Objetivo:\n- Somar separadamente as cinco modalidades de UTI especificadas.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quais são as somas de UTI_ADULTO_EXIST, UTI_PEDIATRICO_EXIST, UTI_NEONATAL_EXIST, UTI_CORONARIANA_EXIST e UTI_QUEIMADO_EXIST?\n- Retorne uma única linha, nessa ordem; não some competências diferentes.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: UTI_ADULTO_EXIST,UTI_PEDIATRICO_EXIST,UTI_NEONATAL_EXIST,UTI_CORONARIANA_EXIST,UTI_QUEIMADO_EXIST.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar separadamente as cinco modalidades de UTI especificadas."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quais são as somas de UTI_ADULTO_EXIST, UTI_PEDIATRICO_EXIST, UTI_NEONATAL_EXIST, UTI_CORONARIANA_EXIST e UTI_QUEIMADO_EXIST?",
+          "Retorne uma única linha, nessa ordem; não some competências diferentes."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: UTI_ADULTO_EXIST,UTI_PEDIATRICO_EXIST,UTI_NEONATAL_EXIST,UTI_CORONARIANA_EXIST,UTI_QUEIMADO_EXIST.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT sum(UTI_ADULTO_EXIST) AS UTI_ADULTO_EXIST, sum(UTI_PEDIATRICO_EXIST) AS UTI_PEDIATRICO_EXIST, sum(UTI_NEONATAL_EXIST) AS UTI_NEONATAL_EXIST, sum(UTI_CORONARIANA_EXIST) AS UTI_CORONARIANA_EXIST, sum(UTI_QUEIMADO_EXIST) AS UTI_QUEIMADO_EXIST FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "UTI_ADULTO_EXIST",
+        "UTI_PEDIATRICO_EXIST",
+        "UTI_NEONATAL_EXIST",
+        "UTI_CORONARIANA_EXIST",
+        "UTI_QUEIMADO_EXIST"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 55,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado tem a menor quantidade absoluta de leitos de UTI neonatal na competência mais recente?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com menos leitos de UTI neonatal.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual UF não nula e diferente da string vazia tem a menor soma de UTI_NEONATAL_EXIST?\n- Inclua UFs presentes com soma zero, mas não acrescente UFs ausentes dessa competência.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com menos leitos de UTI neonatal."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual UF não nula e diferente da string vazia tem a menor soma de UTI_NEONATAL_EXIST?",
+          "Inclua UFs presentes com soma zero, mas não acrescente UFs ausentes dessa competência."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, sum(UTI_NEONATAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF) SELECT uf,total FROM grouped WHERE total = (SELECT min(total) FROM grouped)",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 56,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual é o tipo de gestão predominante (Pública, Privada, Filantrópica) nas unidades de saúde?",
+      "executed_question": "Objetivo:\n- Identificar os códigos de gestão com mais estabelecimentos distintos.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual código TP_GESTAO não nulo e diferente da string vazia reúne a maior quantidade de CNES distintos não nulos e diferentes da string vazia?\n- Retorne o código de gestão, sem interpretá-lo como natureza jurídica pública, privada ou filantrópica.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: gestao,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os códigos de gestão com mais estabelecimentos distintos."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual código TP_GESTAO não nulo e diferente da string vazia reúne a maior quantidade de CNES distintos não nulos e diferentes da string vazia?",
+          "Retorne o código de gestão, sem interpretá-lo como natureza jurídica pública, privada ou filantrópica."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: gestao,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT TP_GESTAO AS gestao, uniqExact(CNES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND TP_GESTAO != '' AND CNES != '' GROUP BY gestao) SELECT gestao,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "distinct_entities",
+        "grouping",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "gestao",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 57,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Quantos leitos SUS existem em estabelecimentos da iniciativa privada (parcerias)?",
+      "executed_question": "Objetivo:\n- Somar leitos SUS nos códigos de natureza jurídica especificados.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual é a soma de LEITOS_SUS nas linhas em que NATUREZA_JURIDICA, após remover espaços nas extremidades, começa com '2' ou '3'?\n- Esse é um filtro por código; não substitua por TP_GESTAO nem infira classificação jurídica além dos códigos especificados.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar leitos SUS nos códigos de natureza jurídica especificados."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual é a soma de LEITOS_SUS nas linhas em que NATUREZA_JURIDICA, após remover espaços nas extremidades, começa com '2' ou '3'?",
+          "Esse é um filtro por código; não substitua por TP_GESTAO nem infira classificação jurídica além dos códigos especificados."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT sum(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND (startsWith(trimBoth(NATUREZA_JURIDICA),'2') OR startsWith(trimBoth(NATUREZA_JURIDICA),'3'))",
+      "classes": [
+        "capacity_sums",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 58,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual estado tem o maior percentual de leitos SUS em relação ao total (maior compromisso público)?",
+      "executed_question": "Objetivo:\n- Identificar as UFs com maior percentual de leitos SUS.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n- Considere somente UFs cuja soma de LEITOS_EXISTENTES seja positiva e multiplique a razão por 100.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual UF não nula e diferente da string vazia tem o maior percentual da soma de LEITOS_SUS sobre a soma de LEITOS_EXISTENTES?\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,percentual.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Identificar as UFs com maior percentual de leitos SUS."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.",
+          "Considere somente UFs cuja soma de LEITOS_EXISTENTES seja positiva e multiplique a razão por 100."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual UF não nula e diferente da string vazia tem o maior percentual da soma de LEITOS_SUS sobre a soma de LEITOS_EXISTENTES?"
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,percentual.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, 100.0 * sum(LEITOS_SUS) / sum(LEITOS_EXISTENTES) AS percentual FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF HAVING sum(LEITOS_EXISTENTES) > 0) SELECT uf,percentual FROM grouped WHERE percentual = (SELECT max(percentual) FROM grouped)",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period",
+        "extreme_with_ties",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "uf",
+        "percentual"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 59,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual é a distribuição de capacidade de leitos entre regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul)?",
+      "executed_question": "Objetivo:\n- Somar leitos existentes e SUS por região.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada REGIAO não nula e diferente da string vazia, quais são as somas de LEITOS_EXISTENTES e LEITOS_SUS?\n- Preserve os nomes das regiões e inclua todos os grupos presentes.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: regiao,existentes,sus.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Somar leitos existentes e SUS por região."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada REGIAO não nula e diferente da string vazia, quais são as somas de LEITOS_EXISTENTES e LEITOS_SUS?",
+          "Preserve os nomes das regiões e inclua todos os grupos presentes."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: regiao,existentes,sus.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "SELECT REGIAO AS regiao, sum(LEITOS_EXISTENTES) AS existentes, sum(LEITOS_SUS) AS sus FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND REGIAO != '' GROUP BY REGIAO",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "regiao",
+        "existentes",
+        "sus"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 60,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "original_question": "Qual município possui maior quantidade absoluta de leitos existentes na competência mais recente?",
+      "executed_question": "Objetivo:\n- Identificar os municípios com mais leitos existentes, acompanhados da UF.\n\nEscopo e população:\n- Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos.\n\nMedidas, agrupamentos e regras de cálculo:\n- Qual combinação de UF e código municipal CO_IBGE tem a maior soma de LEITOS_EXISTENTES?\n- Identifique o município pelo código acompanhado da UF.\n\nFiltros e informações ausentes:\n- Exclua UF ou código municipal nulo ou igual à string vazia.\n\nSeleção e ordenação:\n- Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,municipio,total.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- As quantidades representam leitos cadastrados, não vagas livres.",
+      "specification": {
+        "Objetivo": [
+          "Identificar os municípios com mais leitos existentes, acompanhados da UF."
+        ],
+        "Escopo e população": [
+          "Considere somente as linhas da base de leitos na maior competência COMP global disponível, a mesma para todos os grupos."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Qual combinação de UF e código municipal CO_IBGE tem a maior soma de LEITOS_EXISTENTES?",
+          "Identifique o município pelo código acompanhado da UF."
+        ],
+        "Filtros e informações ausentes": [
+          "Exclua UF ou código municipal nulo ou igual à string vazia."
+        ],
+        "Seleção e ordenação": [
+          "Inclua todos os grupos empatados no extremo solicitado; se não houver grupos elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,municipio,total.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "As quantidades representam leitos cadastrados, não vagas livres."
+        ]
+      },
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, CO_IBGE AS municipio, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' AND CO_IBGE != '' GROUP BY UF,CO_IBGE) SELECT uf,municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "classes": [
+        "capacity_sums",
+        "grouping",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "municipio",
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "incorrect",
+      "manual_global": "Informação principal correta com diferenças"
+    },
+    {
+      "id": 61,
+      "datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "original_question": "Em quantos municípios há notificações de SRAG e também UBS cadastradas?",
+      "executed_question": "Objetivo:\n- Contar municípios presentes nas bases de notificações SRAG e UBS.\n\nEscopo e população:\n- Considere todas as linhas de SRAG e o cadastro de UBS carregados, sem recorte temporal adicional e sem filtro de classificação final da SRAG.\n\nMedidas, agrupamentos e regras de cálculo:\n- Quantos códigos municipais positivos distintos aparecem simultaneamente em co_mun_not da SRAG e em ibge de UBS com CNES positivo?\n- Conte municípios, não notificações ou UBS; não use município de residência.\n\nIntegração entre bases:\n- Use a igualdade de códigos prevista no relacionamento cadastrado.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: total.\n- A ordem das linhas é livre.",
+      "specification": {
+        "Objetivo": [
+          "Contar municípios presentes nas bases de notificações SRAG e UBS."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas de SRAG e o cadastro de UBS carregados, sem recorte temporal adicional e sem filtro de classificação final da SRAG."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Quantos códigos municipais positivos distintos aparecem simultaneamente em co_mun_not da SRAG e em ibge de UBS com CNES positivo?",
+          "Conte municípios, não notificações ou UBS; não use município de residência."
+        ],
+        "Integração entre bases": [
+          "Use a igualdade de códigos prevista no relacionamento cadastrado."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: total.",
+          "A ordem das linhas é livre."
+        ]
+      },
+      "reference_sql": "SELECT count() AS total FROM (SELECT DISTINCT co_mun_not AS municipio FROM srag WHERE co_mun_not > 0) s INNER JOIN (SELECT DISTINCT ibge AS municipio FROM atencao_basica WHERE ibge > 0 AND cnes > 0) u ON s.municipio = u.municipio",
+      "classes": [
+        "record_count",
+        "distinct_entities",
+        "multibase_join"
+      ],
+      "output_columns": [
+        "total"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 62,
+      "datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "original_question": "Quais municípios possuem maior número de notificações de SRAG e quantas UBS existem em cada um?",
+      "executed_question": "Objetivo:\n- Comparar notificações de SRAG e UBS nos municípios comuns às duas bases.\n\nEscopo e população:\n- Considere todas as linhas de SRAG, sem filtro de classificação final, e o cadastro de UBS carregados, sem recorte temporal adicional.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada código municipal positivo presente tanto em co_mun_not da SRAG quanto em ibge de UBS com CNES positivo, retorne a contagem de linhas de notificações e a contagem de CNES distintos positivos.\n\nIntegração entre bases:\n- Agregue cada base antes de combinar pela igualdade dos códigos.\n\nSeleção e ordenação:\n- Liste todos os municípios comuns, sem top N; ordene por notificações decrescentes e código municipal crescente.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,notificacoes,ubs.",
+      "specification": {
+        "Objetivo": [
+          "Comparar notificações de SRAG e UBS nos municípios comuns às duas bases."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas de SRAG, sem filtro de classificação final, e o cadastro de UBS carregados, sem recorte temporal adicional."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada código municipal positivo presente tanto em co_mun_not da SRAG quanto em ibge de UBS com CNES positivo, retorne a contagem de linhas de notificações e a contagem de CNES distintos positivos."
+        ],
+        "Integração entre bases": [
+          "Agregue cada base antes de combinar pela igualdade dos códigos."
+        ],
+        "Seleção e ordenação": [
+          "Liste todos os municípios comuns, sem top N; ordene por notificações decrescentes e código municipal crescente."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,notificacoes,ubs."
+        ]
+      },
+      "reference_sql": "WITH s AS (SELECT co_mun_not AS municipio, count() AS notificacoes FROM srag WHERE co_mun_not > 0 GROUP BY municipio), u AS (SELECT ibge AS municipio, uniqExact(cnes) AS ubs FROM atencao_basica WHERE ibge > 0 AND cnes > 0 GROUP BY municipio) SELECT s.municipio, s.notificacoes, u.ubs FROM s INNER JOIN u ON s.municipio=u.municipio ORDER BY s.notificacoes DESC,s.municipio ASC",
+      "classes": [
+        "record_count",
+        "distinct_entities",
+        "grouping",
+        "multibase_join",
+        "explicit_order"
+      ],
+      "output_columns": [
+        "municipio",
+        "notificacoes",
+        "ubs"
+      ],
+      "comparison": {
+        "ordered": true,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 63,
+      "datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "original_question": "Quais estados possuem simultaneamente registros de vacinação contra a COVID-19 e leitos de UTI na competência mais recente, e quais são os respectivos totais?",
+      "executed_question": "Objetivo:\n- Comparar registros de vacinação e leitos de UTI nas UFs comuns.\n\nEscopo e população:\n- Considere todos os registros de vacinação carregados, agrupados por UF de residência, e as linhas de leitos da maior competência COMP global disponível.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada sigla de UF não nula e diferente da string vazia presente nas duas bases, retorne a contagem de registros de vacinação e a soma de UTI_TOTAL_EXIST.\n- Inclua somente UFs cuja soma de UTI seja positiva.\n\nIntegração entre bases:\n- Agregue as bases separadamente antes de combinar pela sigla de UF.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,doses,leitos.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- É uma comparação descritiva entre o acumulado de registros e o estoque cadastrado mais recente, não cobertura vacinal, ocupação ou comparação de períodos equivalentes.",
+      "specification": {
+        "Objetivo": [
+          "Comparar registros de vacinação e leitos de UTI nas UFs comuns."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros de vacinação carregados, agrupados por UF de residência, e as linhas de leitos da maior competência COMP global disponível."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada sigla de UF não nula e diferente da string vazia presente nas duas bases, retorne a contagem de registros de vacinação e a soma de UTI_TOTAL_EXIST.",
+          "Inclua somente UFs cuja soma de UTI seja positiva."
+        ],
+        "Integração entre bases": [
+          "Agregue as bases separadamente antes de combinar pela sigla de UF."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,doses,leitos.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "É uma comparação descritiva entre o acumulado de registros e o estoque cadastrado mais recente, não cobertura vacinal, ocupação ou comparação de períodos equivalentes."
+        ]
+      },
+      "reference_sql": "WITH v AS (SELECT paciente_endereco_uf AS uf, count() AS doses FROM vacinacao WHERE paciente_endereco_uf != '' GROUP BY uf), b AS (SELECT UF AS uf, sum(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF HAVING sum(UTI_TOTAL_EXIST)>0) SELECT v.uf,v.doses,b.leitos FROM v INNER JOIN b ON v.uf=b.uf",
+      "classes": [
+        "record_count",
+        "capacity_sums",
+        "grouping",
+        "multibase_join",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "uf",
+        "doses",
+        "leitos"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 64,
+      "datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "original_question": "Compare o número de doses registradas contra a COVID-19 com a quantidade de leitos de UTI por estado.",
+      "executed_question": "Objetivo:\n- Comparar registros de vacinação e leitos de UTI nas UFs comuns.\n\nEscopo e população:\n- Considere todos os registros de vacinação carregados, agrupados por UF de residência, e as linhas de leitos da maior competência COMP global disponível.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada sigla de UF não nula e diferente da string vazia presente nas duas bases, retorne a contagem de registros de vacinação e a soma de UTI_TOTAL_EXIST.\n- Inclua somente UFs cuja soma de UTI seja positiva.\n\nIntegração entre bases:\n- Agregue as bases separadamente antes de combinar pela sigla de UF.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,doses,leitos.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- É uma comparação descritiva entre o acumulado de registros e o estoque cadastrado mais recente, não cobertura vacinal, ocupação ou comparação de períodos equivalentes.",
+      "specification": {
+        "Objetivo": [
+          "Comparar registros de vacinação e leitos de UTI nas UFs comuns."
+        ],
+        "Escopo e população": [
+          "Considere todos os registros de vacinação carregados, agrupados por UF de residência, e as linhas de leitos da maior competência COMP global disponível."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada sigla de UF não nula e diferente da string vazia presente nas duas bases, retorne a contagem de registros de vacinação e a soma de UTI_TOTAL_EXIST.",
+          "Inclua somente UFs cuja soma de UTI seja positiva."
+        ],
+        "Integração entre bases": [
+          "Agregue as bases separadamente antes de combinar pela sigla de UF."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,doses,leitos.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "É uma comparação descritiva entre o acumulado de registros e o estoque cadastrado mais recente, não cobertura vacinal, ocupação ou comparação de períodos equivalentes."
+        ]
+      },
+      "reference_sql": "WITH v AS (SELECT paciente_endereco_uf AS uf, count() AS doses FROM vacinacao WHERE paciente_endereco_uf != '' GROUP BY uf), b AS (SELECT UF AS uf, sum(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF HAVING sum(UTI_TOTAL_EXIST)>0) SELECT v.uf,v.doses,b.leitos FROM v INNER JOIN b ON v.uf=b.uf",
+      "classes": [
+        "record_count",
+        "capacity_sums",
+        "grouping",
+        "multibase_join",
+        "latest_bed_period"
+      ],
+      "output_columns": [
+        "uf",
+        "doses",
+        "leitos"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 65,
+      "datasets": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "relationships": [
+        "srag_leitos_uf_notificacao"
+      ],
+      "original_question": "Qual é a quantidade de leitos de UTI SUS nos estados com maior número de notificações de SRAG?",
+      "executed_question": "Objetivo:\n- Consultar os leitos de UTI SUS dos estados com mais notificações de SRAG.\n\nEscopo e população:\n- Na base SRAG carregada, conte todas as linhas por UF de notificação sg_uf_not não nula e não vazia, em todo o período disponível e sem filtro de classificação final.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada uma, retorne a contagem de notificações e a soma de UTI_TOTAL_SUS na maior competência COMP global da base de leitos, identificando também essa competência.\n\nFiltros e informações ausentes:\n- Se uma UF selecionada não tiver registros de leitos nessa competência, mantenha a UF e indique ausência de informação, sem atribuir zero.\n\nIntegração entre bases:\n- Agregue as bases separadamente e combine pela sigla de UF usando correspondência validada.\n\nSeleção e ordenação:\n- Selecione somente as UFs com a contagem máxima global, incluindo todas as empatadas.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,notificacoes,uti_sus,competencia.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- A comparação é descritiva: acumulado de notificações versus estoque cadastrado recente, não vagas livres nem oferta na época das notificações.",
+      "specification": {
+        "Objetivo": [
+          "Consultar os leitos de UTI SUS dos estados com mais notificações de SRAG."
+        ],
+        "Escopo e população": [
+          "Na base SRAG carregada, conte todas as linhas por UF de notificação sg_uf_not não nula e não vazia, em todo o período disponível e sem filtro de classificação final."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada uma, retorne a contagem de notificações e a soma de UTI_TOTAL_SUS na maior competência COMP global da base de leitos, identificando também essa competência."
+        ],
+        "Filtros e informações ausentes": [
+          "Se uma UF selecionada não tiver registros de leitos nessa competência, mantenha a UF e indique ausência de informação, sem atribuir zero."
+        ],
+        "Integração entre bases": [
+          "Agregue as bases separadamente e combine pela sigla de UF usando correspondência validada."
+        ],
+        "Seleção e ordenação": [
+          "Selecione somente as UFs com a contagem máxima global, incluindo todas as empatadas."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,notificacoes,uti_sus,competencia.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "A comparação é descritiva: acumulado de notificações versus estoque cadastrado recente, não vagas livres nem oferta na época das notificações."
+        ]
+      },
+      "reference_sql": "WITH\ns AS (\n SELECT sg_uf_not AS uf_s, count() AS n\n FROM srag WHERE sg_uf_not IS NOT NULL AND sg_uf_not != '' \n GROUP BY sg_uf_not\n),\nl AS (\n SELECT UF AS uf_l, sum(UTI_TOTAL_SUS) AS beds, count(UTI_TOTAL_SUS) AS known, 1 AS present\n FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) GROUP BY UF\n)\nSELECT s.uf_s AS uf, s.n AS notificacoes,\n if(l.present = 1 AND l.known > 0, toNullable(l.beds), NULL) AS uti_sus,\n (SELECT max(COMP) FROM leitos) AS competencia\nFROM s LEFT JOIN l ON s.uf_s = l.uf_l\nWHERE s.n = (SELECT max(n) FROM s)",
+      "classes": [
+        "record_count",
+        "capacity_sums",
+        "grouping",
+        "multibase_join",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "notificacoes",
+        "uti_sus",
+        "competencia"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "correct",
+      "manual_global": "Correto"
+    },
+    {
+      "id": 66,
+      "datasets": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "relationships": [
+        "srag_leitos_uf_notificacao"
+      ],
+      "original_question": "Qual estado teve mais hospitalizações por SRAG e qual era sua quantidade de leitos existentes na competência mais recente?",
+      "executed_question": "Objetivo:\n- Consultar os leitos existentes dos estados com mais notificações com hospitalização.\n\nEscopo e população:\n- Na base SRAG carregada, conte as linhas com hospital = 1 por UF de notificação sg_uf_not não nula e não vazia, em todo o período disponível e sem filtro de classificação final.\n\nUnidade de contagem:\n- Essa contagem representa notificações com hospitalização indicada, não internações únicas.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada UF selecionada, retorne essa contagem, a soma de LEITOS_EXISTENTES na maior competência COMP global da base de leitos e a competência.\n\nIntegração entre bases:\n- Agregue antes de combinar por correspondência validada de sigla de UF; mantenha UFs sem dados de leitos com informação ausente, não zero.\n\nSeleção e ordenação:\n- Selecione somente as UFs com a maior contagem, incluindo todos os empates; se não houver linhas elegíveis, retorne lista vazia.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,notificacoes_hospitalizadas,leitos_existentes,competencia.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- Compare acumulado de notificações com estoque cadastrado recente, sem inferir capacidade disponível na data da hospitalização.",
+      "specification": {
+        "Objetivo": [
+          "Consultar os leitos existentes dos estados com mais notificações com hospitalização."
+        ],
+        "Escopo e população": [
+          "Na base SRAG carregada, conte as linhas com hospital = 1 por UF de notificação sg_uf_not não nula e não vazia, em todo o período disponível e sem filtro de classificação final."
+        ],
+        "Unidade de contagem": [
+          "Essa contagem representa notificações com hospitalização indicada, não internações únicas."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada UF selecionada, retorne essa contagem, a soma de LEITOS_EXISTENTES na maior competência COMP global da base de leitos e a competência."
+        ],
+        "Integração entre bases": [
+          "Agregue antes de combinar por correspondência validada de sigla de UF; mantenha UFs sem dados de leitos com informação ausente, não zero."
+        ],
+        "Seleção e ordenação": [
+          "Selecione somente as UFs com a maior contagem, incluindo todos os empates; se não houver linhas elegíveis, retorne lista vazia."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,notificacoes_hospitalizadas,leitos_existentes,competencia.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "Compare acumulado de notificações com estoque cadastrado recente, sem inferir capacidade disponível na data da hospitalização."
+        ]
+      },
+      "reference_sql": "WITH\ns AS (\n SELECT sg_uf_not AS uf_s, count() AS n\n FROM srag WHERE sg_uf_not IS NOT NULL AND sg_uf_not != '' AND hospital = 1\n GROUP BY sg_uf_not\n),\nl AS (\n SELECT UF AS uf_l, sum(LEITOS_EXISTENTES) AS beds, count(LEITOS_EXISTENTES) AS known, 1 AS present\n FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) GROUP BY UF\n)\nSELECT s.uf_s AS uf, s.n AS notificacoes_hospitalizadas,\n if(l.present = 1 AND l.known > 0, toNullable(l.beds), NULL) AS leitos_existentes,\n (SELECT max(COMP) FROM leitos) AS competencia\nFROM s LEFT JOIN l ON s.uf_s = l.uf_l\nWHERE s.n = (SELECT max(n) FROM s)",
+      "classes": [
+        "record_count",
+        "capacity_sums",
+        "grouping",
+        "multibase_join",
+        "latest_bed_period",
+        "extreme_with_ties"
+      ],
+      "output_columns": [
+        "uf",
+        "notificacoes_hospitalizadas",
+        "leitos_existentes",
+        "competencia"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "technical_failure",
+      "manual_global": "Falha técnica"
+    },
+    {
+      "id": 67,
+      "datasets": [
+        "atencao-basica",
+        "covid-19-vacinacao"
+      ],
+      "relationships": [
+        "vacinacao_ubs_uf_residencia"
+      ],
+      "original_question": "Qual é a relação entre quantidade de UBS e número de registros de vacinação contra a COVID-19 por estado?",
+      "executed_question": "Objetivo:\n- Comparar registros de vacinação e UBS por estado e calcular registros por UBS.\n\nEscopo e população:\n- Considere o cadastro de UBS e todos os registros de vacinação contra COVID-19 carregados, sem recorte temporal adicional.\n\nMedidas, agrupamentos e regras de cálculo:\n- Para cada UF comum às duas bases, conte CNES distintos positivos das UBS e registros de vacinação por UF de residência.\n- Retorne os dois totais e a razão registros de vacinação por UBS, com pelo menos seis casas decimais; considere somente UFs com pelo menos uma UBS.\n\nIntegração entre bases:\n- Use correspondência validada entre o código de UF das UBS e a sigla de UF da vacinação; exclua UFs não identificáveis.\n- Agregue antes de combinar.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: uf,ubs,registros_vacinacao,registros_por_ubs.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- A razão é descritiva, não mede cobertura, produtividade ou doses aplicadas pelas próprias UBS e não solicita correlação estatística.",
+      "specification": {
+        "Objetivo": [
+          "Comparar registros de vacinação e UBS por estado e calcular registros por UBS."
+        ],
+        "Escopo e população": [
+          "Considere o cadastro de UBS e todos os registros de vacinação contra COVID-19 carregados, sem recorte temporal adicional."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Para cada UF comum às duas bases, conte CNES distintos positivos das UBS e registros de vacinação por UF de residência.",
+          "Retorne os dois totais e a razão registros de vacinação por UBS, com pelo menos seis casas decimais; considere somente UFs com pelo menos uma UBS."
+        ],
+        "Integração entre bases": [
+          "Use correspondência validada entre o código de UF das UBS e a sigla de UF da vacinação; exclua UFs não identificáveis.",
+          "Agregue antes de combinar."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: uf,ubs,registros_vacinacao,registros_por_ubs.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "A razão é descritiva, não mede cobertura, produtividade ou doses aplicadas pelas próprias UBS e não solicita correlação estatística."
+        ]
+      },
+      "reference_sql": "WITH\nu AS (\n SELECT transform(uf, [11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 41, 42, 43, 50, 51, 52, 53], ['RO', 'AC', 'AM', 'RR', 'PA', 'AP', 'TO', 'MA', 'PI', 'CE', 'RN', 'PB', 'PE', 'AL', 'SE', 'BA', 'MG', 'ES', 'RJ', 'SP', 'PR', 'SC', 'RS', 'MS', 'MT', 'GO', 'DF'], '') AS uf_u, uniqExact(cnes) AS units\n FROM atencao_basica WHERE cnes > 0 GROUP BY uf_u HAVING uf_u != '' AND units > 0\n),\nv AS (\n SELECT upperUTF8(trimBoth(paciente_endereco_uf)) AS uf_v, count() AS records\n FROM vacinacao GROUP BY uf_v HAVING uf_v IN ('RO', 'AC', 'AM', 'RR', 'PA', 'AP', 'TO', 'MA', 'PI', 'CE', 'RN', 'PB', 'PE', 'AL', 'SE', 'BA', 'MG', 'ES', 'RJ', 'SP', 'PR', 'SC', 'RS', 'MS', 'MT', 'GO', 'DF')\n)\nSELECT u.uf_u AS uf, u.units AS ubs, v.records AS registros_vacinacao,\n toFloat64(v.records) / u.units AS registros_por_ubs\nFROM u INNER JOIN v ON u.uf_u = v.uf_v",
+      "classes": [
+        "record_count",
+        "distinct_entities",
+        "grouping",
+        "multibase_join",
+        "ratio_or_percentage"
+      ],
+      "output_columns": [
+        "uf",
+        "ubs",
+        "registros_vacinacao",
+        "registros_por_ubs"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "3": {
+            "absolute_tolerance": 1e-06,
+            "relative_tolerance": 0.0
+          }
+        }
+      },
+      "automatic_status": "technical_failure",
+      "manual_global": "Falha técnica"
+    },
+    {
+      "id": 68,
+      "datasets": [
+        "surtos-srag",
+        "atencao-basica",
+        "leitos"
+      ],
+      "relationships": [
+        "srag_ubs_municipio_notificacao",
+        "ubs_leitos_municipio"
+      ],
+      "original_question": "Quais municípios combinam alto número de notificações de SRAG, UBS cadastradas e baixa disponibilidade de leitos?",
+      "executed_question": "Objetivo:\n- Identificar municípios comuns às três bases com notificações acima e leitos abaixo das respectivas medianas.\n\nEscopo e população:\n- Considere todas as linhas de SRAG carregadas, sem filtro de classificação final, o cadastro de UBS carregado e os leitos da maior competência COMP global disponível.\n\nMedidas, agrupamentos e regras de cálculo:\n- Defina alto número de notificações como contagem estritamente acima da mediana das contagens desse universo e baixa oferta de leitos como soma estritamente abaixo da mediana dos totais de leitos do mesmo universo.\n- Calcule ambas as medianas antes da seleção; com número par de municípios, use a média dos dois valores centrais.\n- Retorne todos os municípios que cumpram simultaneamente os dois cortes, com código municipal harmonizado, notificações, UBS, leitos e competência; se nenhum cumprir, retorne lista vazia.\n\nFiltros e informações ausentes:\n- O universo de comparação contém somente municípios identificáveis presentes nas três bases, com pelo menos uma UBS e total de leitos conhecido.\n- Inclua total de leitos zero quando registrado; exclua ausência de informação, sem convertê-la em zero.\n\nIntegração entre bases:\n- Use município de notificação co_mun_not na SRAG e correspondência municipal validada com ibge das UBS e CO_IBGE dos leitos.\n- Agregue separadamente: contagem de linhas de SRAG, CNES distintos positivos das UBS e soma de LEITOS_EXISTENTES.\n\nSaída:\n- Retorne somente estas colunas, nesta ordem: municipio,notificacoes,ubs,leitos_existentes,competencia.\n- A ordem das linhas é livre.\n\nLimites de interpretação:\n- São contagens absolutas, não taxas populacionais; a comparação do acumulado com estoque recente não representa vagas livres nem equivalência temporal.",
+      "specification": {
+        "Objetivo": [
+          "Identificar municípios comuns às três bases com notificações acima e leitos abaixo das respectivas medianas."
+        ],
+        "Escopo e população": [
+          "Considere todas as linhas de SRAG carregadas, sem filtro de classificação final, o cadastro de UBS carregado e os leitos da maior competência COMP global disponível."
+        ],
+        "Medidas, agrupamentos e regras de cálculo": [
+          "Defina alto número de notificações como contagem estritamente acima da mediana das contagens desse universo e baixa oferta de leitos como soma estritamente abaixo da mediana dos totais de leitos do mesmo universo.",
+          "Calcule ambas as medianas antes da seleção; com número par de municípios, use a média dos dois valores centrais.",
+          "Retorne todos os municípios que cumpram simultaneamente os dois cortes, com código municipal harmonizado, notificações, UBS, leitos e competência; se nenhum cumprir, retorne lista vazia."
+        ],
+        "Filtros e informações ausentes": [
+          "O universo de comparação contém somente municípios identificáveis presentes nas três bases, com pelo menos uma UBS e total de leitos conhecido.",
+          "Inclua total de leitos zero quando registrado; exclua ausência de informação, sem convertê-la em zero."
+        ],
+        "Integração entre bases": [
+          "Use município de notificação co_mun_not na SRAG e correspondência municipal validada com ibge das UBS e CO_IBGE dos leitos.",
+          "Agregue separadamente: contagem de linhas de SRAG, CNES distintos positivos das UBS e soma de LEITOS_EXISTENTES."
+        ],
+        "Saída": [
+          "Retorne somente estas colunas, nesta ordem: municipio,notificacoes,ubs,leitos_existentes,competencia.",
+          "A ordem das linhas é livre."
+        ],
+        "Limites de interpretação": [
+          "São contagens absolutas, não taxas populacionais; a comparação do acumulado com estoque recente não representa vagas livres nem equivalência temporal."
+        ]
+      },
+      "reference_sql": "WITH\ns AS (\n SELECT co_mun_not AS code_s, count() AS notifications\n FROM srag WHERE co_mun_not BETWEEN 100000 AND 999999 GROUP BY co_mun_not\n),\nu AS (\n SELECT toUInt32OrNull(toString(ibge)) AS code_u, uniqExact(cnes) AS units\n FROM atencao_basica WHERE cnes > 0 AND ibge BETWEEN 100000 AND 999999 GROUP BY code_u\n),\nl AS (\n SELECT toUInt32OrNull(CO_IBGE) AS code_l, sum(LEITOS_EXISTENTES) AS beds\n FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)\n AND match(CO_IBGE, '^[1-9][0-9]{5}$')\n GROUP BY code_l HAVING count(LEITOS_EXISTENTES) > 0\n),\ncommon AS (\n SELECT s.code_s AS code, s.notifications, u.units, l.beds\n FROM s INNER JOIN u ON s.code_s = u.code_u INNER JOIN l ON u.code_u = l.code_l\n WHERE u.units > 0\n),\nordered AS (\n SELECT arraySort(groupArray(toFloat64(notifications))) AS ns,\n arraySort(groupArray(toFloat64(beds))) AS bs, count() AS n FROM common\n),\nthresholds AS (\n SELECT (ns[intDiv(n + 1, 2)] + ns[intDiv(n, 2) + 1]) / 2.0 AS median_notifications,\n (bs[intDiv(n + 1, 2)] + bs[intDiv(n, 2) + 1]) / 2.0 AS median_beds FROM ordered\n)\nSELECT code AS municipio, notifications AS notificacoes, units AS ubs, beds AS leitos_existentes,\n (SELECT max(COMP) FROM leitos) AS competencia\nFROM common WHERE notifications > (SELECT median_notifications FROM thresholds)\nAND beds < (SELECT median_beds FROM thresholds)",
+      "classes": [
+        "record_count",
+        "distinct_entities",
+        "capacity_sums",
+        "grouping",
+        "multibase_join",
+        "latest_bed_period",
+        "median_thresholds"
+      ],
+      "output_columns": [
+        "municipio",
+        "notificacoes",
+        "ubs",
+        "leitos_existentes",
+        "competencia"
+      ],
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      },
+      "automatic_status": "technical_failure",
+      "manual_global": "Falha técnica"
+    }
+  ]
+}

@@ -1,0 +1,852 @@
+{
+  "consolidated_on": "2026-11-22",
+  "note": "Complete selected runs only; checkpoints excluded. No pooling across versions. Structured r3 follows code changes and is not an unchanged replication of r2. Historical source files remain unmodified.",
+  "runs": [
+    {
+      "file": "experimentos/test_results_68_questoes_deepseek_v1.json",
+      "sha256": "9a7af9ca7503f417f5df20b4a4f1d3517c1a2e4236a3193e027f41da9d2cf00e",
+      "recorded_metadata": {
+        "model": "deepseek-coder:6.7b-base-q4_K_M",
+        "resolved_model": "deepseek-coder:6.7b-base-q4_K_M",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T13:51:01.731525",
+        "total_questions": 68,
+        "passed": 63,
+        "failed": 1,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 2121.596931219101
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_deepseek_v2.json",
+      "sha256": "059873920e53fa0a2acbcf8d04c8471e6298495f5dbb8989d07fa14c1dfe4dbe",
+      "recorded_metadata": {
+        "model": "deepseek-coder:6.7b-base-q4_K_M",
+        "resolved_model": "deepseek-coder:6.7b-base-q4_K_M",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T14:34:15.203564",
+        "total_questions": 68,
+        "passed": 63,
+        "failed": 1,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 2126.342089176178
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_deepseek_v3.json",
+      "sha256": "301cd02df364cff79b91782bb1c3ee6e25fb0db5ae8923fa9bd6f45db7416698",
+      "recorded_metadata": {
+        "model": "deepseek-coder:6.7b-base-q4_K_M",
+        "resolved_model": "deepseek-coder:6.7b-base-q4_K_M",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T16:10:51.833696",
+        "total_questions": 68,
+        "passed": 63,
+        "failed": 1,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 2112.892477989197
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_llama_v1.json",
+      "sha256": "cfec87b8a101706c10e2c7cccdf6a87f1a6b806518e1591258a3d4ad567a1668",
+      "recorded_metadata": {
+        "model": "llama3.1:8b",
+        "resolved_model": "llama3.1:8b",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T10:50:00.740747",
+        "total_questions": 68,
+        "passed": 62,
+        "failed": 2,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 1445.1238234043121
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_llama_v2.json",
+      "sha256": "d7b367f35ac38714eb5964bb437b756a1872e1071513a83bca54d64ef095a856",
+      "recorded_metadata": {
+        "model": "llama3.1:8b",
+        "resolved_model": "llama3.1:8b",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T11:03:28.413571",
+        "total_questions": 68,
+        "passed": 62,
+        "failed": 2,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 610.7600653171539
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_llama_v3.json",
+      "sha256": "206b6793f04e59be722d54aed7e6ea6260dad6cb7f1f26db581f501d24c786d5",
+      "recorded_metadata": {
+        "model": "llama3.1:8b",
+        "resolved_model": "llama3.1:8b",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T11:17:00.767386",
+        "total_questions": 68,
+        "passed": 62,
+        "failed": 2,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 560.6440849304199
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_qwen_v1.json",
+      "sha256": "43ef4ebf9dda95b097bca28cb15998d53f28afdd828dd41b307a4f8bb3feb1e5",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T08:45:53.734433",
+        "total_questions": 68,
+        "passed": 64,
+        "failed": 0,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 1434.0153677463531
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_qwen_v2.json",
+      "sha256": "de81f4f2fbb87ae120e8a3fd0695bbc26e520addd2c8943dfa2558cb0c1b64d0",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T09:23:41.732571",
+        "total_questions": 68,
+        "passed": 64,
+        "failed": 0,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 1434.5722603797913
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/test_results_68_questoes_qwen_v3.json",
+      "sha256": "24569c6e7e4d0ae378050a0d93a061634330d3ff1e98af869fc5f323e67269f1",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "sql_generation_strategy": "llm_first",
+        "timestamp": "2026-08-16T12:25:17.251762",
+        "total_questions": 68,
+        "passed": 64,
+        "failed": 0,
+        "controlled_limitations": 4,
+        "evaluation": {
+          "evaluated": 8,
+          "dataset_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 8,
+            "exact_match_rate": 1.0
+          },
+          "relationship_selection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluated": 4,
+            "exact_match_rate": 1.0
+          }
+        },
+        "total_time": 1493.2087891101837
+      },
+      "role": "original_operational"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_tecnico_uniforme_r1.json",
+      "sha256": "00c0129d9315fb521941a5776b32b8dbaa89a10bf0dfa0ddac1b388882e18606",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-10-25T12:31:01.441465+00:00",
+        "reference_sha256": "af233eaa85462f85db6eea1ad1c13a1e363c5308d683c7605681a3bfaf6c9f75",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 64,
+          "correct": 55,
+          "execution_accuracy": 0.859375,
+          "operational_successes": 61,
+          "operational_success_rate": 0.953125,
+          "limitation_denominator": 4,
+          "limitations_correct": 4,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 55,
+            "incorrect": 6,
+            "technical_failure": 3,
+            "expected_limitation": 4
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 3,
+            "column_alignment_unresolved": 1,
+            "row_count_mismatch": 2
+          }
+        }
+      },
+      "role": "historical_reference_comparison"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_tecnico_uniforme_r2.json",
+      "sha256": "910818229123a295238b330dd6a643579b9eb99aa172cf24c2af84b28de5fad5",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-10-25T15:22:52.448682+00:00",
+        "reference_sha256": "af233eaa85462f85db6eea1ad1c13a1e363c5308d683c7605681a3bfaf6c9f75",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 64,
+          "correct": 55,
+          "execution_accuracy": 0.859375,
+          "operational_successes": 61,
+          "operational_success_rate": 0.953125,
+          "limitation_denominator": 4,
+          "limitations_correct": 4,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 55,
+            "incorrect": 6,
+            "technical_failure": 3,
+            "expected_limitation": 4
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 3,
+            "column_alignment_unresolved": 1,
+            "row_count_mismatch": 2
+          }
+        }
+      },
+      "role": "historical_reference_comparison"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_usuario_uniforme_r1.json",
+      "sha256": "05cc1f2947b4ab3b8836f9183793250eed8e12e5543bf4ca4c6cf84ed2584071",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-10-25T13:36:47.960954+00:00",
+        "reference_sha256": "7a5dad2e1a4649c153765431c9533b117835161e363e2b28675aa7a6ccde631a",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 64,
+          "correct": 46,
+          "execution_accuracy": 0.71875,
+          "operational_successes": 62,
+          "operational_success_rate": 0.96875,
+          "limitation_denominator": 4,
+          "limitations_correct": 4,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 46,
+            "incorrect": 16,
+            "technical_failure": 2,
+            "expected_limitation": 4
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "row_count_mismatch": 7,
+            "column_count_mismatch": 6,
+            "values_or_order_mismatch": 3,
+            "column_alignment_unresolved": 9
+          }
+        }
+      },
+      "role": "historical_reference_comparison"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_usuario_uniforme_r2.json",
+      "sha256": "a2a802ed75dae92075737a2451829bd153be7b1926d51ba9baf437bf5683442e",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-10-25T17:21:05.825334+00:00",
+        "reference_sha256": "7a5dad2e1a4649c153765431c9533b117835161e363e2b28675aa7a6ccde631a",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 64,
+          "correct": 46,
+          "execution_accuracy": 0.71875,
+          "operational_successes": 62,
+          "operational_success_rate": 0.96875,
+          "limitation_denominator": 4,
+          "limitations_correct": 4,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 46,
+            "incorrect": 16,
+            "technical_failure": 2,
+            "expected_limitation": 4
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "row_count_mismatch": 7,
+            "column_count_mismatch": 6,
+            "values_or_order_mismatch": 3,
+            "column_alignment_unresolved": 9
+          }
+        }
+      },
+      "role": "historical_reference_comparison"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_catalogo_v5_r1.json",
+      "sha256": "a3c39f1abcfd0a2a8b560415f2d51700efb5eddf2226128ca400878b02543647",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "strategy": "llm_first",
+        "started_at": "2026-09-29T13:07:34.435996+00:00",
+        "reference_sha256": "7ee8263f8e091a960371f70bcede855db6f2e9f2b414d31190e7e42065ccc6b1",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 64,
+          "correct": 49,
+          "execution_accuracy": 0.765625,
+          "operational_successes": 53,
+          "operational_success_rate": 0.828125,
+          "limitation_denominator": 4,
+          "limitations_correct": 4,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 49,
+            "incorrect": 4,
+            "technical_failure": 11,
+            "expected_limitation": 4
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 2,
+            "row_count_mismatch": 2
+          }
+        }
+      },
+      "role": "historical_reference_comparison"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_catalogo_v5_r2.json",
+      "sha256": "404270527de76209c785c80ad0f583091efce6590725b164829c0f0d28d8dc2f",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "strategy": "llm_first",
+        "started_at": "2026-09-29T16:40:35.569190+00:00",
+        "reference_sha256": "7ee8263f8e091a960371f70bcede855db6f2e9f2b414d31190e7e42065ccc6b1",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 64,
+          "correct": 52,
+          "execution_accuracy": 0.8125,
+          "operational_successes": 56,
+          "operational_success_rate": 0.875,
+          "limitation_denominator": 4,
+          "limitations_correct": 4,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 52,
+            "technical_failure": 8,
+            "incorrect": 4,
+            "expected_limitation": 4
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 4
+          }
+        }
+      },
+      "role": "historical_reference_comparison"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_estruturado_v2_r1.json",
+      "sha256": "47ea4d435d7ee34d22e5c80f0a7a9f0a09cb967c3e87f326baf9e2f05d1dcf2e",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "provider": "ollama",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-10-29T02:21:12.948305+00:00",
+        "reference_sha256": "58d4e1ac4b186b2cf6831ff812e2c3f4823b2d38d6ecbce855a970e3d178358d",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 68,
+          "correct": 60,
+          "execution_accuracy": 0.8823529411764706,
+          "operational_successes": 63,
+          "operational_success_rate": 0.9264705882352942,
+          "limitation_denominator": 0,
+          "limitations_correct": 0,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 60,
+            "technical_failure": 5,
+            "incorrect": 3
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 8,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 2,
+            "column_alignment_unresolved": 1
+          }
+        }
+      },
+      "role": "structured_development"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_estruturado_v2_r2.json",
+      "sha256": "8d1b587b01f5bdc3f42cd1328add6ba75fc2eeca32f78f9d29c01a85ee86fef4",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "provider": "ollama",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-11-02T22:33:19.324901+00:00",
+        "reference_sha256": "58d4e1ac4b186b2cf6831ff812e2c3f4823b2d38d6ecbce855a970e3d178358d",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 68,
+          "correct": 60,
+          "execution_accuracy": 0.8823529411764706,
+          "operational_successes": 63,
+          "operational_success_rate": 0.9264705882352942,
+          "limitation_denominator": 0,
+          "limitations_correct": 0,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 60,
+            "technical_failure": 5,
+            "incorrect": 3
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 8,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 2,
+            "column_alignment_unresolved": 1
+          }
+        }
+      },
+      "role": "structured_development"
+    },
+    {
+      "file": "experimentos/acuracia_qwen_estruturado_v2_r3.json",
+      "sha256": "d463edc536489fb61ba275d6b6ebb59109341cfef52e4d62d6e22dbbc4775492",
+      "recorded_metadata": {
+        "model": "qwen2.5-coder:7b",
+        "resolved_model": "qwen2.5-coder:7b",
+        "provider": "ollama",
+        "strategy": "llm_first",
+        "generation_configuration": {
+          "sql_timeout_s": 600,
+          "interpretation_timeout_s": 120,
+          "sql_num_predict": 1024,
+          "num_ctx": 8192,
+          "max_sql_attempts": 3
+        },
+        "started_at": "2026-11-03T11:08:07.395072+00:00",
+        "reference_sha256": "58d4e1ac4b186b2cf6831ff812e2c3f4823b2d38d6ecbce855a970e3d178358d",
+        "reference_reviewed": false,
+        "valid_for_claims": false,
+        "snapshot_unchanged": true,
+        "summary": {
+          "total": 68,
+          "analytical_denominator": 68,
+          "correct": 62,
+          "execution_accuracy": 0.9117647058823529,
+          "operational_successes": 65,
+          "operational_success_rate": 0.9558823529411765,
+          "limitation_denominator": 0,
+          "limitations_correct": 0,
+          "reference_pending": 0,
+          "statuses": {
+            "correct": 62,
+            "incorrect": 3,
+            "technical_failure": 3
+          },
+          "dataset_selection": {
+            "evaluated": 68,
+            "tp": 77,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "relationship_selection": {
+            "evaluated": 8,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "response_fidelity": null,
+          "mismatch_reasons": {
+            "values_or_order_mismatch": 2,
+            "column_alignment_unresolved": 1
+          }
+        }
+      },
+      "role": "structured_development"
+    }
+  ]
+}
