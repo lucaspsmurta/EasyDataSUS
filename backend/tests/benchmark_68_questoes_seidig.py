@@ -40,7 +40,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 
 from routes.query import ask, AskRequest
 from metadata.loader import load_metadata
-from llm.router import get_model_identifier
+from llm.router import get_model_identifier, get_provider_name, get_llm
 
 
 INTEROPERABILITY_GOLD = {
@@ -291,6 +291,9 @@ def _check_ollama_model_available(model_name: str) -> tuple[bool, str, list[str]
     """Verifica se o modelo resolvido está disponível no Ollama usado pelo backend."""
 
     resolved_model = get_model_identifier(model_name)
+    if get_provider_name(model_name) == "maritaca":
+        status = get_llm(model_name).check_available()
+        return status["ready"], resolved_model, status["available_models"]
     ollama_host = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
     try:
         response = requests.get(f"{ollama_host}/api/tags", timeout=10)
@@ -550,7 +553,7 @@ def run_test_suite(
     resolved_model = get_model_identifier(model_name)
     try:
         model_available, resolved_model, available_models = _check_ollama_model_available(model_name)
-    except RuntimeError as exc:
+    except (RuntimeError, ValueError) as exc:
         print(f"Erro: {exc}")
         return
 
@@ -596,7 +599,7 @@ def run_test_suite(
     print("TESTE DE 68 QUESTÕES SEIDIG")
     print(f"{'='*100}")
     print(f"Modelo LLM: {model_name}")
-    print(f"Modelo Ollama resolvido: {resolved_model}")
+    print(f"Modelo resolvido: {resolved_model}")
     print(f"Total de questões: {len(all_questions)}\n")
     
     all_results = []
@@ -695,6 +698,7 @@ def run_test_suite(
             "model": model_name,
             "model_alias": model_name,
             "resolved_model": resolved_model,
+            "provider": get_provider_name(model_name),
             "experiment_valid_for_model_comparison": True,
             "experiment_summary_comment": "\n".join(summary_lines),
             "summary_lines": summary_lines,

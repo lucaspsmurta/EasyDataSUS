@@ -114,16 +114,22 @@ class QuestionQualityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outra interpretação'):
             validate_consistency(rating, 'unambiguity', facts, [], {})
 
-    def test_extraction_and_mapping_schemas_only_offer_real_spans(self):
+    def test_mapping_ids_preserve_exact_source_and_reject_missing_ids(self):
+        from backend.evaluation.question_quality import decode_support_ids
         sources = {'question': 'Qual fabricante? Inclua todos os empatados.'}
-        schema = output_schema('extract', (), sources)
-        values = schema['properties']['facts']['properties']['population']['enum']
-        self.assertTrue(all(v in sources['question'] for v in values))
-        self.assertNotIn('fabricantes', values)
-        schema = output_schema('map', (), sources)
-        values = schema['properties']['support_map']['items']['properties']['requirement']['enum']
-        self.assertTrue(all(v and v in sources['question'] for v in values))
-        self.assertNotIn('inclua todos os empatados', values)
+        requirements = [sources['question']]
+        schema = output_schema('map', (), sources, requirements)
+        self.assertEqual(['R001'], schema['properties']['support_by_id']['required'])
+        value = {'support_by_id': {'R001': {'fields': [], 'reason': 'Sem campo.'}}}
+        self.assertEqual(requirements[0], decode_support_ids(value, requirements)[0]['requirement'])
+        with self.assertRaises(ValueError):
+            decode_support_ids({'support_by_id': {}}, requirements)
+        with self.assertRaises(ValueError):
+            decode_support_ids({'support_by_id': {'R002': {}}}, requirements)
+        facts = {k: '' for k in OBSERVATIONS['formulation']}
+        facts['population'] = 'texto inventado'
+        with self.assertRaises(ValueError):
+            validate_facts({'facts': facts}, self.case)
 
     def test_data_requirements_exclude_presentation_and_evidence_is_literal(self):
         facts = {'measure': 'registros', 'population': 'fabricante', 'grouping': 'fabricante',
@@ -165,10 +171,10 @@ class QuestionQualityTests(unittest.TestCase):
             properties = json['format']['properties']
             if 'facts' in properties:
                 body = {'facts': facts}
-            elif 'support_map' in properties:
+            elif 'support_by_id' in properties:
                 payload = __import__('json').loads(json['prompt'])
-                body = {'support_map': [{'requirement': requirement, 'fields': ['field:a:ID'], 'reason': 'Contagem.'}
-                                        for requirement in payload['requirements']]}
+                body = {'support_by_id': {identifier: {'fields': ['field:a:ID'], 'reason': 'Contagem.'}
+                                         for identifier in payload['requirements']}}
             else:
                 ratings = {}
                 for name in properties['dimensions']['properties']:
@@ -223,7 +229,7 @@ class QuestionQualityTests(unittest.TestCase):
             target = Path(prefix + '.json')
             before = target.read_bytes()
             report = json.loads(before)
-            self.assertEqual('question-quality-v6', report['version'])
+            self.assertEqual('question-quality-v8', report['version'])
             self.assertEqual(2400, report['options']['num_predict'])
             with patch('sys.argv', args + ['--resume']):
                 main()

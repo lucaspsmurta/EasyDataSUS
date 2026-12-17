@@ -284,7 +284,7 @@ def client_and_ask(need_ask=False):
     def call(question,model):
         # No dataset supplied: evaluate routing for all questions.
         with capture() as diagnostics:
-            response = ask(AskRequest(question=question,model=model))
+            response = ask(AskRequest(question=question,model=model,refinement_enabled=False))
         response['generation_diagnostics'] = diagnostics
         return response
     return get_client(),call
@@ -352,6 +352,23 @@ def prepare(args):
     print(f"References saved: {args.output}. Semantic review is separate from SQL execution.")
 
 
+def question_trace(case, response):
+    """Expose recorded inputs and outputs without inferring a refinement dialogue."""
+    original = case.get('original_question')
+    executed = case['question']
+    data = response.get('data')
+    return {
+        'original_question': original,
+        'refined_question': executed if original and original != executed else None,
+        'executed_question': executed,
+        'question_source': 'reference_catalog',
+        'clickhouse_columns': response.get('columns') or [],
+        'clickhouse_result': data if isinstance(data, (list, tuple)) else None,
+        'interpreted_response': response.get('insight'),
+        'interpretation_mode': response.get('interpretation_mode'),
+    }
+
+
 def run(args):
     import os
     if Path(args.output).exists(): raise FileExistsError(args.output)
@@ -369,22 +386,26 @@ def run(args):
         raise ValueError("Draft references. Use --allow-draft for exploratory runs; do not report as validated gold.")
     os.environ["SQL_GENERATION_STRATEGY"]=args.generation_strategy
     client,ask=client_and_ask(True)
-    from llm.router import get_model_identifier
+    from llm.router import get_model_identifier, get_provider_name, get_llm
     import requests
     resolved_model=get_model_identifier(args.model)
-    tags=requests.get(os.getenv("OLLAMA_HOST","http://localhost:11434").rstrip("/")+"/api/tags",timeout=10)
-    tags.raise_for_status()
-    if resolved_model not in {m.get("name") for m in tags.json().get("models",[])}:
-        raise ValueError(f"Model unavailable: {resolved_model}")
+    provider=get_provider_name(args.model)
+    if provider == 'maritaca':
+        get_llm(args.model).check_available()
+    else:
+        tags=requests.get(os.getenv("OLLAMA_HOST","http://localhost:11434").rstrip("/")+"/api/tags",timeout=10)
+        tags.raise_for_status()
+        if resolved_model not in {m.get("name") for m in tags.json().get("models",[])}:
+            raise ValueError(f"Model unavailable: {resolved_model}")
     before=snapshot(client)
     if before!=bundle["snapshot"]: raise ValueError("Data/schema differs from reference snapshot")
     results=[]
-    output=dict(reference_sha256=checksum,model=args.model,resolved_model=resolved_model,strategy=args.generation_strategy,
+    output=dict(reference_sha256=checksum,model=args.model,resolved_model=resolved_model,provider=provider,strategy=args.generation_strategy,
                 generation_configuration={
                     'sql_timeout_s': int(os.getenv('OLLAMA_SQL_TIMEOUT','600')),
                     'interpretation_timeout_s': int(os.getenv('OLLAMA_INTERPRETATION_TIMEOUT','120')),
                     'sql_num_predict': int(os.getenv('OLLAMA_SQL_NUM_PREDICT','1024')),
-                    'num_ctx': int(os.getenv('OLLAMA_NUM_CTX','8192')),
+                    'num_ctx': int(os.getenv('OLLAMA_NUM_CTX','8192')) if provider == 'ollama' else None,
                     'max_sql_attempts': max(1,min(4,int(os.getenv('SQL_GENERATION_MAX_ATTEMPTS','3')))),
                 },
                 started_at=datetime.now(timezone.utc).isoformat(),reference_reviewed=reviewed,
@@ -404,6 +425,7 @@ def run(args):
             elapsed=time.monotonic()-start
         assessment=score(case,response)
         results.append(dict(id=case["id"],question=case["question"],
+                            **question_trace(case, response),
                             expected_datasets=case["expected_datasets"],
                             expected_relationships=case["expected_relationships"],
                             expected_behavior=case["expected_behavior"],assessment=assessment,

@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><html lang="pt-BR"><title>EasyDataSUS | Revisão de SQL</title>
+<style>
+body{font:16px/1.5 system-ui;background:#edf3f6;color:#173345;margin:2% auto;width:94%}
+article,header{background:white;border-radius:12px;padding:18px;margin:12px 0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+article{min-width:0} pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102e40;color:#ecf9ff;padding:15px}
+button,select,input,textarea{padding:8px;border:1px solid #aac1cd;border-radius:6px;font:inherit}
+button{background:#075d68;color:white;cursor:pointer}label{display:block;margin:8px 0}
+select{max-width:100%}textarea{width:95%}h2,h3{color:#09616c}
+</style>
+<header><b>EasyDataSUS · Revisão semântica</b>
+<p>Compare com a referência, mesmo que os valores tenham coincidido. Considere nulos, duplicatas, empates e períodos diferentes. Use “Não se aplica” só quando o critério não for pertinente. Registre a diferença ou um contraexemplo. O parecer geral é manual.</p>
+<label>Revisor <input id="reviewer"> Data da revisão <input type="date" id="date"></label>
+<label>Carregar execução C (.json) <input type="file" id="third" accept=".json"></label>
+<label>Retomar ficha exportada <input type="file" id="restore" accept=".json"></label>
+<button id="save">Exportar julgamentos</button> Salve antes de fechar. Ao retomar, carregue primeiro a mesma execução C, se utilizada.
+</header>
+<button id="prev">Anterior</button> <select id="number"></select> <button id="next">Próxima</button> <span id="progress"></span>
+<section id="reference"></section><main id="cards"></main>
+<script>
+const [rows,runs,hash]=/*DATA*/;
+const el=id=>document.getElementById(id), labels={A:'Estruturada',B:'Assistida',C:'Conversacional'};
+const fields=['Intenção original preservada','Entidade e unidade de contagem','Fontes e junções','Filtros, período e local','Agrupamento, cálculo e denominador','Nulos, duplicatas e empates','Saída e ordenação','Equivalência semântica com a referência'];
+let answers={},index=0;
+function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+rows.forEach(row=>add(el('number'),'option','Q'+String(row.id).padStart(2,'0')));
+function sources(){return Object.fromEntries(Object.entries(runs).map(([key,run])=>[key,run.name]))}
+function progress(){
+ const done=Object.values(answers).filter(item=>item[fields.at(-1)]).length;
+ const total=Object.values(runs).flatMap(run=>run.results).filter(item=>item.response?.success&&item.response.sql).length;
+ el('progress').textContent=done+' de '+total+' pareceres registrados';
+}
+function render(){
+ const row=rows[index],root=el('reference');root.replaceChildren();el('cards').replaceChildren();
+ el('number').selectedIndex=index;
+ add(root,'h2',row.original);add(root,'details','');
+ const details=root.lastChild;add(details,'summary','Enunciado estruturado');add(details,'p',row.question);
+ add(root,'pre',row.sql);
+ for(const [key,run] of Object.entries(runs)){
+  const card=add(el('cards'),'article',''),item=run.results.find(item=>item.id===row.id);
+  add(card,'h3',key+' · '+labels[key]);add(card,'small',run.name);
+  add(card,'p',item.response?.refined_question||item.response?.question||'Sem pergunta executada');
+  if(!item.response?.success||!item.response.sql){add(card,'b','Sem SQL executado com sucesso.');continue}
+  add(card,'pre',item.response.sql);
+  const record=answers[key+'-'+row.id]??={};
+  for(const field of fields){
+   const label=add(card,'label',field+' '),select=add(label,'select','');
+   for(const value of ['','Sim','Parcialmente','Não','Indeterminado','Não se aplica'])add(select,'option',value);
+   select.value=record[field]||'';select.onchange=()=>{record[field]=select.value;progress()};
+  }
+  const box=add(card,'textarea','');box.placeholder='Justificativa / contraexemplo';box.value=record.notes||'';box.oninput=()=>record.notes=box.value;
+ }
+ progress();
+}
+el('prev').onclick=()=>{index=Math.max(0,index-1);render()};
+el('next').onclick=()=>{index=Math.min(rows.length-1,index+1);render()};
+el('number').onchange=()=>{index=el('number').selectedIndex;render()};
+el('third').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ const run=JSON.parse(await file.text());
+ if(runs.C||!['conversational_v1','conversational_v2','conversational_v3','conversational_v4','conversational_v5'].includes(run.protocol)||!run.snapshot_unchanged||run.reference_sha256!==hash||run.results.length!==rows.length||!rows.every(row=>run.results.some(item=>item.id===row.id&&item.original_question===row.original)))return alert('Rodada incompatível, incompleta ou já carregada.');
+ runs.C={name:file.name,results:run.results};render();
+};
+el('save').onclick=()=>{
+ const payload={hash,sources:sources(),reviewer:el('reviewer').value,date:el('date').value,answers};
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));link.download='julgamentos_sql.json';link.click();
+};
+el('restore').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ const data=JSON.parse(await file.text());
+ if(data.hash!==hash||JSON.stringify(data.sources)!==JSON.stringify(sources())||!data.answers)return alert('Confira as rodadas carregadas.');
+ if(!confirm('Substituir os julgamentos atuais pelos do arquivo?'))return;
+ answers=data.answers;el('reviewer').value=data.reviewer;el('date').value=data.date;render();
+};
+render();
+</script></html>

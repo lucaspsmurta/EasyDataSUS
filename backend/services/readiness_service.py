@@ -7,7 +7,7 @@ import requests
 
 from config.datasets import DATASETS_CONFIG
 from db.clickhouse import get_client
-from llm.router import get_model_identifier
+from llm.router import get_model_identifier, get_provider_name, get_llm
 
 
 WRITE_PRIVILEGES = {
@@ -38,25 +38,31 @@ def check_runtime_readiness(model_alias: str = "deepseek-local") -> Dict[str, ob
     checks: Dict[str, object] = {}
 
     configured_model = get_model_identifier(model_alias)
-    ollama_host = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
-    try:
-        response = requests.get(f"{ollama_host}/api/tags", timeout=5)
-        response.raise_for_status()
-        models = response.json().get("models", [])
-        model_by_name = {model.get("name"): model for model in models if model.get("name")}
-        model_info = model_by_name.get(configured_model)
-        checks["ollama"] = {
-            "ready": model_info is not None,
-            "configured_model": configured_model,
-            "available_models": sorted(model_by_name),
-            "model_digest": model_info.get("digest") if model_info else None,
-        }
-    except Exception as exc:
-        checks["ollama"] = {
-            "ready": False,
-            "configured_model": configured_model,
-            "error": str(exc),
-        }
+    if get_provider_name(model_alias) == "maritaca":
+        try:
+            checks["maritaca"] = get_llm(model_alias).check_available()
+        except Exception as exc:
+            checks["maritaca"] = {"ready": False, "configured_model": configured_model, "error": str(exc)}
+    else:
+        ollama_host = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+        try:
+            response = requests.get(f"{ollama_host}/api/tags", timeout=5)
+            response.raise_for_status()
+            models = response.json().get("models", [])
+            model_by_name = {model.get("name"): model for model in models if model.get("name")}
+            model_info = model_by_name.get(configured_model)
+            checks["ollama"] = {
+                "ready": model_info is not None,
+                "configured_model": configured_model,
+                "available_models": sorted(model_by_name),
+                "model_digest": model_info.get("digest") if model_info else None,
+            }
+        except Exception as exc:
+            checks["ollama"] = {
+                "ready": False,
+                "configured_model": configured_model,
+                "error": str(exc),
+            }
 
     expected_tables = sorted(config["table_name"] for config in DATASETS_CONFIG.values())
     try:

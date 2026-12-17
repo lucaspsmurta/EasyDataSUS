@@ -228,7 +228,8 @@ class AnalyticalRegressions(unittest.TestCase):
                 llm.assert_not_called()
 
     def test_partial_graph_is_controlled_limitation_before_llm(self):
-        with patch('routes.query.run_query') as db, patch('services.multibase_service.get_llm') as llm:
+        partial = relationship_service.find_relationships(['surtos-srag', 'atencao-basica'])
+        with patch('routes.query.run_query') as db, patch('services.multibase_service.get_llm') as llm, patch('routes.query.relationship_service.find_relationships', return_value=partial):
             response = ask(AskRequest(question='Municípios com SRAG, UBS e leitos'))
         db.assert_not_called()
         llm.assert_not_called()

@@ -13,7 +13,7 @@ from time import monotonic
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = 'question-quality-v6'
+VERSION = 'question-quality-v8'
 DIMENSIONS = {
     'context_completeness': 'Completude contextual: população, período, local e filtros necessários à tarefa.',
     'analytical_specificity': 'Especificidade: unidade contada, medida, agrupamento e comparação solicitados.',
@@ -102,6 +102,17 @@ sem presumir taxas/denominadores não solicitados. COUNT usa registros; SUM usa 
 Quando componentes estão disponíveis e só falta integração cadastrada, use partial/missing_relationship.
 Se não puder verificar pertinência dos campos, use not_assessable/insufficient_metadata.
 Uma única base dispensa relacionamento. Cite campos quantitativos para medidas, não apenas geocódigos.
+Não exija evidência de SQL executado, resultados ou uso efetivo dos campos: isso pertence à avaliação
+do sistema, não ao suporte descrito nos metadados. Ausência de log de execução não reduz esta nota.
+Se o escopo é todo o conjunto carregado, não exija período ou município específico nem cobertura nacional.
+"""
+PROMPTS['extract'] += """
+Expressões como 'todos os registros carregados', 'todo o período disponível' e 'sem recorte adicional
+de data ou local' são definições explícitas de escopo: registre seus trechos em time_scope/place_scope.
+"""
+PROMPTS['formulation'] += """
+Escopo irrestrito explicitamente declarado não é escopo ausente. Uma interpretação que acrescenta
+um recorte temporal/geográfico contrário ao enunciado não constitui ambiguidade da pergunta.
 """
 # Stored and fingerprinted so reports cannot silently mix protocols.
 PROMPT = PROMPTS
@@ -124,7 +135,7 @@ FORMULATION_CHECKS = {
 
 def support_choices(name, mapping, meta):
     """Constrain logical combinations without treating a field mapping as semantic proof."""
-    complete = bool(mapping) and all(entry['fields'] for entry in mapping)
+    complete = bool(mapping) and all(entry['fields'] or presentation_only(entry.get('requirement', '')) for entry in mapping)
     connected = integration_check(mapping, meta)['connected']
     choices = [('not_assessable', 'insufficient_metadata'),
                ('not_assessable', 'incompatible_metadata'), ('partial', 'incompatible_metadata'),
@@ -171,17 +182,15 @@ def literal_spans(sources):
 
 def output_schema(group, names, sources, requirements=None, mapping=None, meta=None):
     if group == 'extract':
-        spans = literal_spans(sources)
-        return obj({'facts': obj({k: {'type': 'string', 'enum': spans}
+        return obj({'facts': obj({k: {'type': 'string', 'maxLength': 180}
                                  for k in OBSERVATIONS['formulation']})})
     if group == 'map':
         fields = [k for k in sources if k.startswith('field:')]
-        return obj({'support_map': {'type': 'array', 'maxItems': max(12, len(requirements or [])), 'items': obj({
-            'requirement': {'type': 'string', 'enum': requirements or [s for s in literal_spans(
-                {k: v for k, v in sources.items() if k in ('question', 'context')}) if s]},
+        return obj({'support_by_id': obj({f'R{i:03d}': obj({
             'fields': {'type': 'array', 'maxItems': 8 if fields else 0, 'uniqueItems': True,
                        'items': {'type': 'string', **({'enum': fields} if fields else {})}},
-            'reason': {'type': 'string', 'minLength': 1, 'maxLength': 160}})}})
+            'reason': {'type': 'string', 'minLength': 1, 'maxLength': 160}})
+            for i, _ in enumerate(requirements or [], 1)})})
     # Bind source and passage in the grammar: the model selects evidence, not rewrites it.
     evidence = {'type': 'array', 'maxItems': 3, 'items': {'anyOf': [obj({
         'source': {'type': 'string', 'enum': [key]},
@@ -220,8 +229,33 @@ def output_schema(group, names, sources, requirements=None, mapping=None, meta=N
 def passages(text):
     if len(text) <= 180:
         return [text]
-    # Cover the entire source with literal, overlapping excerpts; never synthesize a quote.
-    return [text[i:i + 180] for i in range(0, len(text), 140) if text[i:i + 180].strip()]
+    # Preserve literal clauses and bullet boundaries without overlapping fragments.
+    result = []
+    for line in text.splitlines():
+        for sentence in re.split(r'(?<=[.;?])\s+(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ])', line):
+            sentence = sentence.strip()
+            while len(sentence) > 180:
+                end = sentence.rfind(' ', 0, 181)
+                end = end if end > 0 else 180
+                result.append(sentence[:end])
+                sentence = sentence[end:].lstrip()
+            if sentence:
+                result.append(sentence)
+    return result
+
+
+def decode_support_ids(value, requirements):
+    entries = value.get('support_by_id')
+    expected = {f'R{i:03d}': text for i, text in enumerate(requirements, 1)}
+    if not isinstance(entries, dict) or set(entries) != set(expected):
+        raise ValueError('Mapeie todos os IDs de requisitos exatamente uma vez, sem IDs adicionais.')
+    result = []
+    for identifier, text in expected.items():
+        entry = entries[identifier]
+        if not isinstance(entry, dict):
+            raise ValueError('Mapeamento de requisito inválido: ' + identifier)
+        result.append({'requirement': text, 'fields': entry.get('fields'), 'reason': entry.get('reason')})
+    return result
 
 
 def data_requirements(facts, case):
@@ -231,6 +265,14 @@ def data_requirements(facts, case):
         if case[key].strip():
             values.extend(passages(case[key]))
     return list(dict.fromkeys(v for v in values if v))
+
+
+def presentation_only(text):
+    text = text.strip().removeprefix('- ').strip()
+    return text in {'Objetivo:', 'Escopo e população:', 'Unidade de contagem:',
+                    'Medidas, agrupamentos e regras de cálculo:', 'Filtros e informações ausentes:',
+                    'Integração entre bases:', 'Seleção e ordenação:', 'Saída:', 'Limites de interpretação:'} or bool(
+        re.fullmatch(r'Retorne somente estas colunas, nesta ordem: [\w, ]+\.|A ordem das linhas é livre\.', text))
 
 
 def evidence_sources(case, meta, group):
@@ -361,7 +403,7 @@ def validate_support(mapping, rating, name, case, sources, meta):
         reason = entry.get('reason')
         if not isinstance(reason, str) or not reason.strip() or len(reason) > 160:
             raise ValueError('Explique a pertinência dos campos em até 160 caracteres.')
-        missing |= not fields
+        missing |= not fields and not presentation_only(requirement)
         mapped.update(fields)
     datasets = {f.split(':')[1] for f in mapped}
     cited = {e['source'] for e in rating.get('evidence', [])}
@@ -423,9 +465,33 @@ def validate_facts(value, case):
     if not isinstance(facts, dict) or set(facts) != set(OBSERVATIONS['formulation']):
         raise ValueError('facts deve conter exatamente os elementos solicitados.')
     for key, quote in facts.items():
-        if not isinstance(quote, str) or len(quote) > 180 or (quote and not any(quote in case[k] for k in ('question', 'context'))):
+        if not isinstance(quote, str) or len(quote) > 180:
             raise ValueError(f'facts.{key}: copie trecho literal ou use vazio; recebido {quote!r}.')
+        if quote:
+            matched = next((m.group(0) for k in ('question', 'context')
+                            if (m := re.search(re.escape(quote), case[k], flags=re.IGNORECASE))), None)
+            if matched is None:
+                raise ValueError(f'facts.{key}: copie trecho literal ou use vazio; recebido {quote!r}.')
+            facts[key] = matched
     return facts
+
+
+def relevant_metadata(case, meta):
+    """Restrict by explicit domain mentions only; ambiguous input keeps all schemas."""
+    text = case['question'] + ' ' + case.get('context', '')
+    patterns = {
+        'covid-19-vacinacao': r'vacin|vacina_|paciente_endereco',
+        'surtos-srag': r'\bsrag\b|co_mun_not|sg_uf_not',
+        'atencao-basica': r'\bubs\b|atencao.basica|atenção.básica',
+        'leitos': r'\bleitos?\b|UTI_\w+',
+    }
+    explicit = {name for name, pattern in patterns.items() if re.search(pattern, text, re.I)}
+    known = {d.get('nome_curto') for d in meta.get('datasets', [])}
+    if not explicit or not explicit.issubset(known):
+        return meta
+    return {**meta, 'datasets': [d for d in meta['datasets'] if d.get('nome_curto') in explicit],
+            'relationships': {'relationships': [r for r in meta.get('relationships', {}).get('relationships', [])
+                if {r.get('source_dataset'), r.get('target_dataset')}.issubset(explicit)]}}
 
 
 def validate_consistency(rating, name, facts, mapping, meta):
@@ -452,7 +518,7 @@ def validate_consistency(rating, name, facts, mapping, meta):
         raise ValueError('limitation inválida.')
     if (rating['status'] == 'pass') != (limitation == 'none'):
         raise ValueError('pass exige limitation=none; demais classificações exigem limitação concreta.')
-    if limitation == 'missing_fields' and mapping and all(e['fields'] for e in mapping):
+    if limitation == 'missing_fields' and mapping and all(e['fields'] or presentation_only(e.get('requirement', '')) for e in mapping):
         raise ValueError('Todos os requisitos foram mapeados; missing_fields contradiz support_map.')
     if limitation == 'missing_relationship':
         if name != 'implementation_support' or integration_check(mapping, meta)['connected']:
@@ -477,7 +543,8 @@ def evaluate(case, meta, model, host, timeout, checkpoint=None):
             continue
         if stage == 'support' and 'map' not in preparation:
             continue
-        sources = evidence_sources(case, meta, group)
+        scoped_meta = relevant_metadata(case, meta) if group == 'support' else meta
+        sources = evidence_sources(case, scoped_meta, group)
         facts = preparation.get('extract', {}).get('facts', {})
         mapping = preparation.get('map', {}).get('support_map', [])
         requirements = data_requirements(facts, case)
@@ -494,7 +561,11 @@ def evaluate(case, meta, model, host, timeout, checkpoint=None):
             if stage == 'formulation':
                 payload.update(facts=facts, criteria={k: DIMENSIONS[k] for k in pending})
             elif stage == 'map':
-                payload['requirements'] = requirements
+                payload['requirements'] = {f'R{i:03d}': text for i, text in enumerate(requirements, 1)}
+                payload['catalog_scope'] = {
+                    'included_datasets': [d.get('nome_curto') for d in scoped_meta.get('datasets', [])],
+                    'omitted_datasets': [d.get('nome_curto') for d in meta.get('datasets', []) if d not in scoped_meta.get('datasets', [])],
+                    'rule': 'Metadados limitados aos domínios explicitamente mencionados; não concluir indisponibilidade global a partir desta seleção.'}
             elif stage == 'support':
                 payload.update(support_map=mapping, integration_check=check,
                                criteria={k: DIMENSIONS[k] for k in pending})
@@ -504,7 +575,12 @@ def evaluate(case, meta, model, host, timeout, checkpoint=None):
             started, errors, transport_error = monotonic(), {}, False
             try:
                 response = requests.post(host.rstrip('/') + '/api/generate', json={
-                    'model': model, 'system': PROMPTS[stage],
+                    'model': model, 'system': (PROMPTS[stage] if stage != 'map' else
+                        BASE_PROMPT + 'Mapeie cada ID de requirements aos campos necessários usando support_by_id. '
+                        'Não reproduza o texto dos requisitos. Use lista vazia quando não houver campo aplicável '
+                        'ou quando o requisito não depender de dados (por exemplo formato da saída); explique o motivo. '
+                        'Não invente campos; use somente os identificadores field: fornecidos. '
+                        'Mapeamento de campos não comprova cobertura dos dados nem funcionamento do sistema.'),
                     'prompt': json.dumps(payload, ensure_ascii=False, separators=(',', ':')),
                     'format': output_schema(stage, pending, sources, requirements,
                                             mapping if stage == 'support' else None, meta), 'stream': False,
@@ -521,7 +597,7 @@ def evaluate(case, meta, model, host, timeout, checkpoint=None):
                 if stage == 'extract':
                     preparation[stage] = {'facts': validate_facts(value, case)}
                 elif stage == 'map':
-                    candidate = value.get('support_map')
+                    candidate = decode_support_ids(value, requirements)
                     validate_support(candidate, {'status': 'not_assessable'}, '', case, sources, meta)
                     if not candidate:
                         raise ValueError('Mapeie pelo menos um requisito, mesmo sem campos disponíveis.')

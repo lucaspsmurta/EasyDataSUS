@@ -1,5 +1,6 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+import os
 import logging
 import re
 import time
@@ -28,6 +29,15 @@ class AskRequest(BaseModel):
     question: str
     model: str = "deepseek-local"
     dataset: Optional[str] = None  # ← NOVO: Suporte a múltiplos datasets
+    original_question: Optional[str] = None
+    confirmed_clarifications: Optional[List[str]] = None
+    refinement_enabled: Optional[bool] = None
+    conversational_refinement: bool = False
+    structure_confirmed_request: bool = False
+    semantic_structuring: bool = False
+    refinement_session_id: Optional[str] = None
+    clarification_answer: Optional[str] = Field(default=None, max_length=4000)
+    confirm_refined_question: bool = False
 
 
 def _build_evaluation_metrics(response: Dict[str, Any]) -> Dict[str, Any]:
@@ -157,6 +167,10 @@ def _error_response(
 
 
 def _detect_unanswerable_request(question: str, datasets: List[str]) -> Optional[str]:
+    from services.domain_requirements import person_count_limitation
+    limitation = person_count_limitation(question, datasets)
+    if limitation:
+        return limitation
     """Detecta perguntas que exigem dados não disponíveis no ambiente analítico atual."""
 
     normalized = question.lower()
@@ -171,7 +185,8 @@ def _detect_unanswerable_request(question: str, datasets: List[str]) -> Optional
     asks_vaccination_coverage = (
         "covid" in normalized
         and "covid-19-vacinacao" in datasets
-        and any(term in normalized for term in vaccination_coverage_terms)
+        and any(term in re.sub(r'\bn[aã]o\s+cobertura vacinal\b', '', normalized)
+                for term in vaccination_coverage_terms)
     )
     if asks_vaccination_coverage:
         return (
@@ -296,13 +311,50 @@ def is_valid_sql(sql: str, dataset: str = "covid-19-vacinacao") -> bool:
 @router.post("/ask")
 def ask(req: AskRequest):
     """Execute a question and finalize timing for every response, including failures."""
+    enabled = req.refinement_enabled if req.refinement_enabled is not None else (
+        os.getenv('QUESTION_REFINEMENT_ENABLED', 'false').lower() in {'true', '1', 'yes'}
+    )
+    refinement = None
+    if enabled:
+        from services.question_refinement import advance
+        if not req.question.strip() or len(req.question) > 4000:
+            raise HTTPException(422, 'Informe uma pergunta de até 4000 caracteres.')
+        refinement = advance(req)
+        if refinement['status'] != 'confirmed':
+            return refinement
+        req = req.model_copy(update={
+            'question': refinement['refined_question'],
+            'original_question': refinement['original_question'],
+            'confirmed_clarifications': refinement['confirmed_clarifications'],
+            'conversational_refinement': refinement.get('conversational_refinement', False),
+            'structure_confirmed_request': refinement.get('structure_confirmed_request', False),
+            'refinement_enabled': True,
+        })
+    elif req.refinement_session_id or req.clarification_answer or req.confirm_refined_question:
+        raise HTTPException(422, 'Ative refinement_enabled para continuar o esclarecimento.')
     timings = {"total_start": time.perf_counter(), "stages": {}}
-    response = _ask(req, timings)
+    specification = None
+    if refinement and refinement.get('semantic_structuring'):
+        specification = {'version': 2, 'semantic_plan': refinement['semantic_plan']}
+    if refinement and req.conversational_refinement and req.structure_confirmed_request:
+        from services.analytical_specification import build_specification
+        started = time.perf_counter()
+        specification = build_specification(req.question)
+        timings['stages']['structuring'] = time.perf_counter() - started
+    response = _ask(req, timings, specification=specification) if specification else _ask(req, timings)
+    if specification:
+        response['analytical_specification'] = specification
+    if refinement:
+        response.update(original_question=req.original_question, refined_question=req.question,
+                        executed_question=req.question, refinement=refinement,
+                        refinement_enabled=True)
     total = time.perf_counter() - timings["total_start"]
     stages = timings["stages"]
     names = ("dataset_selection", "relationship_lookup", "context_construction",
              "sql_generation", "sanitization", "validation", "database_execution", "interpretation")
     values = {name: stages.get(name, 0.0) for name in names}
+    if 'structuring' in stages:
+        values['structuring'] = stages['structuring']
     # Include setup and interrupted stages in total time.
     values["other_processing"] = max(0.0, total - sum(values.values()))
     response["timing_s"] = {name: round(value, 2) for name, value in values.items()}
@@ -326,7 +378,7 @@ def ask(req: AskRequest):
     return response
 
 
-def _ask(req: AskRequest, timings):
+def _ask(req: AskRequest, timings, specification=None):
     """
     Processa pergunta em linguagem natural e retorna resultado.
     
@@ -403,13 +455,13 @@ def _ask(req: AskRequest, timings):
                     answerability={
                         "answerable": False,
                         "reason": unsupported_reason,
-                        "missing_data": ["denominador populacional"],
+                        "missing_data": [unsupported_reason],
                     },
                 )
 
             if cross_dataset:
                 stage_start = time.perf_counter()
-                relationships = relationship_service.find_relationships(selected_datasets)
+                relationships = relationship_service.find_relationships(selected_datasets, req.question)
                 timings["stages"]["relationship_lookup"] = time.perf_counter() - stage_start
 
                 if not multibase_service.relationships_cover(selected_datasets, relationships):
@@ -467,6 +519,8 @@ def _ask(req: AskRequest, timings):
                     selected_datasets,
                     relationships,
                     sql_validator=validate_query,
+                    conversational=req.conversational_refinement and req.refinement_enabled,
+                    specification=specification,
                 )
                 timings["stages"]["sql_generation"] = time.perf_counter() - stage_start
 
@@ -586,6 +640,9 @@ def _ask(req: AskRequest, timings):
                         dataset=",".join(selected_datasets),
                         factual_summary=factual_summary,
                         return_mode=True,
+                        columns=extract_output_columns(sql),
+                        original_question=req.original_question,
+                        confirmed_clarifications=req.confirmed_clarifications,
                     )
                     if interpretation_mode == "llm_grounded" and insight.strip() != factual_summary.strip() and is_low_information_interpretation(insight, factual_summary):
                         insight = factual_summary
@@ -651,7 +708,7 @@ def _ask(req: AskRequest, timings):
                 answerability={
                     "answerable": False,
                     "reason": unsupported_reason,
-                    "missing_data": ["denominador populacional"],
+                    "missing_data": [unsupported_reason],
                 },
             )
         
@@ -679,6 +736,8 @@ def _ask(req: AskRequest, timings):
             dataset_to_use,
             return_mode=True,
             sql_validator=validate_query,
+            conversational=req.conversational_refinement and req.refinement_enabled,
+            specification=specification,
         )
         time_sql_generation = time.perf_counter() - stage_start
         timings["stages"]["sql_generation"] = time_sql_generation
@@ -804,6 +863,9 @@ def _ask(req: AskRequest, timings):
                 dataset=dataset_to_use,
                 factual_summary=factual_summary,
                 return_mode=True,
+                columns=extract_output_columns(sql),
+                original_question=req.original_question,
+                confirmed_clarifications=req.confirmed_clarifications,
             )
             if interpretation_mode == "llm_grounded" and insight.strip() != factual_summary.strip() and is_low_information_interpretation(insight, factual_summary):
                 insight = factual_summary

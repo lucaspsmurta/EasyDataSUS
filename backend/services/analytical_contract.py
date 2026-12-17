@@ -35,6 +35,8 @@ Contrato analítico (prevalece sobre exemplos):
   para a categoria cujo enunciado pede 'contém'; não estenda a busca às outras categorias.
 - Dê às agregações aliases distintos dos campos físicos (ex.: total_febre, não febre),
   pois o ClickHouse pode substituir o alias no WHERE e rejeitar a consulta.
+- Delimite identificadores com acentos ou espaços usando crases, inclusive suas referências.
+- Não acrescente listas de categorias não solicitadas para restringir um pedido de todos os registros.
 - IS NOT NULL não exclui ''. Para texto não vazio, use coluna != '' ou notEmpty(coluna).
 - Nunca compare coluna numérica com ''. Se o pedido filtra sua representação textual,
   use toString(coluna) != ''; preserve separadamente filtros positivos como CNES > 0.
@@ -51,10 +53,52 @@ Contrato analítico (prevalece sobre exemplos):
 """
 
 
+def quote_special_identifiers(tree):
+    for identifier in tree.find_all(exp.Identifier):
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', identifier.name):
+            identifier.set('quoted', True)
+    return tree
+
+
+def group_period_alternatives(tree):
+    for where in tree.find_all(exp.Where):
+        predicate = where.this
+        if not isinstance(predicate, exp.Or) or not isinstance(predicate.left, exp.And):
+            continue
+        period, first = predicate.left.left, predicate.left.right
+        if not (isinstance(period, exp.EQ) and isinstance(period.left, exp.Column)
+                and period.left.name.lower() == 'comp' and isinstance(period.right, exp.Subquery)):
+            continue
+        alternatives = (first, predicate.right)
+        if not all(isinstance(item, (exp.Like, exp.EQ)) and isinstance(item.right, exp.Literal)
+                   for item in alternatives):
+            continue
+        if first.left != predicate.right.left or not first.left.find(exp.Column):
+            continue
+        where.set('this', exp.and_(period.copy(), exp.or_(first.copy(), predicate.right.copy())))
+
+
 def prepare_sql(sql, question):
-    """Protect analytical division from zero; never guess filters or grouping."""
-    tree = parse_one(sql, read='clickhouse')
+    """Quote special identifiers and protect division; never guess filters or grouping."""
+    tree = quote_special_identifiers(parse_one(sql, read='clickhouse'))
     q = normalize(question)
+    if 'remover espacos nas extremidades' in q and 'comeca com' in q:
+        for match in tree.find_all(exp.Like):
+            field, pattern = match.this, match.expression
+            if not (isinstance(field, exp.Column) and isinstance(pattern, exp.Literal) and pattern.is_string):
+                continue
+            if not re.search(r'\b' + re.escape(field.name.lower()) + r'\b,?\s+apos remover espacos nas extremidades,?\s+comeca com', q):
+                continue
+            prefix = pattern.this.lstrip(' ').removesuffix('%')
+            if pattern.this.endswith('%') and prefix.isalnum() and f"'{prefix}'" in question:
+                match.set('this', exp.Anonymous(this='trimBoth', expressions=[field.copy()]))
+                match.set('expression', exp.Literal.string(prefix + '%'))
+    if 'sem distinguir maiusculas' in q:
+        likes = list(tree.find_all(exp.Like))
+        if len(likes) == 1 and type(likes[0]) is exp.Like:
+            likes[0].replace(exp.ILike(**likes[0].args))
+    if re.search(r'maior (?:competencia|comp)\b|competencia mais recente', q):
+        group_period_alternatives(tree)
     if 'nulo' in q or 'null' in q or re.search(r'percentual|porcentagem|percentagem|\brazao\b|para cada registro|registros.*por ubs', q):
         for division in tree.find_all(exp.Div):
             denominator = division.expression
@@ -69,11 +113,11 @@ def explicitly_mentions_column(question, column):
     if not mentions:
         return False
     # Generic nouns need evidence of an identifier, not just prose.
-    if column.lower() not in {'nome', 'descricao', 'codigo', 'tipo', 'valor', 'municipio'}:
+    if column.lower() not in {'nome', 'descricao', 'codigo', 'tipo', 'valor', 'municipio', 'uti'}:
         return True
     for match in mentions:
         before, after = question[:match.start()], question[match.end():]
-        if match.group().isupper() and not question.isupper():
+        if column.lower() != 'uti' and match.group().isupper() and not question.isupper():
             return True
         if before.endswith('`') and after.startswith('`'):
             return True
@@ -92,8 +136,25 @@ def contract_errors(sql, question, columns=()):
         return ['SQL não pôde ser analisado']
     q = normalize(question)
     errors = []
+    for select in tree.find_all(exp.Select):
+        if select.args.get('group') or not any(isinstance(item.unalias(), exp.AggFunc)
+                                                for item in select.expressions):
+            continue
+        if any(isinstance(item.unalias(), exp.Case) and item.find(exp.Column)
+               and not item.find(exp.AggFunc, exp.Window, exp.Subquery) for item in select.expressions):
+            errors.append('CASE por linha junto de agregação sem GROUP BY. Classifique as linhas sem COUNT em uma CTE e agrupe o resultado na próxima etapa.')
     # Technical field names explicitly requested must not disappear.
     used = {c.name.lower() for c in tree.find_all(exp.Column)}
+    if 'nome do indicador' in q and tree.find(exp.Union):
+        for branch in tree.find_all(exp.Select):
+            if not isinstance(branch.parent, exp.Union):
+                continue
+            labels = [item.unalias().this for item in branch.expressions
+                      if isinstance(item.unalias(), exp.Literal) and item.unalias().is_string]
+            fields = {column.name for column in branch.find_all(exp.Column)
+                      if explicitly_mentions_column(question, column.name)}
+            if len(fields) == len(labels) == 1 and labels[0] not in fields:
+                errors.append(f"Retorne o identificador literal '{next(iter(fields))}' como nome do indicador neste ramo.")
     if re.search(r'para cada registro|registros.*por ubs|\brazao\b', q) and not next(tree.find_all(exp.Div), None):
         errors.append('Foi pedida uma razão: calcule numerador / NULLIF(denominador, 0), não apenas contagens separadas')
     if 'faixa' in q and ('etaria' in q or 'idade' in q):
@@ -106,12 +167,14 @@ def contract_errors(sql, question, columns=()):
             and len(tree.expressions) != 1):
         errors.append('A pergunta pede somente um percentual: projete apenas essa métrica, sem contagens auxiliares')
     scale_question = re.sub(r'nao (?:em )?(?:percentual|porcentagem|percentagem)', '', q)
+    if re.search(r'\bmultipli(?:que|car) (?:a )?razao por 100\b', q):
+        scale_question += ' percentual'
     if re.search(r'percentual|porcentagem|percentagem|%', scale_question) and next(tree.find_all(exp.Div), None):
         scalars = {literal.this for literal in tree.find_all(exp.Literal) if not literal.is_string}
         if not scalars.intersection({'100', '100.0', '0.01'}):
             errors.append('Percentual exige escala 0 a 100, não apenas a razão; multiplique o numerador por 100.0')
     ratio_only = (bool(re.search(r'\brazao\b|para cada registro|registros.*por ubs', q))
-                  and not re.search(r'percentual|porcentagem|percentagem', q))
+                  and not re.search(r'percentual|porcentagem|percentagem|%', scale_question))
     if ratio_only or (re.search(r'nao (?:em )?percentual', q) and re.search(r'\brazao\b', q)):
         for multiplication in tree.find_all(exp.Mul):
             if any(isinstance(value, exp.Literal) and value.this in {'100','100.0'}
@@ -157,8 +220,9 @@ def contract_errors(sql, question, columns=()):
     # Restrict to ordered outer queries without selection, windows or extrema of a metric.
     metric_extrema = [node for node in tree.find_all(exp.Max, exp.Min)
                       if not (isinstance(node.this, exp.Column) and node.this.name.lower() == 'comp')]
-    if ('empatad' in q and re.search(r'\bmaior|\bmenor|\bmais registros|\bmais leitos|\bmais notificacoes', q) and tree.args.get('order')
-            and not any(tree.args.get(k) for k in ('where', 'having', 'qualify', 'limit'))
+    if (re.search(r'empatad|empates', q) and re.search(r'\bmaior|\bmenor|\bmais registros|\bmais leitos|\bmais notificacoes', q) and tree.args.get('order')
+            and not any(tree.args.get(k) for k in ('having', 'qualify', 'limit'))
+            and not (where and where.find(exp.Subquery))
             and not metric_extrema and not next(tree.find_all(exp.Window), None)):
         errors.append('ORDER BY apenas ordena o ranking; filtre a métrica pelo MAX/MIN global para retornar somente os extremos empatados')
     if isinstance(columns, dict):

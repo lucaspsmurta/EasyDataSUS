@@ -46,9 +46,9 @@ def health_check():
 
 
 @app.get("/health/ready")
-def readiness_check():
-    """Informa se Ollama, modelo, ClickHouse, tabelas e permissões estão prontos."""
-    return check_runtime_readiness()
+def readiness_check(model: str = "deepseek-local"):
+    """Verifica o provedor selecionado, ClickHouse, tabelas e permissões."""
+    return check_runtime_readiness(model)
 
 @app.get("/")
 def root():

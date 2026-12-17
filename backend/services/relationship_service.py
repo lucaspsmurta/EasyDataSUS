@@ -1,5 +1,7 @@
 import json
 import logging
+import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -32,6 +34,8 @@ class Relationship:
     use_latest_target_period: bool = False
     limitation_keywords: Tuple[str, ...] = ()
     result_notes: Tuple[str, ...] = ()
+    source_key_expression: str = ""
+    target_key_expression: str = ""
 
 
 class RelationshipService:
@@ -72,6 +76,8 @@ class RelationshipService:
                 use_latest_target_period=bool(item.get("use_latest_target_period", False)),
                 limitation_keywords=tuple(item.get("limitation_keywords", [])),
                 result_notes=tuple(item.get("result_notes", [])),
+                source_key_expression=item.get("source_key_expression", ""),
+                target_key_expression=item.get("target_key_expression", ""),
             )
             self._validate_relationship(relationship)
             relationships.append(relationship)
@@ -115,11 +121,18 @@ class RelationshipService:
     def list_relationships(self) -> List[Relationship]:
         return list(self._relationships)
 
-    def find_relationships(self, datasets: List[str]) -> List[Relationship]:
+    def find_relationships(self, datasets: List[str], question: str = "") -> List[Relationship]:
         dataset_set = set(datasets)
+        text = "".join(c for c in unicodedata.normalize("NFKD", question.lower()) if not unicodedata.combining(c))
+        dimension = None
+        if re.search(r"\bmunicip(?:io|ios|al|ais)\b", text):
+            dimension = "municipality"
+        elif re.search(r"\b(?:estado|estados|uf|ufs|unidade federativa|unidades federativas)\b", text):
+            dimension = "state"
         return [
             relationship for relationship in self._relationships
             if {relationship.source_dataset, relationship.target_dataset}.issubset(dataset_set)
+            and (dimension is None or relationship.common_dimension == dimension)
         ]
 
     def find_direct_relationship(self, source_dataset: str, target_dataset: str) -> Optional[Relationship]:

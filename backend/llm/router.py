@@ -1,9 +1,15 @@
 import os
 
 from llm.ollama_provider import OllamaProvider
+from llm.maritaca_provider import MaritacaProvider
 
 # Mapeamento de nomes amigáveis para modelos Ollama
 MODELS = {
+    "sabia": {
+        "model_env": "MARITACA_MODEL",
+        "default_model": "sabia-4",
+        "description": "Sabiá via API Maritaca",
+    },
     "deepseek-local": {
         "model_env": "OLLAMA_MODEL",
         "default_model": "deepseek-coder:6.7b-base-q4_K_M",
@@ -30,8 +36,16 @@ MODELS = {
 }
 
 
+def get_provider_name(model_name):
+    return "maritaca" if model_name == "sabia" or (model_name or "").startswith(("sabia-", "sabiazinho-")) else "ollama"
+
+
 def get_model_identifier(model_name: str = "deepseek-local") -> str:
     """Resolve o identificador Ollama, incluindo sobrescritas do ambiente."""
+    if get_provider_name(model_name) == "maritaca":
+        if model_name == "sabia":
+            return os.getenv("MARITACA_MODEL", "sabia-4").strip() or "sabia-4"
+        return model_name
     if model_name and ":" in model_name:
         return model_name
 
@@ -61,6 +75,8 @@ def get_llm(model_name: str = "deepseek-local"):
         OllamaProvider configurado com o modelo escolhido
     """
     
+    if get_provider_name(model_name) == "maritaca":
+        return MaritacaProvider(get_model_identifier(model_name))
     if model_name and ":" in model_name:
         return OllamaProvider(model_name, model_name)
 

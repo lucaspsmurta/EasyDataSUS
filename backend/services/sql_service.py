@@ -12,6 +12,8 @@ from services.analytical_contract import SQL_INSTRUCTIONS, contract_errors, prep
 from services.generation_diagnostics import record
 from services.question_intent import analytical_intent, intent_context
 from services.domain_requirements import domain_errors, domain_context
+from services import conversational_sql
+from services.analytical_specification import render_specification
 from services.sql_repair import generation_attempts, repair_prompt
 from services.safe_fallback import fallback_sql
 from llm.router import get_llm
@@ -69,7 +71,7 @@ def _format_examples(examples) -> str:
         return str(examples)
     return ""
 
-def extract_sql(text: str) -> str:
+def extract_sql(text: str, *, raise_parse_error: bool = False) -> str:
     """Keep complete CTEs; reject partial SQL, prose and multiple statements."""
     from sqlglot import parse, exp
     if not isinstance(text, str) or not text.strip():
@@ -88,6 +90,8 @@ def extract_sql(text: str) -> str:
             return None
         return candidate.rstrip(';').strip()
     except Exception:
+        if raise_parse_error:
+            raise
         return None
 
 def validate_sql_syntax(sql: str, dataset: str = "covid-19-vacinacao", original_question: str = "") -> bool:
@@ -470,6 +474,8 @@ def generate_sql(
     dataset: str = "covid-19-vacinacao",
     return_mode: bool = False,
     sql_validator=None,
+    conversational=False,
+    specification=None,
 ):
     """
     Gera SQL com contexto de domínio e uma tentativa de correção.
@@ -533,6 +539,10 @@ Regras do domínio:
 {domain_context(question, [dataset])}
 Pergunta: {question}
 """
+    if conversational:
+        prompt += conversational_sql.guidance(question)
+        if specification:
+            prompt += render_specification(specification)
 
     try:
         response = llm.generate(
@@ -554,6 +564,8 @@ Pergunta: {question}
                 errors = contract_errors(sql, question, schema_columns) if sql else ["SQL vazio"]
                 if sql:
                     errors.extend(domain_errors(sql, question, [dataset]))
+                    if conversational:
+                        errors.extend(conversational_sql.violations(sql, question, [dataset]))
                 if sql and not validate_sql_syntax(sql, dataset, question):
                     errors.append("Consulta inválida ou incompatível com a intenção")
                 if sql:

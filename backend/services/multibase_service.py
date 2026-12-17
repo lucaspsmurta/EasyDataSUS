@@ -11,9 +11,11 @@ from llm.router import get_llm
 from metadata.loader import load_metadata
 from services.relationship_service import Relationship, relationship_service
 from services.sql_service import extract_sql
-from services.analytical_contract import SQL_INSTRUCTIONS, contract_errors, prepare_sql, normalize
+from services.analytical_contract import SQL_INSTRUCTIONS, contract_errors, prepare_sql, normalize, quote_special_identifiers
 from services.question_intent import intent_context
 from services.domain_requirements import domain_errors, domain_context
+from services import conversational_sql
+from services.analytical_specification import render_specification
 from services.sql_repair import generation_attempts, repair_prompt
 from services.generation_diagnostics import record
 
@@ -42,6 +44,34 @@ class SqlValidationResult:
     joins: List[str]
     ctes: List[str]
     errors: List[str]
+
+
+def rename_shadowing_ctes(sql, physical):
+    from sqlglot.optimizer.scope import Scope, traverse_scope
+    tree = parse_one(sql, read='clickhouse')
+    clause = tree.args.get('with_') or tree.args.get('with')
+    if not clause or clause.args.get('recursive'):
+        return sql
+    taken = {node.name.lower() for node in tree.find_all(exp.Identifier)}
+    scopes = list(traverse_scope(tree))
+    changed = False
+    for cte in clause.expressions:
+        name = cte.alias_or_name
+        if name.lower() not in physical or not isinstance(cte, exp.CTE):
+            continue
+        replacement = 'agg_' + name
+        while replacement.lower() in taken:
+            replacement += '_cte'
+        taken.add(replacement.lower())
+        for scope in scopes:
+            for table, source in scope.selected_sources.values():
+                if isinstance(table, exp.Table) and isinstance(source, Scope) and source.expression is cte.this:
+                    if not table.alias:
+                        table.set('alias', exp.TableAlias(this=table.this.copy()))
+                    table.set('this', exp.to_identifier(replacement))
+        cte.args['alias'].set('this', exp.to_identifier(replacement))
+        changed = True
+    return tree.sql(dialect='clickhouse') if changed else sql
 
 
 class MultibaseService:
@@ -256,8 +286,8 @@ class MultibaseService:
                 if isinstance(detail, dict):
                     description = detail.get("description") or detail.get("descricao") or ""
                     dtype = detail.get("type") or detail.get("tipo") or ""
-                    prompt_parts.append(f"  Campo de referência: {get_table_name(dataset_id)}.{name} ({dtype}): {description}")
-                    values = detail.get('mapeamento') or detail.get('exemplos') or detail.get('examples')
+                    prompt_parts.append(f"  {name}: {description}")
+                    values = detail.get('mapeamento')
                     if values:
                         prompt_parts.append(f"  Valores documentados de {name}: {values}")
 
@@ -265,8 +295,10 @@ class MultibaseService:
         prompt_parts.append("Relacionamentos permitidos:")
         if relationships:
             for relationship in relationships:
+                source_key = relationship.source_key_expression or f"{relationship.source_table}.{relationship.source_column}"
+                target_key = relationship.target_key_expression or f"{relationship.target_table}.{relationship.target_column}"
                 prompt_parts.append(
-                    f"- Chave de junção: {relationship.source_table}.{relationship.source_column} = {relationship.target_table}.{relationship.target_column} | "
+                    f"- Chave de junção normalizada: {source_key} = {target_key} | "
                     f"cardinalidade {relationship.cardinality} | pré-agregação {relationship.requires_preaggregation}"
                 )
                 if relationship.analytical_notes:
@@ -284,14 +316,27 @@ class MultibaseService:
         prompt_parts.append("- Use only SELECT or WITH followed by SELECT")
         prompt_parts.append("- Preserve os alias e colunas de junção permitidas")
         prompt_parts.append("- Para muitos-para-muitos, agregue cada lado antes do JOIN")
+        prompt_parts.append("- Calcule as chaves normalizadas nas CTEs, agrupe por essas expressões e faça JOIN pelos aliases. Não compare códigos numéricos de UF com siglas.")
+        prompt_parts.append("- Se a pergunta pede preservar entidades sem informação na outra base, use LEFT JOIN e marcador de presença na CTE direita para retornar NULL quando ausente (ClickHouse pode preencher ausências com zero). Zero informado não é ausência.")
+        prompt_parts.append("- Medianas de um conjunto comum devem ser calculadas após formar a interseção e aplicar seus filtros, antes de selecionar acima/abaixo da mediana. Use subconsultas escalares para esses limiares.")
         prompt_parts.append("- Entidades comuns/presentes nas duas bases: INNER JOIN. FULL OUTER JOIN inclui entidades presentes em apenas uma base e muda a resposta.")
         prompt_parts.append("- Calcule cada métrica na sua base de origem: identificador de notificação não substitui CNES. Não use COALESCE para intercambiar métricas de entidades diferentes.")
         prompt_parts.append("- Dialeto: ClickHouse")
         prompt_parts.append("- Retorne apenas SQL")
         prompt_parts.append(SQL_INSTRUCTIONS)
+        prompt_parts.append("- Exemplos de valores nos metadados não são filtros: não restrinja UFs a uma lista de exemplos.")
+        prompt_parts.append("- Construa uma CTE agregada por base, depois uma CTE de interseção. Evite autojunções e combinações redundantes. A competência é MAX(COMP) global, não por UF.")
+        prompt_parts.append("- Alias de saída não é campo físico: use campo_fisico AS alias e referencie apenas aliases realmente projetados pelas CTEs.")
+        if 'mediana' in normalize(question):
+            prompt_parts.append("- Para mediana com média dos centrais, em CTE separada use arraySort(groupArray(medida)) AS a sobre o universo comum. Para length(a)>0, use (toFloat64(a[intDiv(length(a)+1,2)]) + toFloat64(a[intDiv(length(a)+2,2)])) / 2. Use subconsultas escalares no WHERE, não JOIN de limiares nem funções com dois pares de parênteses.")
+        prompt_parts.append("- Aplique a competência mais recente na CTE da fonte temporal antes de agrupar, se pedida. Em LEFT JOIN que deve preservar ausência, projete 1 AS presente na fonte direita e use if(d.presente=1,d.valor,NULL) para a medida. Não substitua medidas ausentes por zero.")
+        prompt_parts.append("- Nomes de CTE devem diferir dos nomes de tabelas físicas. Para comparar com CTE escalar, use (SELECT campo FROM cte), não cte.campo fora do FROM.")
         prompt_parts.append(intent_context(question))
         prompt_parts.append(domain_context(question, selected_datasets))
         prompt_parts.append(f"Pergunta a responder (preserve os filtros de cada entidade): {question}")
+        for relationship in relationships:
+            if relationship.source_key_expression or relationship.target_key_expression:
+                prompt_parts.append(f"Chaves obrigatórias antes do JOIN: {relationship.source_table}: {relationship.source_key_expression or relationship.source_column}; {relationship.target_table}: {relationship.target_key_expression or relationship.target_column}.")
         filter_hints = self._positive_code_filter_hints(question, selected_datasets, relationships)
         if filter_hints:
             prompt_parts.append("Filtros de códigos pedidos (aplique nas respectivas bases antes de agregar): " + "; ".join(filter_hints))
@@ -329,6 +374,8 @@ class MultibaseService:
         selected_datasets: Sequence[str],
         relationships: Sequence[Relationship],
         sql_validator=None,
+        conversational=False,
+        specification=None,
     ) -> Tuple[Optional[str], str]:
         if len(selected_datasets) <= 1:
             return None, "single_dataset"
@@ -346,6 +393,10 @@ class MultibaseService:
                 return deterministic_sql, "deterministic_rule"
 
         prompt = self.build_multibase_prompt(question, selected_datasets, relationships)
+        if conversational:
+            prompt += conversational_sql.guidance(question)
+            if specification:
+                prompt += render_specification(specification)
         llm = get_llm(model_name)
 
         try:
@@ -364,17 +415,24 @@ class MultibaseService:
         history = []
         attempts = generation_attempts()
         for attempt in range(attempts):
+            sql = None
             try:
-                sql = prepare_sql(extract_sql(response), question)
+                sql = extract_sql(response, raise_parse_error=True)
+                if not sql:
+                    raise ValueError('Resposta sem consulta SELECT/WITH única e completa')
+                sql = prepare_sql(sql, question)
+                sql = rename_shadowing_ctes(sql, {get_table_name(dataset).lower() for dataset in selected_datasets})
                 errors = contract_errors(sql, question, self._allowed_columns_by_dataset(selected_datasets))
                 errors.extend(domain_errors(sql, question, selected_datasets))
+                if conversational:
+                    errors.extend(conversational_sql.violations(sql, question, selected_datasets))
                 sql = self.canonicalize_sql_identifiers(sql, selected_datasets)
                 validation = self.validate_sql(sql, selected_datasets, relationships)
                 errors.extend(validation.errors)
                 if not errors and sql_validator is not None:
                     errors.extend(sql_validator(sql))
-            except Exception:
-                sql, errors = None, ["SQL inválido"]
+            except Exception as exc:
+                errors = [f"SQL inválido ({type(exc).__name__}): {exc}"]
             record('sql_validation', attempt=attempt + 1, sql=sql, errors=list(errors))
             if not errors:
                 return sql, "llm"
@@ -533,8 +591,9 @@ ORDER BY s.total_srag DESC, s.ibge ASC
         # Resolve reused aliases within their own scopes.
         for scope in traverse_scope(parsed):
             sources = {}
-            source_aliases = {alias.lower(): alias for alias in scope.sources}
-            for alias, source in scope.sources.items():
+            selected_sources = {alias: source for alias, (_, source) in scope.selected_sources.items()}
+            source_aliases = {alias.lower(): alias for alias in selected_sources}
+            for alias, source in selected_sources.items():
                 if isinstance(source, Scope):
                     names = source.expression.named_selects
                 elif isinstance(source, exp.Table) and source.name in allowed_tables.values():
@@ -543,7 +602,12 @@ ORDER BY s.total_srag DESC, s.ibge ASC
                     names = []
                 sources[alias.lower()] = {name.lower(): name for name in names}
             output_aliases = {node.alias.lower(): node.alias for node in scope.expression.expressions if node.alias}
-            for column in scope.columns:
+            columns = list(scope.columns)
+            order = scope.expression.args.get('order')
+            if order and isinstance(scope.expression, exp.Select):
+                columns.extend(column for column in order.find_all(exp.Column)
+                               if column.find_ancestor(exp.Select) is scope.expression)
+            for column in columns:
                 key = column.name.lower()
                 if column.table:
                     canonical = sources.get(column.table.lower(), {}).get(key)
@@ -564,7 +628,7 @@ ORDER BY s.total_srag DESC, s.ibge ASC
                 if canonical:
                     column.set("this", exp.to_identifier(canonical))
 
-        return parsed.sql(dialect="clickhouse")
+        return quote_special_identifiers(parsed).sql(dialect="clickhouse")
 
     def validate_sql(self, sql: str, selected_datasets: Sequence[str], relationships: Sequence[Relationship]) -> SqlValidationResult:
         if len(selected_datasets) > 1 and not self.relationships_cover(selected_datasets, relationships):
@@ -588,6 +652,12 @@ ORDER BY s.total_srag DESC, s.ibge ASC
             return SqlValidationResult(False, [], [], [], ["A consulta deve começar com SELECT ou WITH seguido de SELECT"])
 
         cte_names = {cte.alias_or_name for cte in parsed.find_all(exp.CTE)} if hasattr(parsed, "find_all") else set()
+        collisions = {name.lower() for name in cte_names} & {get_table_name(dataset).lower() for dataset in selected_datasets}
+        if collisions:
+            return SqlValidationResult(False, [], [], list(cte_names), [
+                'CTE oculta tabela física: ' + ', '.join(sorted(collisions))
+                + '. Renomeie a CTE e suas referências externas; preserve a tabela física dentro da CTE.'
+            ])
         table_nodes = [node for node in parsed.find_all(exp.Table)]
         physical_tables = []
         alias_to_table = {}
@@ -831,7 +901,7 @@ ORDER BY s.total_srag DESC, s.ibge ASC
     def _preaggregated_join_pairs(parsed, relationship: Relationship) -> set[str]:
         """Retorna pares de chaves de saída de CTEs que agregam cada lado da relação."""
 
-        def cte_key_alias(cte, physical_table: str, relationship_column: str) -> Optional[str]:
+        def cte_key_alias(cte, physical_table: str, relationship_column: str, key_expression: str) -> Optional[str]:
             query = cte.this
             table_names = {table.name.lower() for table in query.find_all(exp.Table)}
             if physical_table.lower() not in table_names:
@@ -841,6 +911,9 @@ ORDER BY s.total_srag DESC, s.ibge ASC
             is_distinct = bool(query.args.get("distinct"))
             if group is not None:
                 grouped_columns = {column.name.lower() for column in group.find_all(exp.Column)}
+                for expression in query.expressions:
+                    if isinstance(expression, exp.Alias) and expression.alias.lower() in grouped_columns:
+                        grouped_columns.update(column.name.lower() for column in expression.this.find_all(exp.Column))
             elif is_distinct:
                 grouped_columns = {
                     column.name.lower()
@@ -862,8 +935,15 @@ ORDER BY s.total_srag DESC, s.ibge ASC
                 if isinstance(expression, exp.Alias):
                     source_columns = list(expression.this.find_all(exp.Column))
                     if any(column.name.lower() == relationship_column.lower() for column in source_columns):
+                        if key_expression:
+                            actual = expression.this.copy()
+                            for column in actual.find_all(exp.Column):
+                                column.set("table", None)
+                            expected = parse_one(key_expression, read="clickhouse")
+                            if actual.sql(dialect="clickhouse").lower() != expected.sql(dialect="clickhouse").lower():
+                                continue
                         return expression.alias.lower()
-                if isinstance(expression, exp.Column) and expression.name.lower() == relationship_column.lower():
+                if not key_expression and isinstance(expression, exp.Column) and expression.name.lower() == relationship_column.lower():
                     return expression.name.lower()
 
             return None
@@ -871,11 +951,11 @@ ORDER BY s.total_srag DESC, s.ibge ASC
         source_aliases = []
         target_aliases = []
         for cte in list(parsed.find_all(exp.CTE)) + list(parsed.find_all(exp.Subquery)):
-            source_alias = cte_key_alias(cte, relationship.source_table, relationship.source_column)
+            source_alias = cte_key_alias(cte, relationship.source_table, relationship.source_column, relationship.source_key_expression)
             if source_alias:
                 source_aliases.append(source_alias)
 
-            target_alias = cte_key_alias(cte, relationship.target_table, relationship.target_column)
+            target_alias = cte_key_alias(cte, relationship.target_table, relationship.target_column, relationship.target_key_expression)
             if target_alias:
                 target_aliases.append(target_alias)
 

@@ -3,15 +3,36 @@
   "descricao": "Dados de vacinação COVID-19 no Brasil - DataSUS",
   "fonte": "DataSUS",
   "colunas_principais": {
+    "paciente_id": {
+      "tipo": "String",
+      "descricao": "Identificador do vacinado na fonte. Para pessoas distintas, conte valores distintos não vazios deste campo. Idade e nascimento não identificam uma pessoa. A contagem representa identificadores no recorte, não cobertura populacional."
+    },
+    "paciente_endereco_coIbgeMunicipio": {
+      "tipo": "Nullable(String)",
+      "descricao": "Código IBGE do município de residência. Preserve como texto; não substituir pelo nome municipal nem pelo município do estabelecimento."
+    },
     "paciente_endereco_uf": {
       "tipo": "String",
       "descricao": "Unidade Federativa (Estado)",
-      "exemplos": ["SP", "RJ", "SC", "AC", "ES", "MG", "RS", "BA"]
+      "exemplos": [
+        "SP",
+        "RJ",
+        "SC",
+        "AC",
+        "ES",
+        "MG",
+        "RS",
+        "BA"
+      ]
     },
     "paciente_endereco_nmMunicipio": {
       "tipo": "String",
       "descricao": "Nome do município",
-      "exemplos": ["São Paulo", "Rio de Janeiro", "Florianópolis"]
+      "exemplos": [
+        "São Paulo",
+        "Rio de Janeiro",
+        "Florianópolis"
+      ]
     },
     "paciente_idade": {
       "tipo": "Int32",
@@ -24,7 +45,10 @@
     "paciente_enumSexoBiologico": {
       "tipo": "String",
       "descricao": "Sexo biológico",
-      "exemplos": ["M", "F"]
+      "exemplos": [
+        "M",
+        "F"
+      ]
     },
     "vacina_dataAplicacao": {
       "tipo": "Date",
@@ -33,12 +57,25 @@
     "vacina_nome": {
       "tipo": "String",
       "descricao": "Nome da vacina",
-      "exemplos": ["Pfizer", "AstraZeneca", "Janssen", "Sinovac", "Moderna"]
+      "exemplos": [
+        "Pfizer",
+        "AstraZeneca",
+        "Janssen",
+        "Sinovac",
+        "Moderna"
+      ]
     },
     "vacina_descricao_dose": {
       "tipo": "String",
       "descricao": "Descrição da dose",
-      "exemplos": ["1ª Dose", "2ª Dose", "Reforço", "1º Reforço", "2º Reforço", "3º Reforço"]
+      "exemplos": [
+        "1ª Dose",
+        "2ª Dose",
+        "Reforço",
+        "1º Reforço",
+        "2º Reforço",
+        "3º Reforço"
+      ]
     },
     "vacina_lote": {
       "tipo": "String",
@@ -63,7 +100,11 @@
     "sistema_origem": {
       "tipo": "String",
       "descricao": "Sistema de origem dos dados",
-      "exemplos": ["SIPNI", "CONECTA-SUS", "SI-PNI"]
+      "exemplos": [
+        "SIPNI",
+        "CONECTA-SUS",
+        "SI-PNI"
+      ]
     }
   },
   "exemplos_queries": {
@@ -75,7 +116,17 @@
   "notas": [
     "Para filtrar por data, use vacina_dataAplicacao",
     "Para filtros de texto (estado, município), use = (não LIKE)",
-    "Use COUNT(*) para contar, GROUP BY para agregar",
-    "Sempre use LIMIT para resultados grandes"
-  ]
+    "COUNT(*) conta registros de aplicação; pessoas distintas exigem COUNT(DISTINCT nullIf(trimBoth(paciente_id), '')). Não usar idade como identificador.",
+    "Pelo menos uma dose significa qualquer registro de aplicação; não restringir vacina_descricao_dose a uma lista de categorias sem pedido explícito.",
+    "Use LIMIT somente quando solicitado."
+  ],
+  "entity_identifiers": {
+    "person": "paciente_id"
+  },
+  "identifier_documentation": {
+    "source": "https://wiki.conass.org.br/index.php?title=Cobertura_vacinal_contra_covid-19_por_dose_e_faixa_etária_(versão_preliminar)",
+    "definition": "paciente_id: Identificador do vacinado (dicionário OpenDataSUS reproduzido pelo CONASS).",
+    "checked_at": "2026-12-09",
+    "scope": "Deduplicação pelo identificador informado pela fonte; não verifica a identidade civil nem a cobertura nacional."
+  }
 }
