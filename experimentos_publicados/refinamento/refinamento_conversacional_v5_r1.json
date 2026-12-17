@@ -1,0 +1,3524 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "strategy": "llm_first",
+  "protocol": "conversational_v5",
+  "snapshot_unchanged": true,
+  "valid_for_claims": false,
+  "max_turns": 4,
+  "protocol_limitations": [
+    "Roteiro predefinido, não avaliação com usuários reais. A correspondência de temas é heurística."
+  ],
+  "script_description": "Simulação C: respostas naturais por tópico solicitado.",
+  "catalogo": "referencias_68_estruturadas_v2.json",
+  "summary": {
+    "total": 68,
+    "correct": 24,
+    "execution_accuracy": 0.35294117647058826,
+    "operational_successes": 52,
+    "execution_attempts": 62,
+    "stopped_before_execution": 6,
+    "dialogue_statuses": {
+      "executed": 52,
+      "confirmation_review_error": 1,
+      "execution_failed": 10,
+      "unsupported": 2,
+      "request_error": 3
+    },
+    "with_clarification": 57,
+    "semantic_clarifications": 0,
+    "confirmed_plans": 62
+  },
+  "results": [
+    {
+      "id": 1,
+      "status": "executed",
+      "elapsed_seconds": 487.125,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(vacina_descricao_dose) AS total_doses FROM vacinacao",
+        "columns": [
+          "total_doses"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantas doses de vacina contra a COVID-19 foram registradas no conjunto de dados carregado?",
+      "executed_question": "Quantas doses de vacina contra a COVID-19 foram registradas no conjunto de dados carregado?"
+    },
+    {
+      "id": 2,
+      "status": "executed",
+      "elapsed_seconds": 327.531,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 0
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_empty",
+        "success": true,
+        "sql": "WITH cte AS (SELECT paciente_endereco_uf AS UF, COUNT(DISTINCT paciente_id) AS Contagem_de_registros_de_primeira_dose FROM vacinacao WHERE vacina_descricao_dose = '1ª dose' GROUP BY paciente_endereco_uf) SELECT UF, Contagem_de_registros_de_primeira_dose FROM cte WHERE Contagem_de_registros_de_primeira_dose = (SELECT MAX(Contagem_de_registros_de_primeira_dose) FROM cte)",
+        "columns": [
+          "UF",
+          "Contagem_de_registros_de_primeira_dose"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado apresentou o maior número de registros de primeira dose de COVID-19?",
+      "executed_question": "Qual estado apresentou o maior número de registros de primeira dose de COVID-19?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSe houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 3,
+      "status": "executed",
+      "elapsed_seconds": 155.703,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT paciente_id) AS contagem FROM vacinacao WHERE vacina_descricao_dose = '2ª Dose'",
+        "columns": [
+          "contagem"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos registros de segunda dose contra a COVID-19 existem no conjunto de dados carregado?",
+      "executed_question": "Quantos registros de segunda dose contra a COVID-19 existem no conjunto de dados carregado?"
+    },
+    {
+      "id": 4,
+      "status": "confirmation_review_error",
+      "elapsed_seconds": 147.921,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {},
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a quantidade de primeiras doses menos a de segundas doses."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        }
+      ],
+      "original_question": "Qual é a diferença entre registros de primeira dose e segunda dose por estado?",
+      "executed_question": null
+    },
+    {
+      "id": 5,
+      "status": "executed",
+      "elapsed_seconds": 172.953,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 3
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT vacina_descricao_dose, COUNT(*) AS total_doses FROM vacinacao WHERE vacina_descricao_dose IN ('1ª Dose', '2ª Dose', 'Reforço') GROUP BY vacina_descricao_dose ORDER BY vacina_descricao_dose",
+        "columns": [
+          "vacina_descricao_dose",
+          "total_doses"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Divida o número de reforços pelo de primeiras doses, sem transformar em porcentagem."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos registros de doses de reforço existem em relação aos registros de primeira dose?",
+      "executed_question": "Quantos registros de doses de reforço existem em relação aos registros de primeira dose?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nDivida o número de reforços pelo de primeiras doses, sem transformar em porcentagem."
+    },
+    {
+      "id": 6,
+      "status": "executed",
+      "elapsed_seconds": 168.094,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 2,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT 100.0 * countIf(paciente_enumSexoBiologico = 'F') / nullIf(countIf(paciente_enumSexoBiologico = 'M'), 0) AS percentual FROM vacinacao",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "A unidade de contagem é pessoas distintas ou doses registradas?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem de cada sexo entre os registros identificados como feminino ou masculino. Quero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é o percentual de mulheres em relação a homens na campanha de vacinação?",
+      "executed_question": "Qual é o percentual de mulheres em relação a homens na campanha de vacinação?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero a porcentagem de cada sexo entre os registros identificados como feminino ou masculino. Quero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez."
+    },
+    {
+      "id": 7,
+      "status": "executed",
+      "elapsed_seconds": 172.906,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH faixas_etarias AS (SELECT paciente_idade, CASE WHEN paciente_idade >= 0 AND paciente_idade <= 18 THEN '0-18 anos' WHEN paciente_idade > 18 AND paciente_idade <= 59 THEN '19-59 anos' WHEN paciente_idade > 59 THEN '60 anos ou mais' END AS faixa_etaria, COUNT(*) AS numero_registros FROM vacinacao WHERE paciente_idade >= 0 GROUP BY paciente_idade, faixa_etaria) SELECT faixa_etaria, numero_registros FROM faixas_etarias WHERE numero_registros = (SELECT MIN(numero_registros) FROM faixas_etarias)",
+        "columns": [
+          "faixa_etaria",
+          "numero_registros"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais faixas etárias devo usar e como tratar idades desconhecidas?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Separe em até 18 anos, de 19 a 59 e de 60 em diante. Desconsidere idades desconhecidas ou negativas. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual faixa etária teve menor número de registros de vacinação?",
+      "executed_question": "Qual faixa etária teve menor número de registros de vacinação?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSepare em até 18 anos, de 19 a 59 e de 60 em diante. Desconsidere idades desconhecidas ou negativas. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 8,
+      "status": "executed",
+      "elapsed_seconds": 202.515,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_vacinas AS (SELECT paciente_endereco_coIbgeMunicipio, paciente_endereco_uf, COUNT(*) AS contagem FROM vacinacao WHERE NOT (paciente_endereco_coIbgeMunicipio IS NULL) AND paciente_endereco_coIbgeMunicipio <> '' GROUP BY paciente_endereco_coIbgeMunicipio, paciente_endereco_uf) SELECT paciente_endereco_coIbgeMunicipio, paciente_endereco_uf, contagem FROM cte_vacinas WHERE contagem = (SELECT MAX(contagem) FROM cte_vacinas) ORDER BY contagem DESC",
+        "columns": [
+          "paciente_endereco_coIbgeMunicipio",
+          "paciente_endereco_uf",
+          "contagem"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?",
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o endereço de residência da pessoa vacinada. Identifique cada município pelo código do IBGE e pelo estado. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais municípios apresentam maior número de registros de vacinação contra a COVID-19?",
+      "executed_question": "Quais municípios apresentam maior número de registros de vacinação contra a COVID-19?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nUse o endereço de residência da pessoa vacinada. Identifique cada município pelo código do IBGE e pelo estado. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 9,
+      "status": "executed",
+      "elapsed_seconds": 189.437,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 83,
+        "actual_row_count": 1937
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT paciente_idade, paciente_endereco_uf, COUNT(paciente_id) AS contagem FROM vacinacao WHERE paciente_idade >= 0 GROUP BY paciente_idade, paciente_endereco_uf ORDER BY paciente_endereco_uf, paciente_idade",
+        "columns": [
+          "paciente_idade",
+          "paciente_endereco_uf",
+          "contagem"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais faixas etárias devo usar e como tratar idades desconhecidas?",
+              "A unidade de contagem é pessoas distintas ou doses registradas?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Separe em até 18 anos, de 19 a 59 e de 60 em diante. Desconsidere idades desconhecidas ou negativas. Quero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez. Use o endereço de residência da pessoa vacinada."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de vacinados por faixa etária e estado (análise de duas dimensões)?",
+      "executed_question": "Qual é a distribuição de vacinados por faixa etária e estado (análise de duas dimensões)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSepare em até 18 anos, de 19 a 59 e de 60 em diante. Desconsidere idades desconhecidas ou negativas. Quero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez. Use o endereço de residência da pessoa vacinada."
+    },
+    {
+      "id": 10,
+      "status": "executed",
+      "elapsed_seconds": 146.047,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 5,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT sistema_origem, COUNT(*) AS contagem_doses FROM vacinacao GROUP BY sistema_origem",
+        "columns": [
+          "sistema_origem",
+          "contagem_doses"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de doses registradas por sistema de origem dos dados?",
+      "executed_question": "Qual é a distribuição de doses registradas por sistema de origem dos dados?"
+    },
+    {
+      "id": 11,
+      "status": "executed",
+      "elapsed_seconds": 170.734,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH total_doses AS (SELECT vacina_descricao_dose, COUNT(*) AS total_doses FROM vacinacao GROUP BY vacina_descricao_dose) SELECT vacina_descricao_dose, (total_doses * 100.0 / SUM(total_doses) OVER ()) AS percentual FROM total_doses ORDER BY percentual DESC LIMIT 1",
+        "columns": [
+          "vacina_descricao_dose",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a participação da vacina mais usada no total de doses, mesmo as sem nome informado."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual vacina foi mais utilizada na campanha (em % de doses totais)?",
+      "executed_question": "Qual vacina foi mais utilizada na campanha (em % de doses totais)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero a participação da vacina mais usada no total de doses, mesmo as sem nome informado."
+    },
+    {
+      "id": 12,
+      "status": "executed",
+      "elapsed_seconds": 189.421,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH fabricante_counts AS (SELECT vacina_fabricante_nome, COUNT(*) AS total_doses FROM vacinacao GROUP BY vacina_fabricante_nome) SELECT vacina_fabricante_nome FROM fabricante_counts WHERE total_doses = (SELECT MAX(total_doses) FROM fabricante_counts)",
+        "columns": [
+          "vacina_fabricante_nome"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual fabricante aparece com maior número de registros de doses aplicadas?",
+      "executed_question": "Qual fabricante aparece com maior número de registros de doses aplicadas?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSe houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 13,
+      "status": "executed",
+      "elapsed_seconds": 230.875,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 45,
+        "actual_row_count": 45
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT formatDateTime(vacina_dataAplicacao, '%Y-%m') AS mes, SUM(CASE WHEN vacina_descricao_dose = '1ª Dose' THEN 1 ELSE 0 END) AS doses_1a, SUM(CASE WHEN vacina_descricao_dose = '2ª Dose' THEN 1 ELSE 0 END) AS doses_2a, SUM(CASE WHEN vacina_descricao_dose = 'Reforço' THEN 1 ELSE 0 END) AS doses_reforco FROM vacinacao GROUP BY mes ORDER BY mes",
+        "columns": [
+          "mes",
+          "doses_1a",
+          "doses_2a",
+          "doses_reforco"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual período deve entrar na análise?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todo o período disponível."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a evolução temporal de doses aplicadas por mês (tendência da campanha)?",
+      "executed_question": "Qual é a evolução temporal de doses aplicadas por mês (tendência da campanha)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todo o período disponível."
+    },
+    {
+      "id": 14,
+      "status": "executed",
+      "elapsed_seconds": 232.141,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH monthly_vaccinations AS (SELECT paciente_endereco_uf AS UF, toYYYYMM(vacina_dataAplicacao) AS data, COUNT(*) AS total_doses FROM vacinacao GROUP BY UF, toYYYYMM(vacina_dataAplicacao)) SELECT UF, total_doses FROM monthly_vaccinations WHERE total_doses = (SELECT MAX(total_doses) FROM monthly_vaccinations)",
+        "columns": [
+          "UF",
+          "total_doses"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "A unidade de contagem é pessoas distintas ou doses registradas?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez. Use o endereço de residência da pessoa vacinada. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado teve o maior pico de vacinação em um único mês?",
+      "executed_question": "Qual estado teve o maior pico de vacinação em um único mês?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez. Use o endereço de residência da pessoa vacinada. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 15,
+      "status": "executed",
+      "elapsed_seconds": 254.656,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 4,
+        "actual_row_count": 16
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT vacina_descricao_dose, COUNT(*) AS contagem FROM vacinacao GROUP BY vacina_descricao_dose",
+        "columns": [
+          "vacina_descricao_dose",
+          "contagem"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Você deseja contar pessoas distintas ou registros de aplicação?",
+              "Você está interessado em doses individuais (Reforço 1, Reforço 2, etc.) ou em registros de aplicação?",
+              "Você deseja analisar todos os tipos de doses ou apenas um tipo específico?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos registros existem para cada tipo de dose de reforço (Reforço 1, Reforço 2, etc.)?",
+      "executed_question": "Quantos registros existem para cada tipo de dose de reforço (Reforço 1, Reforço 2, etc.)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero contar as doses registradas, mesmo que uma pessoa apareça mais de uma vez."
+    },
+    {
+      "id": 16,
+      "status": "executed",
+      "elapsed_seconds": 207.0,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS \"Quantidade de UBS ativas no Brasil\" FROM atencao_basica WHERE uf = 0",
+        "columns": [
+          "Quantidade de UBS ativas no Brasil"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantas Unidades Básicas de Saúde (UBS) estão ativas no Brasil?",
+      "executed_question": "Quantas Unidades Básicas de Saúde (UBS) estão ativas no Brasil?"
+    },
+    {
+      "id": 17,
+      "status": "executed",
+      "elapsed_seconds": 141.344,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT uf, COUNT(DISTINCT nome) AS NOME_ESTABELECIMENTO FROM atencao_basica WHERE cnes > 0 GROUP BY uf",
+        "columns": [
+          "uf",
+          "NOME_ESTABELECIMENTO"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de UBS por estado?",
+      "executed_question": "Qual é a distribuição de UBS por estado?"
+    },
+    {
+      "id": 18,
+      "status": "executed",
+      "elapsed_seconds": 157.078,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT uf, COUNT(DISTINCT nome) AS Contagem FROM atencao_basica WHERE cnes > 0 GROUP BY uf) SELECT uf, Contagem FROM cte WHERE Contagem = (SELECT MAX(Contagem) FROM cte)",
+        "columns": [
+          "uf",
+          "Contagem"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado tem o maior número absoluto de UBS cadastradas?",
+      "executed_question": "Qual estado tem o maior número absoluto de UBS cadastradas?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSe houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 19,
+      "status": "executed",
+      "elapsed_seconds": 154.296,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT ibge) AS MUNICIPIO FROM atencao_basica WHERE cnes > 0",
+        "columns": [
+          "MUNICIPIO"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Em quantos municípios há pelo menos uma UBS cadastrada?",
+      "executed_question": "Em quantos municípios há pelo menos uma UBS cadastrada?"
+    },
+    {
+      "id": 20,
+      "status": "execution_failed",
+      "elapsed_seconds": 222.75,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o código do IBGE para diferenciar os municípios. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais municípios possuem o maior número de UBS cadastradas?",
+      "executed_question": null
+    },
+    {
+      "id": 21,
+      "status": "execution_failed",
+      "elapsed_seconds": 213.062,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o código do IBGE para diferenciar os municípios. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual município tem o maior número de UBS cadastradas no recorte carregado?",
+      "executed_question": null
+    },
+    {
+      "id": 22,
+      "status": "execution_failed",
+      "elapsed_seconds": 223.563,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o código do IBGE para diferenciar os municípios."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é o padrão de distribuição de UBS nos municípios da região Nordeste?",
+      "executed_question": null
+    },
+    {
+      "id": 23,
+      "status": "executed",
+      "elapsed_seconds": 150.187,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS \"Quantidade de UBS com informações completas de localização\" FROM atencao_basica WHERE latitude <> 0 AND longitude <> 0",
+        "columns": [
+          "Quantidade de UBS com informações completas de localização"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantas UBS possuem informações completas de localização (latitude/longitude)?",
+      "executed_question": "Quantas UBS possuem informações completas de localização (latitude/longitude)?"
+    },
+    {
+      "id": 24,
+      "status": "executed",
+      "elapsed_seconds": 165.844,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT ibge, COUNT(*) AS num_ubs FROM atencao_basica WHERE cnes > 0 AND latitude <> 0 AND longitude <> 0 GROUP BY ibge) SELECT ibge, num_ubs FROM cte WHERE num_ubs = (SELECT MAX(num_ubs) FROM cte)",
+        "columns": [
+          "ibge",
+          "num_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o código do IBGE para diferenciar os municípios. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais municípios possuem maior número de UBS com coordenadas geográficas registradas?",
+      "executed_question": "Quais municípios possuem maior número de UBS com coordenadas geográficas registradas?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nUse o código do IBGE para diferenciar os municípios. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 25,
+      "status": "executed",
+      "elapsed_seconds": 154.563,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 33696,
+        "actual_row_count": 33696
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT bairro, ibge AS MUNICIPIO, uf, COUNT(*) AS Contagem_de_UBS FROM atencao_basica WHERE cnes > 0 GROUP BY bairro, ibge, uf ORDER BY Contagem_de_UBS DESC",
+        "columns": [
+          "bairro",
+          "MUNICIPIO",
+          "uf",
+          "Contagem_de_UBS"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Devo agrupar por município e estado para distinguir bairros de mesmo nome?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Separe os bairros por município e estado."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de UBS por bairro no conjunto de dados carregado?",
+      "executed_question": "Qual é a distribuição de UBS por bairro no conjunto de dados carregado?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSepare os bairros por município e estado."
+    },
+    {
+      "id": 26,
+      "status": "executed",
+      "elapsed_seconds": 118.094,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT uf, COUNT(DISTINCT cnes) AS \"Contagem de UBS\" FROM atencao_basica WHERE cnes > 0 GROUP BY uf",
+        "columns": [
+          "uf",
+          "Contagem de UBS"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de UBS por código de UF?",
+      "executed_question": "Qual é a distribuição de UBS por código de UF?"
+    },
+    {
+      "id": 27,
+      "status": "executed",
+      "elapsed_seconds": 158.594,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_ubs_por_uf AS (SELECT uf, COUNT(DISTINCT cnes) AS Contagem_de_UBS FROM atencao_basica WHERE cnes > 0 GROUP BY uf) SELECT uf, Contagem_de_UBS FROM cte_ubs_por_uf WHERE Contagem_de_UBS = (SELECT MAX(Contagem_de_UBS) FROM cte_ubs_por_uf)",
+        "columns": [
+          "uf",
+          "Contagem_de_UBS"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual código de UF concentra o maior número de UBS cadastradas?",
+      "executed_question": "Qual código de UF concentra o maior número de UBS cadastradas?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nSe houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 28,
+      "status": "executed",
+      "elapsed_seconds": 175.313,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT uf, COUNT(*) AS UBS FROM atencao_basica WHERE logradouro <> '' AND bairro <> '' GROUP BY uf",
+        "columns": [
+          "uf",
+          "UBS"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantas UBS possuem logradouro e bairro registrados?",
+      "executed_question": "Quantas UBS possuem logradouro e bairro registrados?"
+    },
+    {
+      "id": 29,
+      "status": "executed",
+      "elapsed_seconds": 238.094,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 449,
+        "actual_row_count": 449
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT bairro, COUNT(*) AS total_ubs FROM atencao_basica WHERE ibge = 355030 GROUP BY bairro",
+        "columns": [
+          "bairro",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida específica você deseja obter? Pessoas distintas ou doses/registros?",
+              "Você deseja considerar todas as localidades ou um escopo específico?",
+              "Qual é o período de interesse? Todo o período ou um intervalo específico?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Conte cada UBS cadastrada uma única vez pelo seu número de cadastro válido. Só o município de código 355030. Considere todo o período disponível."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de UBS por bairro no município com código IBGE 355030?",
+      "executed_question": "Qual é a distribuição de UBS por bairro no município com código IBGE 355030?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConte cada UBS cadastrada uma única vez pelo seu número de cadastro válido. Só o município de código 355030. Considere todo o período disponível."
+    },
+    {
+      "id": 30,
+      "status": "executed",
+      "elapsed_seconds": 169.937,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 720,
+        "actual_row_count": 720
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge, COUNT(DISTINCT cnes) AS num_ubs FROM atencao_basica WHERE cnes > 0 GROUP BY ibge) SELECT ibge, num_ubs FROM cte_municipios WHERE num_ubs = (SELECT MIN(num_ubs) FROM cte_municipios)",
+        "columns": [
+          "ibge",
+          "num_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o código do IBGE para diferenciar os municípios. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais municípios possuem menor número de UBS cadastradas entre os municípios presentes na base?",
+      "executed_question": "Quais municípios possuem menor número de UBS cadastradas entre os municípios presentes na base?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nUse o código do IBGE para diferenciar os municípios. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 31,
+      "status": "executed",
+      "elapsed_seconds": 220.219,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total_notificacoes FROM srag WHERE NOT (dt_notific IS NULL)",
+        "columns": [
+          "total_notificacoes"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual período deve entrar na análise?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todo o período disponível."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos casos de SRAG foram notificados no período analisado?",
+      "executed_question": "Quantos casos de SRAG foram notificados no período analisado?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todo o período disponível."
+    },
+    {
+      "id": 32,
+      "status": "execution_failed",
+      "elapsed_seconds": 153.797,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual período deve entrar na análise?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todo o período disponível."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a evolução semanal de notificações de SRAG?",
+      "executed_question": null
+    },
+    {
+      "id": 33,
+      "status": "executed",
+      "elapsed_seconds": 164.422,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT sg_uf_not, COUNT(*) AS total_cases FROM srag WHERE NOT (dt_notific IS NULL) GROUP BY sg_uf_not) SELECT sg_uf_not, total_cases FROM cte WHERE total_cases = (SELECT MAX(total_cases) FROM cte)",
+        "columns": [
+          "sg_uf_not",
+          "total_cases"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual período deve entrar na análise?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todo o período disponível. Use o local da notificação, não o de residência. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado apresentou o maior número de casos de SRAG no período?",
+      "executed_question": "Qual estado apresentou o maior número de casos de SRAG no período?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todo o período disponível. Use o local da notificação, não o de residência. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 34,
+      "status": "executed",
+      "elapsed_seconds": 161.641,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT sg_uf_not, COUNT(*) AS total_notificacoes FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not ORDER BY total_notificacoes DESC",
+        "columns": [
+          "sg_uf_not",
+          "total_notificacoes"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o local da notificação, não o de residência."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de notificações de SRAG por estado?",
+      "executed_question": "Qual é a distribuição de notificações de SRAG por estado?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nUse o local da notificação, não o de residência."
+    },
+    {
+      "id": 35,
+      "status": "executed",
+      "elapsed_seconds": 142.89,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT co_mun_not) AS total_municipios FROM srag WHERE co_mun_not > 0",
+        "columns": [
+          "total_municipios"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use o local da notificação, não o de residência."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Em quantos municípios foram registrados casos de SRAG?",
+      "executed_question": "Em quantos municípios foram registrados casos de SRAG?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nUse o local da notificação, não o de residência."
+    },
+    {
+      "id": 36,
+      "status": "executed",
+      "elapsed_seconds": 207.671,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH total_notificacoes AS (SELECT COUNT(*) AS total_notificacoes FROM srag WHERE NOT (dt_notific IS NULL)), hospitalizacoes AS (SELECT SUM(uti) AS total_hospitalizacoes FROM srag WHERE NOT (dt_notific IS NULL) AND uti = 1) SELECT 100.0 * total_hospitalizacoes / nullIf(total_notificacoes, 0) AS \"Taxa de Hospitalização\" FROM hospitalizacoes CROSS JOIN total_notificacoes",
+        "columns": [
+          "Taxa de Hospitalização"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a taxa de hospitalização entre os casos notificados de SRAG?",
+      "executed_question": "Qual é a taxa de hospitalização entre os casos notificados de SRAG?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+    },
+    {
+      "id": 37,
+      "status": "executed",
+      "elapsed_seconds": 167.687,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS \"Contagem_de_casos_que_evoluíram_para_morte\" FROM srag WHERE evolucao = 2",
+        "columns": [
+          "Contagem_de_casos_que_evoluíram_para_morte"
+        ],
+        "routing_mode": "llm"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos casos evoluíram para morte?",
+      "executed_question": "Quantos casos evoluíram para morte?"
+    },
+    {
+      "id": 38,
+      "status": "execution_failed",
+      "elapsed_seconds": 199.516,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem de mortes entre as notificações com hospitalização."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a taxa de mortalidade entre os casos hospitalizados?",
+      "executed_question": null
+    },
+    {
+      "id": 39,
+      "status": "unsupported",
+      "elapsed_seconds": 268.234,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {},
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+          },
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quem são os casos que devem ser considerados na taxa de internação em UTI?",
+              "Como deve ser definido o denominador para calcular a taxa?",
+              "Qual é a melhor forma de expressar o resultado da taxa de internação em UTI?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+          },
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como deve ser definido o denominador para calcular a taxa de internação em UTI?",
+              "Quem são os casos que devem ser considerados na taxa de internação em UTI?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+          },
+          "retorno": {
+            "status": "unsupported",
+            "clarification_questions": []
+          }
+        }
+      ],
+      "original_question": "Qual é a taxa de internação em UTI entre todos os casos?",
+      "executed_question": null
+    },
+    {
+      "id": 40,
+      "status": "request_error",
+      "elapsed_seconds": 353.422,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {},
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+          },
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual é a base de cálculo ou denominador para a taxa de mortalidade?",
+              "Como quer expressar o resultado (por exemplo, por 100.000 habitantes, por 1.000 notificações, etc.)?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação."
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado teve a maior taxa de mortalidade (por casos)?",
+      "executed_question": null
+    },
+    {
+      "id": 41,
+      "status": "executed",
+      "elapsed_seconds": 238.64,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT countIf(febre = 1) AS febre, countIf(tosse = 1) AS tosse, countIf(garganta = 1) AS garganta, countIf(dispneia = 1) AS dispneia, countIf(diarreia = 1) AS diarreia, countIf(vomito = 1) AS vomito FROM srag WHERE srag.febre IN (1, 9) OR srag.tosse IN (1, 9) OR srag.garganta IN (1, 9) OR srag.dispneia IN (1, 9) OR srag.diarreia IN (1, 9) OR srag.vomito IN (1, 9)",
+        "columns": [
+          "febre",
+          "tosse",
+          "garganta",
+          "dispneia",
+          "diarreia",
+          "vomito"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual critério de inclusão e quais categorias ou indicadores devo considerar?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Conte febre, tosse, dor de garganta, falta de ar, diarreia e vômito separadamente."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de sintomas primários entre os casos (febre, tosse, dispneia, etc)?",
+      "executed_question": "Qual é a distribuição de sintomas primários entre os casos (febre, tosse, dispneia, etc)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConte febre, tosse, dor de garganta, falta de ar, diarreia e vômito separadamente."
+    },
+    {
+      "id": 42,
+      "status": "executed",
+      "elapsed_seconds": 192.468,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT CASE WHEN nu_idade_n IS NULL OR nu_idade_n < 0 THEN NULL WHEN tp_idade = 1 THEN nu_idade_n / 365.25 WHEN tp_idade = 2 THEN nu_idade_n / 12 ELSE nu_idade_n END AS faixa_etaria, COUNT(*) AS total_SRAG FROM srag WHERE NOT (dt_notific IS NULL) GROUP BY faixa_etaria ORDER BY total_SRAG DESC LIMIT 1",
+        "columns": [
+          "faixa_etaria",
+          "total_SRAG"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual período deve entrar na análise?",
+              "Quais faixas etárias devo usar e como tratar idades desconhecidas?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todo o período disponível. Separe em até 18 anos, de 19 a 59 e de 60 em diante. Desconsidere idades desconhecidas ou negativas."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a faixa etária mais acometida por SRAG no período?",
+      "executed_question": "Qual é a faixa etária mais acometida por SRAG no período?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todo o período disponível. Separe em até 18 anos, de 19 a 59 e de 60 em diante. Desconsidere idades desconhecidas ou negativas."
+    },
+    {
+      "id": 43,
+      "status": "execution_failed",
+      "elapsed_seconds": 272.218,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "Qual critério de inclusão e quais categorias ou indicadores devo considerar?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem sobre todas as notificações do grupo, inclusive as sem informação. Considere pelo menos um destes fatores: cardiopatia, doença hematológica, hepática ou neurológica, asma, diabetes, doença pulmonar, imunodepressão, doença renal ou obesidade."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a proporção de casos com comorbidades (diabetes, asma, cardiopatia, etc) entre os notificados?",
+      "executed_question": null
+    },
+    {
+      "id": 44,
+      "status": "execution_failed",
+      "elapsed_seconds": 116.547,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "none",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual critério de inclusão e quais categorias ou indicadores devo considerar?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero quem teve teste positivo para covid ou influenza, sem contar duas vezes a mesma notificação."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos casos tiveram confirmação laboratorial (PCR positivo)?",
+      "executed_question": null
+    },
+    {
+      "id": 45,
+      "status": "unsupported",
+      "elapsed_seconds": 59.532,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {},
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual critério de inclusão e quais categorias ou indicadores devo considerar?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Compare os testes positivos para covid, influenza e vírus sincicial respiratório. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "unsupported",
+            "clarification_questions": []
+          }
+        }
+      ],
+      "original_question": "Qual agente etiológico foi mais frequentemente identificado (SARS-CoV-2, Influenza, VSR, etc)?",
+      "executed_question": null
+    },
+    {
+      "id": 46,
+      "status": "executed",
+      "elapsed_seconds": 224.484,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE UF = 'Brasil'",
+        "columns": [
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos cadastrados, não as vagas livres."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos leitos totais de internação estão disponíveis no Brasil?",
+      "executed_question": "Quantos leitos totais de internação estão disponíveis no Brasil?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos cadastrados, não as vagas livres."
+    },
+    {
+      "id": 47,
+      "status": "executed",
+      "elapsed_seconds": 207.156,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_SUS) AS leitos_sus FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND leitos.LEITOS_SUS > 0",
+        "columns": [
+          "leitos_sus"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual é a medida específica que você deseja calcular? Pessoas distintas ou doses/registros?",
+              "Em relação a qual localidade você deseja obter a informação?",
+              "Qual período específico você está interessado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos de internação do SUS cadastrados. Considere todas as localidades presentes nos dados. Quero o mês mais recente disponível no cadastro de leitos."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos desses são leitos SUS?",
+      "executed_question": "Quantos desses são leitos SUS?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos de internação do SUS cadastrados. Considere todas as localidades presentes nos dados. Quero o mês mais recente disponível no cadastro de leitos."
+    },
+    {
+      "id": 48,
+      "status": "executed",
+      "elapsed_seconds": 164.578,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT 100.0 * SUM(LEITOS_SUS) / nullIf(SUM(LEITOS_EXISTENTES), 0) AS percentual FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem de leitos do SUS sobre o total de leitos existentes."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a proporção de leitos SUS em relação ao total (% de cobertura pública)?",
+      "executed_question": "Qual é a proporção de leitos SUS em relação ao total (% de cobertura pública)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero a porcentagem de leitos do SUS sobre o total de leitos existentes."
+    },
+    {
+      "id": 49,
+      "status": "executed",
+      "elapsed_seconds": 138.453,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_leitos AS (SELECT UF, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT UF, total_leitos FROM max_leitos WHERE total_leitos = (SELECT MAX(total_leitos) FROM max_leitos)",
+        "columns": [
+          "UF",
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos cadastrados, não as vagas livres. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado possui maior capacidade absoluta de leitos?",
+      "executed_question": "Qual estado possui maior capacidade absoluta de leitos?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos cadastrados, não as vagas livres. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 50,
+      "status": "executed",
+      "elapsed_seconds": 135.469,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT UF, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos JOIN latest_comp ON leitos.COMP = latest_comp.max_comp GROUP BY UF",
+        "columns": [
+          "UF",
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a quantidade de leitos existentes por estado na competência mais recente?",
+      "executed_question": "Qual é a quantidade de leitos existentes por estado na competência mais recente?"
+    },
+    {
+      "id": 51,
+      "status": "executed",
+      "elapsed_seconds": 168.188,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_EXISTENTES) AS total_leitos_uti FROM leitos WHERE UF = 'Brasil'",
+        "columns": [
+          "total_leitos_uti"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos de UTI existentes, incluindo os que não são do SUS."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos leitos de UTI estão disponíveis no Brasil no total?",
+      "executed_question": "Quantos leitos de UTI estão disponíveis no Brasil no total?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos de UTI existentes, incluindo os que não são do SUS."
+    },
+    {
+      "id": 52,
+      "status": "executed",
+      "elapsed_seconds": 175.422,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT 100.0 * SUM(UTI_TOTAL_EXIST) / nullIf(SUM(LEITOS_EXISTENTES), 0) AS percentual FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem dos leitos de UTI sobre todos os leitos existentes. Quero os leitos cadastrados, não as vagas livres."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a proporção de leitos de UTI em relação aos leitos totais?",
+      "executed_question": "Qual é a proporção de leitos de UTI em relação aos leitos totais?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero a porcentagem dos leitos de UTI sobre todos os leitos existentes. Quero os leitos cadastrados, não as vagas livres."
+    },
+    {
+      "id": 53,
+      "status": "executed",
+      "elapsed_seconds": 155.86,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH LeitosTotais AS (SELECT DS_TIPO_UNIDADE, SUM(LEITOS_EXISTENTES) AS TotalLeitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY DS_TIPO_UNIDADE) SELECT DS_TIPO_UNIDADE, TotalLeitos FROM LeitosTotais WHERE TotalLeitos = (SELECT MAX(TotalLeitos) FROM LeitosTotais)",
+        "columns": [
+          "DS_TIPO_UNIDADE",
+          "TotalLeitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos cadastrados, não as vagas livres. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual tipo de unidade (Hospital Geral, Pronto Socorro, etc) possui maior volume de leitos?",
+      "executed_question": "Qual tipo de unidade (Hospital Geral, Pronto Socorro, etc) possui maior volume de leitos?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos cadastrados, não as vagas livres. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 54,
+      "status": "executed",
+      "elapsed_seconds": 260.563,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT DS_TIPO_UNIDADE, SUM(UTI_ADULTO_EXIST) AS UTI_ADULTO_EXIST, SUM(UTI_PEDIATRICO_EXIST) AS UTI_PEDIATRICO_EXIST, SUM(UTI_NEONATAL_EXIST) AS UTI_NEONATAL_EXIST, SUM(UTI_CORONARIANA_EXIST) AS UTI_CORONARIANA_EXIST, SUM(UTI_QUEIMADO_EXIST) AS UTI_QUEIMADO_EXIST FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY DS_TIPO_UNIDADE",
+        "columns": [
+          "DS_TIPO_UNIDADE",
+          "UTI_ADULTO_EXIST",
+          "UTI_PEDIATRICO_EXIST",
+          "UTI_NEONATAL_EXIST",
+          "UTI_CORONARIANA_EXIST",
+          "UTI_QUEIMADO_EXIST"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida específica você deseja calcular? Pessoas distintas ou doses/registros?",
+              "Em que localidade você está interessado? Todas as localidades ou um local específico?",
+              "Qual período de tempo você deseja considerar? Todo o período ou um período específico?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos de UTI existentes, incluindo os que não são do SUS. Considere todas as localidades presentes nos dados. Quero o mês mais recente disponível no cadastro de leitos."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de especialidades de UTI (Adulto, Pediátrica, Neonatal, Coronariana, Queimados)?",
+      "executed_question": "Qual é a distribuição de especialidades de UTI (Adulto, Pediátrica, Neonatal, Coronariana, Queimados)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos de UTI existentes, incluindo os que não são do SUS. Considere todas as localidades presentes nos dados. Quero o mês mais recente disponível no cadastro de leitos."
+    },
+    {
+      "id": 55,
+      "status": "execution_failed",
+      "elapsed_seconds": 230.704,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos de UTI existentes, incluindo os que não são do SUS. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado tem a menor quantidade absoluta de leitos de UTI neonatal na competência mais recente?",
+      "executed_question": null
+    },
+    {
+      "id": 56,
+      "status": "execution_failed",
+      "elapsed_seconds": 277.468,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "llm"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual critério de inclusão e quais categorias ou indicadores devo considerar?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Aceito comparar códigos de gestão, sem classificar as unidades como públicas, privadas ou filantrópicas. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é o tipo de gestão predominante (Pública, Privada, Filantrópica) nas unidades de saúde?",
+      "executed_question": null
+    },
+    {
+      "id": 57,
+      "status": "request_error",
+      "elapsed_seconds": 264.625,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {},
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual critério de inclusão e quais categorias ou indicadores devo considerar?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use os códigos de natureza jurídica que começam por 2 ou 3, sem concluir que há parceria."
+          },
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual é o critério para definir uma iniciativa privada (parceria) em termos de natureza jurídica?",
+              "Quais são as categorias ou indicadores que devem ser considerados para contar os leitos SUS em estabelecimentos da iniciativa privada?",
+              "Como deve ser interpretado o código de natureza jurídica que começa por 2 ou 3?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Use os códigos de natureza jurídica que começam por 2 ou 3, sem concluir que há parceria."
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quantos leitos SUS existem em estabelecimentos da iniciativa privada (parcerias)?",
+      "executed_question": null
+    },
+    {
+      "id": 58,
+      "status": "executed",
+      "elapsed_seconds": 180.421,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH LeitosTotais AS (SELECT UF, SUM(LEITOS_EXISTENTES) AS TOTAL_LEITOS, SUM(LEITOS_SUS) AS TOTAL_LEITOS_SUS FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT UF, (100.0 * TOTAL_LEITOS_SUS / nullIf(TOTAL_LEITOS, 0)) AS PERCENTUAL_LEITOS_SUS FROM LeitosTotais WHERE TOTAL_LEITOS_SUS = (SELECT MAX(TOTAL_LEITOS_SUS) FROM LeitosTotais) ORDER BY PERCENTUAL_LEITOS_SUS DESC",
+        "columns": [
+          "UF",
+          "PERCENTUAL_LEITOS_SUS"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero a porcentagem de leitos do SUS sobre o total de leitos existentes. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado tem o maior percentual de leitos SUS em relação ao total (maior compromisso público)?",
+      "executed_question": "Qual estado tem o maior percentual de leitos SUS em relação ao total (maior compromisso público)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero a porcentagem de leitos do SUS sobre o total de leitos existentes. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 59,
+      "status": "executed",
+      "elapsed_seconds": 153.25,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 5,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT REGIAO, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY REGIAO ORDER BY total_leitos DESC",
+        "columns": [
+          "REGIAO",
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Quais leitos devo considerar: todos os cadastrados, apenas os do SUS ou vagas livres?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Quero os leitos cadastrados, não as vagas livres."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a distribuição de capacidade de leitos entre regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul)?",
+      "executed_question": "Qual é a distribuição de capacidade de leitos entre regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul)?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nQuero os leitos cadastrados, não as vagas livres."
+    },
+    {
+      "id": 60,
+      "status": "executed",
+      "elapsed_seconds": 161.844,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos), max_leitos AS (SELECT CO_IBGE, UF, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp) GROUP BY CO_IBGE, UF) SELECT CO_IBGE, UF, total_leitos FROM max_leitos WHERE total_leitos = (SELECT MAX(total_leitos) FROM max_leitos)",
+        "columns": [
+          "CO_IBGE",
+          "UF",
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?",
+              "Em caso de empate, devo mostrar todos os grupos empatados?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Identifique cada município pelo código do IBGE e pelo estado. Se houver empate, mostre todos os empatados."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual município possui maior quantidade absoluta de leitos existentes na competência mais recente?",
+      "executed_question": "Qual município possui maior quantidade absoluta de leitos existentes na competência mais recente?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nIdentifique cada município pelo código do IBGE e pelo estado. Se houver empate, mostre todos os empatados."
+    },
+    {
+      "id": 61,
+      "status": "executed",
+      "elapsed_seconds": 341.203,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH srag_municipios AS (SELECT DISTINCT co_mun_not FROM srag), ubs_municipios AS (SELECT DISTINCT ibge FROM atencao_basica) SELECT COUNT(DISTINCT co_mun_not) AS municipios_com_notificacao_e_ubs FROM srag_municipios JOIN ubs_municipios ON srag_municipios.co_mun_not = ubs_municipios.ibge",
+        "columns": [
+          "municipios_com_notificacao_e_ubs"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero municípios com notificações de SRAG e UBS cadastradas. Use o local da notificação, não o de residência."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Em quantos municípios há notificações de SRAG e também UBS cadastradas?",
+      "executed_question": "Em quantos municípios há notificações de SRAG e também UBS cadastradas?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todas as localidades presentes nos dados. Quero municípios com notificações de SRAG e UBS cadastradas. Use o local da notificação, não o de residência."
+    },
+    {
+      "id": 62,
+      "status": "executed",
+      "elapsed_seconds": 387.235,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1198,
+        "actual_row_count": 1198
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH srag_counts AS (SELECT co_mun_not AS CO_IBGE, COUNT(*) AS NUM_NOTIFICACOES FROM srag GROUP BY co_mun_not), ubs_counts AS (SELECT ibge AS CO_IBGE, COUNT(DISTINCT cnes) AS NUM_UBS FROM atencao_basica GROUP BY ibge) SELECT sc.CO_IBGE, sc.NUM_NOTIFICACOES, ubs_counts.NUM_UBS FROM srag_counts AS sc JOIN ubs_counts ON sc.CO_IBGE = ubs_counts.CO_IBGE ORDER BY sc.NUM_NOTIFICACOES DESC",
+        "columns": [
+          "CO_IBGE",
+          "NUM_NOTIFICACOES",
+          "NUM_UBS"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?",
+              "Como identificar os municípios para evitar confundir cidades com nomes iguais?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero municípios com notificações de SRAG e UBS cadastradas. Use o local da notificação, não o de residência. Use o código do IBGE para diferenciar os municípios."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais municípios possuem maior número de notificações de SRAG e quantas UBS existem em cada um?",
+      "executed_question": "Quais municípios possuem maior número de notificações de SRAG e quantas UBS existem em cada um?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todas as localidades presentes nos dados. Quero municípios com notificações de SRAG e UBS cadastradas. Use o local da notificação, não o de residência. Use o código do IBGE para diferenciar os municípios."
+    },
+    {
+      "id": 63,
+      "status": "executed",
+      "elapsed_seconds": 397.969,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "leitos"
+        ],
+        "relationships": [
+          "vacinacao_leitos_uf"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH latest_vacination AS (SELECT paciente_endereco_uf, COUNT(*) AS total_doses FROM vacinacao GROUP BY paciente_endereco_uf), latest_leitos AS (SELECT UF, SUM(UTI_TOTAL_EXIST) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT lv.paciente_endereco_uf, lv.total_doses, ll.total_leitos FROM latest_vacination AS lv INNER JOIN latest_leitos AS ll ON lv.paciente_endereco_uf = ll.UF",
+        "columns": [
+          "paciente_endereco_uf",
+          "total_doses",
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Qual período devo usar para cada fonte, separando os registros ao longo do tempo do cadastro de leitos?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero o total de doses registradas e o total de leitos de UTI existentes. Considere os estados presentes nas duas bases que tenham leitos de UTI. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o endereço de residência da pessoa vacinada."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais estados possuem simultaneamente registros de vacinação contra a COVID-19 e leitos de UTI na competência mais recente, e quais são os respectivos totais?",
+      "executed_question": "Quais estados possuem simultaneamente registros de vacinação contra a COVID-19 e leitos de UTI na competência mais recente, e quais são os respectivos totais?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todas as localidades presentes nos dados. Quero o total de doses registradas e o total de leitos de UTI existentes. Considere os estados presentes nas duas bases que tenham leitos de UTI. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o endereço de residência da pessoa vacinada."
+    },
+    {
+      "id": 64,
+      "status": "executed",
+      "elapsed_seconds": 368.437,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "leitos"
+        ],
+        "relationships": [
+          "vacinacao_leitos_uf"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH doses_registradas AS (SELECT paciente_endereco_uf AS UF, COUNT(*) AS doses_registradas FROM vacinacao GROUP BY paciente_endereco_uf), leitos_uti AS (SELECT UF, SUM(UTI_TOTAL_EXIST) AS leitos_uti FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT d.UF, d.doses_registradas, l.leitos_uti FROM doses_registradas AS d JOIN leitos_uti AS l ON d.UF = l.UF",
+        "columns": [
+          "UF",
+          "doses_registradas",
+          "leitos_uti"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Qual período devo usar para cada fonte, separando os registros ao longo do tempo do cadastro de leitos?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero o total de doses registradas e o total de leitos de UTI existentes. Considere os estados presentes nas duas bases que tenham leitos de UTI. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o endereço de residência da pessoa vacinada."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Compare o número de doses registradas contra a COVID-19 com a quantidade de leitos de UTI por estado.",
+      "executed_question": "Compare o número de doses registradas contra a COVID-19 com a quantidade de leitos de UTI por estado.\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todas as localidades presentes nos dados. Quero o total de doses registradas e o total de leitos de UTI existentes. Considere os estados presentes nas duas bases que tenham leitos de UTI. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o endereço de residência da pessoa vacinada."
+    },
+    {
+      "id": 65,
+      "status": "execution_failed",
+      "elapsed_seconds": 489.656,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag"
+        ],
+        "relationships": [
+          "srag_leitos_uf_notificacao"
+        ],
+        "sql_generation_mode": "llm_error",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Qual período devo usar para cada fonte, separando os registros ao longo do tempo do cadastro de leitos?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero o número de notificações de SRAG e os leitos de UTI do SUS. Se faltar a informação dos leitos, mantenha o estado e indique que o dado não foi informado. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o local da notificação, não o de residência."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a quantidade de leitos de UTI SUS nos estados com maior número de notificações de SRAG?",
+      "executed_question": null
+    },
+    {
+      "id": 66,
+      "status": "executed",
+      "elapsed_seconds": 465.235,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag"
+        ],
+        "relationships": [
+          "srag_leitos_uf_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH SRAG_HOSPITALIZACOES AS (SELECT sg_uf_not AS UF, COUNT(*) AS hospitalizacoes FROM srag WHERE hospital = 1 GROUP BY sg_uf_not), LEITOS_MES_MAIS_RECENTE AS (SELECT UF, SUM(LEITOS_EXISTENTES) AS leitos_existentes FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF), SRAG_HOSPITALIZACOES_MAX AS (SELECT MAX(hospitalizacoes) AS max_hospitalizacoes FROM SRAG_HOSPITALIZACOES) SELECT sh.UF, sh.hospitalizacoes, COALESCE(lm.leitos_existentes, 'Não informado') AS leitos_existentes FROM SRAG_HOSPITALIZACOES AS sh LEFT JOIN LEITOS_MES_MAIS_RECENTE AS lm ON sh.UF = lm.UF WHERE sh.hospitalizacoes = (SELECT max_hospitalizacoes FROM SRAG_HOSPITALIZACOES_MAX)",
+        "columns": [
+          "UF",
+          "hospitalizacoes",
+          "leitos_existentes"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Qual período devo usar para cada fonte, separando os registros ao longo do tempo do cadastro de leitos?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero notificações que indicam hospitalização e o total de leitos existentes. Se faltar a informação dos leitos, mantenha o estado e indique que o dado não foi informado. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o local da notificação, não o de residência."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual estado teve mais hospitalizações por SRAG e qual era sua quantidade de leitos existentes na competência mais recente?",
+      "executed_question": "Qual estado teve mais hospitalizações por SRAG e qual era sua quantidade de leitos existentes na competência mais recente?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todas as localidades presentes nos dados. Quero notificações que indicam hospitalização e o total de leitos existentes. Se faltar a informação dos leitos, mantenha o estado e indique que o dado não foi informado. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível. Use o local da notificação, não o de residência."
+    },
+    {
+      "id": 67,
+      "status": "executed",
+      "elapsed_seconds": 339.89,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "vacinacao_ubs_uf_residencia"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_vacina AS (SELECT upperUTF8(trimBoth(paciente_endereco_uf)) AS uf, COUNT(*) AS total_doses FROM vacinacao GROUP BY uf), cte_ubs AS (SELECT transform(uf, [11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 35, 41, 42, 43, 50, 51, 52, 53], ['RO', 'AC', 'AM', 'RR', 'PA', 'AP', 'TO', 'MA', 'PI', 'CE', 'RN', 'PB', 'PE', 'AL', 'SE', 'BA', 'MG', 'ES', 'RJ', 'SP', 'PR', 'SC', 'RS', 'MS', 'MT', 'GO', 'DF'], '') AS uf, uniqExact(cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 GROUP BY uf) SELECT cte_vacina.uf, cte_vacina.total_doses, cte_ubs.total_ubs, cte_vacina.total_doses / nullIf(cte_ubs.total_ubs, 0) AS \"registros_vacinação_por_ubs\" FROM cte_vacina JOIN cte_ubs ON cte_vacina.uf = cte_ubs.uf",
+        "columns": [
+          "uf",
+          "total_doses",
+          "total_ubs",
+          "registros_vacinação_por_ubs"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "Qual referência geográfica devo usar em cada fonte: residência ou local do registro?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Conte as doses registradas e as UBS distintas. Quero os dois totais e quantos registros de vacinação há por UBS, não uma correlação. Use o endereço de residência da pessoa vacinada."
+          },
+          "retorno": {
+            "status": "ready_for_confirmation",
+            "clarification_questions": []
+          }
+        },
+        {
+          "pedido": {
+            "confirm_refined_question": true
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Qual é a relação entre quantidade de UBS e número de registros de vacinação contra a COVID-19 por estado?",
+      "executed_question": "Qual é a relação entre quantidade de UBS e número de registros de vacinação contra a COVID-19 por estado?\nEsclarecimentos em ordem cronológica (correções explícitas prevalecem):\nConsidere todas as localidades presentes nos dados. Conte as doses registradas e as UBS distintas. Quero os dois totais e quantos registros de vacinação há por UBS, não uma correlação. Use o endereço de residência da pessoa vacinada."
+    },
+    {
+      "id": 68,
+      "status": "request_error",
+      "elapsed_seconds": 190.703,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {},
+      "turns": [
+        {
+          "pedido": {},
+          "retorno": {
+            "status": "clarification_required",
+            "clarification_questions": [
+              "Qual medida quer de cada fonte e como tratar localidades sem dados em uma delas?",
+              "Como devo calcular a comparação? Qual é a base de cálculo ou denominador e como quer expressar o resultado?",
+              "Qual período devo usar para cada fonte, separando os registros ao longo do tempo do cadastro de leitos?"
+            ]
+          }
+        },
+        {
+          "pedido": {
+            "clarification_answer": "Considere todas as localidades presentes nos dados. Quero notificações, UBS distintas e leitos existentes por município. Compare os municípios presentes nas três bases. Quero notificações acima da mediana e leitos abaixo da mediana desse conjunto. Para os leitos, use o mês mais recente. Para os demais dados, use todo o histórico disponível."
+          },
+          "retorno": {}
+        }
+      ],
+      "original_question": "Quais municípios combinam alto número de notificações de SRAG, UBS cadastradas e baixa disponibilidade de leitos?",
+      "executed_question": null
+    }
+  ]
+}

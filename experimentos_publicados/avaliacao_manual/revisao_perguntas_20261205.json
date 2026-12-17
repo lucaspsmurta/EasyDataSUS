@@ -1,0 +1,365 @@
+{
+  "date": "2026-12-05",
+  "changes": [
+    {
+      "id": 6,
+      "sheet": "Perguntas",
+      "cell": "D100",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; é necessário esclarecer pessoas ou doses e denominador. Executada: Esquema congelado: vacinacao: paciente_enumSexoBiologico. O julgamento da executada limita-se ao recorte carregado e aos atributos especificados; não comprova representatividade ou completude do SUS."
+    },
+    {
+      "id": 6,
+      "sheet": "Perguntas",
+      "cell": "D101",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; suporte não pode ser transferido da reformulação sem esclarecer pessoas ou doses e denominador. Suporte da executada: consulta de uma base, sem junção entre fontes. Considera a capacidade implementada; não garante que toda geração de SQL será bem-sucedida. SQL de referência isoladamente não comprova esse suporte."
+    },
+    {
+      "id": 6,
+      "sheet": "Perguntas",
+      "cell": "D98",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. A original não define pessoas distintas ou registros nem se o denominador é homens ou F+M. Executada: Sim, especifica a unidade e o cálculo."
+    },
+    {
+      "id": 6,
+      "sheet": "Perguntas",
+      "cell": "D99",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. A original não define pessoas distintas ou registros nem se o denominador é homens ou F+M. Essas alternativas podem gerar resultados diferentes. Executada: Sim, escolhe explicitamente uma interpretação."
+    },
+    {
+      "id": 6,
+      "sheet": "Perguntas",
+      "cell": "E102",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "A original fala em mulheres e homens. A executada conta registros de doses e escolhe F+M como denominador. Essas decisões não estão confirmadas na original."
+    },
+    {
+      "id": 7,
+      "sheet": "Perguntas",
+      "cell": "D116",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Há também indefinição de faixas etárias. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 8,
+      "sheet": "Perguntas",
+      "cell": "D133",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 9,
+      "sheet": "Perguntas",
+      "cell": "D151",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; é necessário esclarecer pessoas distintas ou aplicações. Executada: Esquema congelado: vacinacao: paciente_idade, paciente_endereco_uf. O julgamento da executada limita-se ao recorte carregado e aos atributos especificados; não comprova representatividade ou completude do SUS."
+    },
+    {
+      "id": 9,
+      "sheet": "Perguntas",
+      "cell": "D152",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; suporte não pode ser transferido da reformulação sem esclarecer pessoas distintas ou aplicações. Suporte da executada: consulta de uma base, sem junção entre fontes. Considera a capacidade implementada; não garante que toda geração de SQL será bem-sucedida. SQL de referência isoladamente não comprova esse suporte."
+    },
+    {
+      "id": 9,
+      "sheet": "Perguntas",
+      "cell": "D149",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. A original não distingue pessoas vacinadas de registros de doses e não define os limites das faixas etárias. Executada: Sim, especifica a unidade e o cálculo."
+    },
+    {
+      "id": 9,
+      "sheet": "Perguntas",
+      "cell": "D150",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. A original não distingue pessoas vacinadas de registros de doses e não define os limites das faixas etárias. Essas alternativas podem gerar resultados diferentes. Executada: Sim, escolhe explicitamente uma interpretação."
+    },
+    {
+      "id": 9,
+      "sheet": "Perguntas",
+      "cell": "E153",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "A original fala em vacinados. A executada conta registros de aplicações, não pessoas distintas, e escolhe faixas etárias. Preserva o tema, mas não assegura a mesma unidade de análise."
+    },
+    {
+      "id": 11,
+      "sheet": "Perguntas",
+      "cell": "D184",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 12,
+      "sheet": "Perguntas",
+      "cell": "D201",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 14,
+      "sheet": "Perguntas",
+      "cell": "D235",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 16,
+      "sheet": "Perguntas",
+      "cell": "D270",
+      "before": "Sim",
+      "after": "Não",
+      "reason": "Original: Não. O esquema congelado das UBS não contém situação ativa; cadastro e atividade não são equivalentes. Executada: Sim, CNES e os registros cadastrais permitem a contagem delimitada."
+    },
+    {
+      "id": 16,
+      "sheet": "Perguntas",
+      "cell": "D271",
+      "before": "Sim",
+      "after": "Não",
+      "reason": "Original: Não. Não há atributo de situação ativa no esquema utilizado para aplicar esse requisito. Executada: Sim, a contagem de CNES distintos positivos é suportada sem integração entre bases."
+    },
+    {
+      "id": 16,
+      "sheet": "Perguntas",
+      "cell": "E272",
+      "before": "Sim",
+      "after": "Não",
+      "reason": "A original pede UBS ativas no Brasil. A executada conta unidades cadastradas no recorte e exclui expressamente inferências sobre atividade e cobertura nacional. Não são pedidos equivalentes."
+    },
+    {
+      "id": 18,
+      "sheet": "Perguntas",
+      "cell": "D320",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 27,
+      "sheet": "Perguntas",
+      "cell": "D337",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 20,
+      "sheet": "Perguntas",
+      "cell": "D371",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 21,
+      "sheet": "Perguntas",
+      "cell": "D388",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 21,
+      "sheet": "Perguntas",
+      "cell": "D386",
+      "before": "Parcialmente",
+      "after": "Sim",
+      "reason": "Original: Sim. O enunciado delimita o recorte/conjunto carregado; não exige um filtro temporal ou territorial adicional. Ambiguidades de agrupamento ou empates são avaliadas em P3. Executada: Sim, explicita o universo cadastral."
+    },
+    {
+      "id": 30,
+      "sheet": "Perguntas",
+      "cell": "D405",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 24,
+      "sheet": "Perguntas",
+      "cell": "D456",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 25,
+      "sheet": "Perguntas",
+      "cell": "D471",
+      "before": "Parcialmente",
+      "after": "Sim",
+      "reason": "Original: Sim. O enunciado delimita o recorte/conjunto carregado; não exige um filtro temporal ou territorial adicional. Ambiguidades de agrupamento ou empates são avaliadas em P3. Executada: Sim, explicita o universo cadastral."
+    },
+    {
+      "id": 33,
+      "sheet": "Perguntas",
+      "cell": "D558",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 40,
+      "sheet": "Perguntas",
+      "cell": "D677",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 44,
+      "sheet": "Perguntas",
+      "cell": "D747",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; é necessário esclarecer quais agentes e indicadores de PCR. Executada: Esquema congelado: srag: pos_pcrflu, pcr_sars2. O julgamento da executada limita-se ao recorte carregado e aos atributos especificados; não comprova representatividade ou completude do SUS."
+    },
+    {
+      "id": 44,
+      "sheet": "Perguntas",
+      "cell": "D748",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; suporte não pode ser transferido da reformulação sem esclarecer quais agentes e indicadores de PCR. Suporte da executada: consulta de uma base, sem junção entre fontes. Considera a capacidade implementada; não garante que toda geração de SQL será bem-sucedida. SQL de referência isoladamente não comprova esse suporte."
+    },
+    {
+      "id": 44,
+      "sheet": "Perguntas",
+      "cell": "D746",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. PCR positivo não delimita os agentes ou indicadores a considerar. Executada: Sim, define pcr_sars2 ou pos_pcrflu e evita dupla contagem."
+    },
+    {
+      "id": 44,
+      "sheet": "Perguntas",
+      "cell": "E749",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "A original pede confirmação por PCR sem limitar agentes. A executada considera somente pcr_sars2 ou pos_pcrflu; não demonstra cobrir toda confirmação laboratorial pretendida."
+    },
+    {
+      "id": 45,
+      "sheet": "Perguntas",
+      "cell": "D763",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 49,
+      "sheet": "Perguntas",
+      "cell": "D865",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 55,
+      "sheet": "Perguntas",
+      "cell": "D882",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 53,
+      "sheet": "Perguntas",
+      "cell": "D916",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 56,
+      "sheet": "Perguntas",
+      "cell": "D951",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; é necessário esclarecer natureza jurídica ou código de gestão. Executada: Esquema congelado: leitos: COMP, CNES, TP_GESTAO. O julgamento da executada limita-se ao recorte carregado e aos atributos especificados; não comprova representatividade ou completude do SUS."
+    },
+    {
+      "id": 56,
+      "sheet": "Perguntas",
+      "cell": "D952",
+      "before": "Sim",
+      "after": "Não verificado",
+      "reason": "Original: Não verificado; suporte não pode ser transferido da reformulação sem esclarecer natureza jurídica ou código de gestão. Suporte da executada: consulta de uma base, sem junção entre fontes. Considera a capacidade implementada; não garante que toda geração de SQL será bem-sucedida. SQL de referência isoladamente não comprova esse suporte."
+    },
+    {
+      "id": 56,
+      "sheet": "Perguntas",
+      "cell": "D949",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Confunde categorias de natureza jurídica com tipo de gestão e não define o critério de predominância. Executada: Sim, conta CNES distintos por TP_GESTAO."
+    },
+    {
+      "id": 56,
+      "sheet": "Perguntas",
+      "cell": "D950",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Pública, privada e filantrópica não são a interpretação adotada para TP_GESTAO na executada. As duas dimensões não devem ser tratadas como equivalentes. Executada: Sim, restringe o significado ao código."
+    },
+    {
+      "id": 56,
+      "sheet": "Perguntas",
+      "cell": "E953",
+      "before": "Sim",
+      "after": "Não",
+      "reason": "A original especifica categorias pública, privada e filantrópica. A executada usa TP_GESTAO e exclui essa interpretação. A dimensão solicitada foi substituída."
+    },
+    {
+      "id": 58,
+      "sheet": "Perguntas",
+      "cell": "D984",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 60,
+      "sheet": "Perguntas",
+      "cell": "D1018",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 65,
+      "sheet": "Perguntas",
+      "cell": "D1104",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    },
+    {
+      "id": 66,
+      "sheet": "Perguntas",
+      "cell": "D1122",
+      "before": "Sim",
+      "after": "Parcialmente",
+      "reason": "Original: Parcialmente. Não explicita o tratamento de grupos empatados no extremo; foi aplicado o mesmo critério aos pedidos de maior/menor valor. Executada: Sim, inclui todos os empates expressamente."
+    }
+  ]
+}

@@ -1,0 +1,2019 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "resolved_model": "qwen2.5-coder:7b",
+  "provider": "ollama",
+  "strategy": "llm_first",
+  "snapshot_unchanged": true,
+  "valid_for_claims": false,
+  "catalogo": "referencias_68_estruturadas_v2.json",
+  "summary": {
+    "total": 68,
+    "analytical_denominator": 68,
+    "correct": 62,
+    "execution_accuracy": 0.9117647058823529,
+    "operational_successes": 65,
+    "operational_success_rate": 0.9558823529411765,
+    "statuses": {
+      "correct": 62,
+      "incorrect": 3,
+      "technical_failure": 3
+    },
+    "limitations_correct": 0,
+    "limitation_denominator": 0,
+    "dataset_selection": {
+      "evaluated": 68,
+      "tp": 77,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationship_selection": {
+      "evaluated": 8,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "elapsed_seconds": 112.51599999982864,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM vacinacao",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Total de registros de aplicação de vacinas contra COVID-19: 390.911."
+    },
+    {
+      "id": 2,
+      "elapsed_seconds": 33.10900000017136,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS total FROM vacinacao WHERE vacina_descricao_dose = '1ª Dose' GROUP BY paciente_endereco_uf) SELECT uf, total FROM cte WHERE total = (SELECT MAX(total) FROM cte)",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: AC (137.778)."
+    },
+    {
+      "id": 3,
+      "elapsed_seconds": 53.45299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM vacinacao WHERE vacina_descricao_dose = '2ª Dose'",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Total de registros de segunda dose: 120.703."
+    },
+    {
+      "id": 4,
+      "elapsed_seconds": 23.54700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 28,
+        "actual_row_count": 28
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT paciente_endereco_uf AS uf, SUM(CASE WHEN vacina_descricao_dose = '1ª Dose' THEN 1 ELSE 0 END) - SUM(CASE WHEN vacina_descricao_dose = '2ª Dose' THEN 1 ELSE 0 END) AS diferenca FROM vacinacao WHERE paciente_endereco_uf <> '' AND NOT (paciente_endereco_uf IS NULL) GROUP BY paciente_endereco_uf ORDER BY diferenca DESC",
+        "columns": [
+          "uf",
+          "diferenca"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 28 resultados. Destaques: AC — diferenca: 22.412; RO — diferenca: 274; AM — diferenca: 265. Consulte a tabela para os outros 25 resultados retornados."
+    },
+    {
+      "id": 5,
+      "elapsed_seconds": 96.57799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT CAST(SUM(CASE WHEN positionCaseInsensitiveUTF8(vacina_descricao_dose, 'reforço') > 0 THEN 1 ELSE 0 END) AS Float64) / nullIf(SUM(CASE WHEN vacina_descricao_dose = '1ª Dose' THEN 1 ELSE 0 END), 0) AS razao FROM vacinacao",
+        "columns": [
+          "razao"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "A razão entre os registros de reforço e a primeira dose é de 0,66. Isso significa que, em média, há mais de um registro de primeira dose para cada registro de reforço."
+    },
+    {
+      "id": 6,
+      "elapsed_seconds": 34.45299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 2,
+        "actual_row_count": 2
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH total_vacinas AS (SELECT paciente_enumSexoBiologico, COUNT(*) AS total FROM vacinacao GROUP BY paciente_enumSexoBiologico) SELECT paciente_enumSexoBiologico AS sexo, ROUND(100.0 * total / nullIf(SUM(total) OVER (), 0), 2) AS percentual FROM total_vacinas WHERE paciente_enumSexoBiologico IN ('F', 'M')",
+        "columns": [
+          "sexo",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Distribuição dos resultados: Feminino: 52,85 (52,85%); Masculino: 47,15 (47,15%)."
+    },
+    {
+      "id": 7,
+      "elapsed_seconds": 42.46900000004098,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH age_groups AS (SELECT CASE WHEN paciente_idade BETWEEN 0 AND 18 THEN '0-18' WHEN paciente_idade BETWEEN 19 AND 59 THEN '19-59' ELSE '60+' END AS faixa, COUNT(*) AS total FROM vacinacao WHERE paciente_idade >= 0 GROUP BY faixa) SELECT faixa, total FROM age_groups WHERE total = (SELECT MIN(total) FROM age_groups)",
+        "columns": [
+          "faixa",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: 60+ (53.986)."
+    },
+    {
+      "id": 8,
+      "elapsed_seconds": 39.01600000006147,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT paciente_endereco_uf AS uf, paciente_endereco_coIbgeMunicipio AS municipio, COUNT(*) AS total FROM vacinacao WHERE paciente_endereco_coIbgeMunicipio <> '' AND paciente_endereco_uf <> '' GROUP BY uf, municipio) SELECT uf, municipio, total FROM cte WHERE total = (SELECT MAX(total) FROM cte) ORDER BY total DESC",
+        "columns": [
+          "uf",
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1 resultado. Destaques: AC, 120040 — total: 187.760."
+    },
+    {
+      "id": 9,
+      "elapsed_seconds": 35.70299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 83,
+        "actual_row_count": 83
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT paciente_endereco_uf AS uf, CASE WHEN paciente_idade BETWEEN 0 AND 18 THEN '0-18' WHEN paciente_idade BETWEEN 19 AND 59 THEN '19-59' ELSE '60+' END AS faixa, COUNT(*) AS total FROM vacinacao WHERE paciente_idade >= 0 AND paciente_endereco_uf <> '' GROUP BY uf, faixa ORDER BY uf, faixa",
+        "columns": [
+          "uf",
+          "faixa",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 83 resultados. Destaques: AC, 0-18 — total: 84.218; AC, 19-59 — total: 237.867; AC, 60+ — total: 51.769. Consulte a tabela para os outros 80 resultados retornados."
+    },
+    {
+      "id": 10,
+      "elapsed_seconds": 68.31199999991804,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 5,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT sistema_origem, COUNT(*) AS total FROM vacinacao GROUP BY sistema_origem ORDER BY total DESC",
+        "columns": [
+          "sistema_origem",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O resultado mostra que o sistema \"Novo PNI\" teve o maior número de registros de vacinação contra COVID-19, com 385.633 aplicações. Os outros sistemas têm menores totais, com \"ESUS APS - NACIONAL (OFFLINE)\" em segundo lugar com 4.802 aplicações. Os grupos nulos e strings vazias também foram contabilizados, com 399 e 76 registros, respectivamente."
+    },
+    {
+      "id": 11,
+      "elapsed_seconds": 42.54700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH total_vacinas AS (SELECT COUNT(*) AS total FROM vacinacao WHERE NOT (vacina_nome IS NULL) AND vacina_nome <> ''), vacina_mais_registrada AS (SELECT vacina_nome, COUNT(*) AS contagem FROM vacinacao WHERE NOT (vacina_nome IS NULL) AND vacina_nome <> '' GROUP BY vacina_nome ORDER BY contagem DESC LIMIT 1) SELECT vm.vacina_nome AS vacina, (vm.contagem * 100.0 / nullIf(tv.total, 0)) AS percentual FROM vacina_mais_registrada AS vm CROSS JOIN total_vacinas AS tv",
+        "columns": [
+          "vacina",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior percentual: COVID-19 PFIZER - COMIRNATY (38,50)."
+    },
+    {
+      "id": 12,
+      "elapsed_seconds": 34.48400000017136,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_fabricantes AS (SELECT vacina_fabricante_nome AS fabricante, COUNT(*) AS total FROM vacinacao WHERE NOT (vacina_fabricante_nome IS NULL) AND vacina_fabricante_nome <> '' GROUP BY vacina_fabricante_nome) SELECT fabricante, total FROM cte_fabricantes WHERE total = (SELECT MAX(total) FROM cte_fabricantes)",
+        "columns": [
+          "fabricante",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: PFIZER (166.920)."
+    },
+    {
+      "id": 13,
+      "elapsed_seconds": 73.4539999999106,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 45,
+        "actual_row_count": 45
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT formatDateTime(vacina_dataAplicacao, '%Y-%m') AS mes, COUNT(*) AS total FROM vacinacao WHERE NOT (vacina_dataAplicacao IS NULL) GROUP BY mes ORDER BY mes",
+        "columns": [
+          "mes",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O pico de aplicação de vacinas ocorreu em agosto de 2021, com 39.705 doses. A tendência geral é de crescimento, com um aumento gradual nos meses seguintes."
+    },
+    {
+      "id": 14,
+      "elapsed_seconds": 34.938000000081956,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT paciente_endereco_uf AS uf, formatDateTime(vacina_dataAplicacao, '%Y-%m') AS mes, COUNT(*) AS total FROM vacinacao WHERE paciente_endereco_uf <> '' AND NOT (vacina_dataAplicacao IS NULL) GROUP BY uf, mes) SELECT uf, mes, total FROM cte WHERE total = (SELECT MAX(total) FROM cte)",
+        "columns": [
+          "uf",
+          "mes",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: AC, 2021-08 (37.844)."
+    },
+    {
+      "id": 15,
+      "elapsed_seconds": 69.875,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 4,
+        "actual_row_count": 4
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT vacina_descricao_dose AS dose, COUNT(*) AS total FROM vacinacao WHERE positionCaseInsensitiveUTF8(vacina_descricao_dose, 'reforço') > 0 GROUP BY vacina_descricao_dose ORDER BY total DESC",
+        "columns": [
+          "dose",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Baseado nos dados fornecidos, foram aplicadas 74.868 doses de reforço contra COVID-19. Além disso, foram aplicadas 19.079 doses de 2º reforço, 1.202 doses de 1º reforço e 259 doses de 3º reforço."
+    },
+    {
+      "id": 16,
+      "elapsed_seconds": 67.2819999998901,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "No cadastro, existem 47.721 UBS distintas."
+    },
+    {
+      "id": 17,
+      "elapsed_seconds": 68.5,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT uf AS uf, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 GROUP BY uf",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O resultado mostra a quantidade de UBS (Unidades Básicas de Saúde) por código de Unidade Federativa (UF). A UF com maior número de UBS é o estado do estado do Rio de Janeiro (código 31), com 6.137 unidades. Os estados com menor número de UBS são o Amapá (código 16) e o Amazonas (código 14), com 1.112 e 1.100 UBS, respectivamente."
+    },
+    {
+      "id": 26,
+      "elapsed_seconds": 19.32799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT uf AS uf, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 GROUP BY uf",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O resultado mostra a quantidade de UBS (Unidades Básicas de Saúde) por código de Unidade Federativa (UF). A UF com maior número de UBS é o estado do estado do Rio de Janeiro (código 31), com 6.137 unidades. Os estados com menor número de UBS são o Amapá (código 16) e o Amazonas (código 14), com 1.112 e 1.100 UBS, respectivamente."
+    },
+    {
+      "id": 18,
+      "elapsed_seconds": 31.859000000171363,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_ubs AS (SELECT uf, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 GROUP BY uf) SELECT uf, total_ubs FROM cte_ubs WHERE total_ubs = (SELECT MAX(total_ubs) FROM cte_ubs)",
+        "columns": [
+          "uf",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior quantidade de UBS: 31 (6.137)."
+    },
+    {
+      "id": 27,
+      "elapsed_seconds": 12.609999999869615,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_ubs AS (SELECT uf, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 GROUP BY uf) SELECT uf, total_ubs FROM cte_ubs WHERE total_ubs = (SELECT MAX(total_ubs) FROM cte_ubs)",
+        "columns": [
+          "uf",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior quantidade de UBS: 31 (6.137)."
+    },
+    {
+      "id": 19,
+      "elapsed_seconds": 50.593000000109896,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT ibge) AS total FROM atencao_basica WHERE cnes > 0",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "5.483 municípios possuem pelo menos uma UBS com CNES positivo."
+    },
+    {
+      "id": 20,
+      "elapsed_seconds": 34.53100000019185,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 GROUP BY ibge) SELECT municipio, total FROM cte_municipios WHERE total = (SELECT MAX(total) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1 resultado. Destaques: 355030 — quantidade de UBS: 645."
+    },
+    {
+      "id": 21,
+      "elapsed_seconds": 12.968999999808148,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 GROUP BY ibge) SELECT municipio, total FROM cte_municipios WHERE total = (SELECT MAX(total) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1 resultado. Destaques: 355030 — quantidade de UBS: 645."
+    },
+    {
+      "id": 30,
+      "elapsed_seconds": 34.561999999918044,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 720,
+        "actual_row_count": 720
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 GROUP BY ibge) SELECT municipio, total FROM cte_municipios WHERE total = (SELECT MIN(total) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 720 resultados. Destaques: 411325 — quantidade de UBS: 1; 314660 — quantidade de UBS: 1; 430340 — quantidade de UBS: 1. Consulte a tabela para os outros 717 resultados retornados."
+    },
+    {
+      "id": 22,
+      "elapsed_seconds": 30.375,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1783,
+        "actual_row_count": 1783
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE uf IN (21, 22, 23, 24, 25, 26, 27, 28, 29) GROUP BY ibge ORDER BY total DESC",
+        "columns": [
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1783 resultados. Destaques: 261160 — quantidade de UBS: 181; 292740 — quantidade de UBS: 178; 230440 — quantidade de UBS: 140. Consulte a tabela para os outros 1780 resultados retornados."
+    },
+    {
+      "id": 23,
+      "elapsed_seconds": 51.78099999995902,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE latitude <> 0 AND longitude <> 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Total de UBS com coordenadas válidas: 45.792."
+    },
+    {
+      "id": 24,
+      "elapsed_seconds": 40.51600000006147,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 AND latitude <> 0 AND longitude <> 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180 GROUP BY ibge) SELECT municipio, total FROM cte WHERE total = (SELECT MAX(total) FROM cte)",
+        "columns": [
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1 resultado. Destaques: 355030 — quantidade de UBS: 555."
+    },
+    {
+      "id": 25,
+      "elapsed_seconds": 57.781999999890104,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 33696,
+        "actual_row_count": 33696
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT uf AS uf, ibge AS municipio, bairro AS bairro, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE NOT (atencao_basica.uf IS NULL) AND toString(atencao_basica.uf) <> '' AND ibge > 0 AND NOT (atencao_basica.bairro IS NULL) AND atencao_basica.bairro <> '' GROUP BY uf, ibge, bairro ORDER BY uf, municipio, bairro",
+        "columns": [
+          "uf",
+          "municipio",
+          "bairro",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 33696 resultados. Destaques: 11, 110001, CENTRO — quantidade de UBS: 1; 11, 110001, PRINCESA IZABEL — quantidade de UBS: 1; 11, 110001, REDONDO — quantidade de UBS: 1. Consulte a tabela para os outros 33693 resultados retornados."
+    },
+    {
+      "id": 28,
+      "elapsed_seconds": 51.65600000019185,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE logradouro <> '' AND bairro <> ''",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "47.721 UBS têm logradouro e bairro preenchidos."
+    },
+    {
+      "id": 29,
+      "elapsed_seconds": 64.29700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 449,
+        "actual_row_count": 449
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT bairro AS bairro, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE ibge = 355030 GROUP BY bairro ORDER BY total DESC",
+        "columns": [
+          "bairro",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "No município com o código IBGE 355030, a maior concentração de UBSs está no bairro ITAIM PAULISTA, com 13 unidades. Outros bairros com uma boa presença de UBSs incluem CIDADE TIRADENTES (12) e SAO MIGUEL PAULISTA (10). Esses dados permitem uma visão clara da distribuição das unidades de saúde básica em relação aos bairros do município."
+    },
+    {
+      "id": 31,
+      "elapsed_seconds": 116.0,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM srag",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O total de notificações de SRAG é 92.156."
+    },
+    {
+      "id": 32,
+      "elapsed_seconds": 66.26500000013039,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 20,
+        "actual_row_count": 20
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT formatDateTime(dt_notific, '%Y') AS ano, sem_not AS semana, COUNT(*) AS total FROM srag WHERE NOT (dt_notific IS NULL) AND dt_notific <> '1970-01-01' GROUP BY ano, semana ORDER BY ano, semana",
+        "columns": [
+          "ano",
+          "semana",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "A tendência das notificações parece ser estável, com picos em algumas semanas específicas. O pico mais alto foi observado na semana 21 do ano 2026, com um total de 21 notificações."
+    },
+    {
+      "id": 33,
+      "elapsed_seconds": 38.0,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT sg_uf_not AS uf, COUNT(*) AS total FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not) SELECT uf, total FROM cte WHERE total = (SELECT MAX(total) FROM cte)",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: SP (19.467)."
+    },
+    {
+      "id": 34,
+      "elapsed_seconds": 31.42200000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT sg_uf_not AS uf, COUNT(*) AS total FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not ORDER BY total DESC",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 27 resultados. Destaques: SP — casos de SRAG: 19.467; MG — casos de SRAG: 11.934; PR — casos de SRAG: 7.386. Consulte a tabela para os outros 24 resultados retornados."
+    },
+    {
+      "id": 35,
+      "elapsed_seconds": 44.23399999993853,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT co_mun_not) AS total FROM srag WHERE co_mun_not > 0",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O total de municípios de notificação presentes na base SRAG é 1.213."
+    },
+    {
+      "id": 36,
+      "elapsed_seconds": 66.36000000010245,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT 100.0 * SUM(CASE WHEN hospital = 1 THEN 1 ELSE 0 END) / nullIf(COUNT(*), 0) AS percentual FROM srag",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "94,28% das notificações de SRAG tinham hospitalização indicada."
+    },
+    {
+      "id": 38,
+      "elapsed_seconds": 56.28100000019185,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH hospitalizados AS (SELECT COUNT(*) AS total_hospitalizados, countIf(evolucao = 2) AS hospitalizados_obitos FROM srag WHERE hospital = 1) SELECT 100.0 * hospitalizados_obitos / nullIf(total_hospitalizados, 0) AS percentual FROM hospitalizados",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "4,44% das notificações com hospitalização também apresentaram evolução = 2."
+    },
+    {
+      "id": 39,
+      "elapsed_seconds": 48.85899999993853,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT 100.0 * SUM(CASE WHEN uti = 1 THEN 1 ELSE 0 END) / nullIf(COUNT(*), 0) AS percentual FROM srag",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "24,38% das notificações da SRAG indicaram a necessidade de UTI."
+    },
+    {
+      "id": 37,
+      "elapsed_seconds": 54.54700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM srag WHERE evolucao = 2",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Total: 4.151.\n\nA tendência é estável, sem picos notáveis."
+    },
+    {
+      "id": 40,
+      "elapsed_seconds": 98.875,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH evolucao_counts AS (SELECT sg_uf_not, COUNT(*) AS total_notificacoes, countIf(evolucao = 2) AS obitos FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not), max_percentual AS (SELECT MAX(100.0 * obitos / nullIf(total_notificacoes, 0)) AS max_percentual FROM evolucao_counts) SELECT sg_uf_not AS uf, (100.0 * obitos / nullIf(total_notificacoes, 0)) AS percentual FROM evolucao_counts WHERE (100.0 * obitos / nullIf(total_notificacoes, 0)) = (SELECT max_percentual FROM max_percentual)",
+        "columns": [
+          "uf",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior percentual: PI (13,17)."
+    },
+    {
+      "id": 41,
+      "elapsed_seconds": 88.65599999995902,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT countIf(febre = 1) AS febre, countIf(tosse = 1) AS tosse, countIf(garganta = 1) AS garganta, countIf(dispneia = 1) AS dispneia, countIf(diarreia = 1) AS diarreia, countIf(vomito = 1) AS vomito FROM srag",
+        "columns": [
+          "febre",
+          "tosse",
+          "garganta",
+          "dispneia",
+          "diarreia",
+          "vomito"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Aqui está o resumo do padrão principal observado:\n\n- A maior quantidade de notificações foi por tosse, com 73.263 casos.\n- Seguindo, houve 61.089 notificações por febre.\n- A dispneia foi a terceira mais comum, com 61.264 casos.\n- Garganta foi a quarta mais notificada, com 10.769 casos.\n- Diarreia foi a quinta mais comum, com 7.973 casos.\n- V"
+    },
+    {
+      "id": 42,
+      "elapsed_seconds": 149.89099999982864,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH age_groups AS (SELECT CASE WHEN NOT (nu_idade_n IS NULL) AND nu_idade_n >= 0 AND tp_idade = 1 THEN CAST(nu_idade_n AS Float64) / 365.25 WHEN NOT (nu_idade_n IS NULL) AND nu_idade_n >= 0 AND tp_idade = 2 THEN CAST(nu_idade_n AS Float64) / 12 WHEN NOT (nu_idade_n IS NULL) AND nu_idade_n >= 0 AND tp_idade = 3 THEN nu_idade_n ELSE NULL END AS age_in_years, COUNT(*) AS total FROM srag WHERE NOT (nu_idade_n IS NULL) AND nu_idade_n >= 0 AND (tp_idade = 1 OR tp_idade = 2 OR tp_idade = 3) GROUP BY age_in_years) SELECT CASE WHEN age_in_years BETWEEN 0 AND 18 THEN '0-18' WHEN age_in_years BETWEEN 19 AND 59 THEN '19-59' WHEN age_in_years >= 60 THEN '60+' END AS faixa, total FROM age_groups WHERE total = (SELECT MAX(total) FROM age_groups)",
+        "columns": [
+          "faixa",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: 0-18 (9.936)."
+    },
+    {
+      "id": 43,
+      "elapsed_seconds": 99.14099999982864,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH total_notificacoes AS (SELECT COUNT(*) AS total FROM srag), notificacoes_com_fatores AS (SELECT COUNT(*) AS com_fatores FROM srag WHERE (cardiopati = 1 OR hematologi = 1 OR hepatica = 1 OR asma = 1 OR diabetes = 1 OR neurologic = 1 OR pneumopati = 1 OR imunodepre = 1 OR renal = 1 OR obesidade = 1)) SELECT 100.0 * com_fatores / nullIf(total, 0) AS percentual FROM total_notificacoes CROSS JOIN notificacoes_com_fatores",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "31,82% das notificações SRAG contêm pelo menos um dos fatores especificados: cardiopatia, hematologia, hepática, asma, diabetes, neurologia, pneumopatia, imunodepressão, renal ou obesidade."
+    },
+    {
+      "id": 44,
+      "elapsed_seconds": 59.561999999918044,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT countIf(pcr_sars2 = 1 OR pos_pcrflu = 1) AS total FROM srag",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Total: 10.154 notificações positivas em pelo menos um dos dois indicadores especificados."
+    },
+    {
+      "id": 45,
+      "elapsed_seconds": 51.5,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_indicadores AS (SELECT 'PCR SARS-CoV-2' AS agente, SUM(CASE WHEN pcr_sars2 = 1 THEN 1 ELSE 0 END) AS total FROM srag UNION ALL SELECT 'PCR Influenza', SUM(CASE WHEN pos_pcrflu = 1 THEN 1 ELSE 0 END) FROM srag UNION ALL SELECT 'PCR Vírus Sincicial Respiratório', SUM(CASE WHEN pcr_vsr = 1 THEN 1 ELSE 0 END) FROM srag) SELECT agente, total FROM cte_indicadores WHERE total = (SELECT MAX(total) FROM cte_indicadores)",
+        "columns": [
+          "agente",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: PCR Influenza (8.190)."
+    },
+    {
+      "id": 46,
+      "elapsed_seconds": 114.09400000004098,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O total de leitos existentes é 520.569."
+    },
+    {
+      "id": 47,
+      "elapsed_seconds": 45.35899999993853,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O total de leitos destinados ao SUS é 352.171."
+    },
+    {
+      "id": 51,
+      "elapsed_seconds": 47.26599999982864,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(UTI_TOTAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O total de leitos de UTI existentes é 63.986."
+    },
+    {
+      "id": 48,
+      "elapsed_seconds": 77.96899999980815,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT 100.0 * SUM(LEITOS_SUS) / nullIf(SUM(LEITOS_EXISTENTES), 0) AS percentual FROM leitos JOIN latest_comp ON leitos.COMP = latest_comp.max_comp",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O percentual de leitos SUS sobre os leitos existentes é de 67,65%. Isso significa que cerca de 67,65% dos leitos disponíveis nas instituições de saúde consideradas estão destinados ao atendimento do Sistema Único de Saúde (SUS)."
+    },
+    {
+      "id": 52,
+      "elapsed_seconds": 64.14100000006147,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT 100.0 * SUM(UTI_TOTAL_EXIST) / nullIf(SUM(LEITOS_EXISTENTES), 0) AS percentual FROM leitos JOIN latest_comp ON leitos.COMP = latest_comp.max_comp",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O percentual de leitos de Unidade de Terapia Intensiva (UTI) sobre os leitos existentes é de 12,29%. Isso significa que cerca de 12,29% dos leitos disponíveis no hospital são destinados a pacientes que requerem cuidados intensivos."
+    },
+    {
+      "id": 49,
+      "elapsed_seconds": 58.84400000004098,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos), total_leitos AS (SELECT UF, SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM max_comp) GROUP BY UF) SELECT UF, total FROM total_leitos WHERE total = (SELECT MAX(total) FROM total_leitos)",
+        "columns": [
+          "UF",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: SP (109.724)."
+    },
+    {
+      "id": 55,
+      "elapsed_seconds": 36.875,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT UF, SUM(UTI_NEONATAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT UF, total FROM cte WHERE total = (SELECT MIN(total) FROM cte) ORDER BY total DESC",
+        "columns": [
+          "UF",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: RR (25)."
+    },
+    {
+      "id": 50,
+      "elapsed_seconds": 29.843000000109896,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT UF, SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM max_comp) GROUP BY UF ORDER BY total DESC",
+        "columns": [
+          "UF",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 27 resultados. Destaques: SP — total: 109.724; MG — total: 49.416; RJ — total: 44.013. Consulte a tabela para os outros 24 resultados retornados."
+    },
+    {
+      "id": 53,
+      "elapsed_seconds": 40.79700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_leitos AS (SELECT DS_TIPO_UNIDADE, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND NOT (DS_TIPO_UNIDADE IS NULL) AND DS_TIPO_UNIDADE <> '' GROUP BY DS_TIPO_UNIDADE) SELECT DS_TIPO_UNIDADE AS tipo, total_leitos AS total FROM max_leitos WHERE total_leitos = (SELECT MAX(total_leitos) FROM max_leitos)",
+        "columns": [
+          "tipo",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: HOSPITAL GERAL (439.673)."
+    },
+    {
+      "id": 54,
+      "elapsed_seconds": 122.23500000010245,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT SUM(UTI_ADULTO_EXIST) AS uti_adulto_exist, SUM(UTI_PEDIATRICO_EXIST) AS uti_pediatrico_exist, SUM(UTI_NEONATAL_EXIST) AS uti_neonatal_exist, SUM(UTI_CORONARIANA_EXIST) AS uti_coronariana_exist, SUM(UTI_QUEIMADO_EXIST) AS uti_queimado_exist FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp)",
+        "columns": [
+          "uti_adulto_exist",
+          "uti_pediatrico_exist",
+          "uti_neonatal_exist",
+          "uti_coronariana_exist",
+          "uti_queimado_exist"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O resultado mostra que há 44.079 leitos de UTI para adultos, 7.554 leitos de UTI pediátrico, 9.962 leitos de UTI neonatal, 2.141 leitos de UTI coronariana e 250 leitos de UTI para queimados."
+    },
+    {
+      "id": 56,
+      "elapsed_seconds": 71.01500000013039,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_max_cnes AS (SELECT TP_GESTAO, COUNT(DISTINCT CNES) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND NOT (TP_GESTAO IS NULL) AND TP_GESTAO <> '' AND CNES <> '' GROUP BY TP_GESTAO) SELECT TP_GESTAO AS gestao, total FROM cte_max_cnes WHERE total = (SELECT MAX(total) FROM cte_max_cnes)",
+        "columns": [
+          "gestao",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total: M (5.243)."
+    },
+    {
+      "id": 57,
+      "elapsed_seconds": 92.04700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT SUM(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp) AND (NATUREZA_JURIDICA LIKE '2%' OR NATUREZA_JURIDICA LIKE '3%')",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "O total de leitos SUS nos códigos de natureza jurídica especificados é 158.775."
+    },
+    {
+      "id": 58,
+      "elapsed_seconds": 79.625,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos), leitos_summary AS (SELECT UF, SUM(LEITOS_SUS) AS leitos_sus, SUM(LEITOS_EXISTENTES) AS leitos_existentes FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp) GROUP BY UF) SELECT UF, (100.0 * leitos_sus / nullIf(leitos_existentes, 0)) AS percentual FROM leitos_summary WHERE (100.0 * leitos_sus / nullIf(leitos_existentes, 0)) = (SELECT MAX(100.0 * leitos_sus / nullIf(leitos_existentes, 0)) FROM leitos_summary)",
+        "columns": [
+          "UF",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior percentual: AC (89,93)."
+    },
+    {
+      "id": 59,
+      "elapsed_seconds": 33.39100000006147,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 5,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT REGIAO AS regiao, SUM(LEITOS_EXISTENTES) AS existentes, SUM(LEITOS_SUS) AS sus FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp) GROUP BY regiao ORDER BY existentes DESC",
+        "columns": [
+          "regiao",
+          "existentes",
+          "sus"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Foram encontrados 5 resultados. Destaques: SUDESTE — existentes: 213.274, sus: 125.973; NORDESTE — existentes: 137.529, sus: 106.772; SUL — existentes: 82.784, sus: 58.009. Consulte a tabela para os outros 2 resultados retornados."
+    },
+    {
+      "id": 60,
+      "elapsed_seconds": 44.79700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_leitos AS (SELECT UF, CO_IBGE, MUNICIPIO, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND NOT (UF IS NULL) AND NOT (CO_IBGE IS NULL) AND NOT (MUNICIPIO IS NULL) GROUP BY UF, CO_IBGE, MUNICIPIO) SELECT UF, MUNICIPIO, total_leitos FROM max_leitos WHERE total_leitos = (SELECT MAX(total_leitos) FROM max_leitos)",
+        "columns": [
+          "UF",
+          "MUNICIPIO",
+          "total_leitos"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      },
+      "interpreted_response": "Nos dados retornados, maior total leitos: SP, SAO PAULO (36.872)."
+    },
+    {
+      "id": 61,
+      "elapsed_seconds": 221.10899999993853,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH srag_municipios AS (SELECT DISTINCT co_mun_not AS municipio FROM srag), ubs_municipios AS (SELECT DISTINCT ibge AS municipio FROM atencao_basica WHERE cnes > 0) SELECT COUNT(DISTINCT municipio) AS total FROM srag_municipios INNER JOIN ubs_municipios ON srag_municipios.municipio = ubs_municipios.municipio",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "1.198 municípios diferentes aparecem simultaneamente em notificações SRAG e em UBS com CNES positivo."
+    },
+    {
+      "id": 62,
+      "elapsed_seconds": 205.375,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1198,
+        "actual_row_count": 1198
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH srag_agregada AS (SELECT co_mun_not AS municipio, COUNT(*) AS notificacoes FROM srag GROUP BY co_mun_not), ubs_agregada AS (SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS ubs FROM atencao_basica WHERE cnes > 0 GROUP BY ibge) SELECT s.municipio, s.notificacoes, u.ubs FROM srag_agregada AS s INNER JOIN ubs_agregada AS u ON s.municipio = u.municipio ORDER BY s.notificacoes DESC, s.municipio ASC",
+        "columns": [
+          "municipio",
+          "notificacoes",
+          "ubs"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1198 resultados. Destaques: 355030 — notificacoes: 4.517, ubs: 645; 530010 — notificacoes: 3.976, ubs: 210; 310620 — notificacoes: 3.271, ubs: 170. Consulte a tabela para os outros 1195 resultados retornados."
+    },
+    {
+      "id": 63,
+      "elapsed_seconds": 182.3430000001099,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "leitos"
+        ],
+        "relationships": [
+          "vacinacao_leitos_uf"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH vacina_agg AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS doses FROM vacinacao WHERE paciente_endereco_uf <> '' AND NOT (paciente_endereco_uf IS NULL) GROUP BY paciente_endereco_uf), leitos_agg AS (SELECT UF AS uf, SUM(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY uf) SELECT v.uf, v.doses, l.leitos FROM vacina_agg AS v JOIN leitos_agg AS l ON v.uf = l.uf WHERE l.leitos > 0",
+        "columns": [
+          "uf",
+          "doses",
+          "leitos"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Foram encontrados 27 resultados. Destaques: RJ — doses: 424, leitos: 8.319; DF — doses: 184, leitos: 2.051; PI — doses: 78, leitos: 501. Consulte a tabela para os outros 24 resultados retornados."
+    },
+    {
+      "id": 64,
+      "elapsed_seconds": 23.796000000089407,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "leitos"
+        ],
+        "relationships": [
+          "vacinacao_leitos_uf"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH vacina_agg AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS doses FROM vacinacao WHERE paciente_endereco_uf <> '' AND NOT (paciente_endereco_uf IS NULL) GROUP BY paciente_endereco_uf), leitos_agg AS (SELECT UF AS uf, SUM(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY uf) SELECT v.uf, v.doses, l.leitos FROM vacina_agg AS v JOIN leitos_agg AS l ON v.uf = l.uf WHERE l.leitos > 0",
+        "columns": [
+          "uf",
+          "doses",
+          "leitos"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Foram encontrados 27 resultados. Destaques: RJ — doses: 424, leitos: 8.319; DF — doses: 184, leitos: 2.051; PI — doses: 78, leitos: 501. Consulte a tabela para os outros 24 resultados retornados."
+    },
+    {
+      "id": 65,
+      "elapsed_seconds": 237.5460000000894,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag"
+        ],
+        "relationships": [
+          "srag_leitos_uf_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH srag_agg AS (SELECT sg_uf_not AS uf, COUNT(*) AS notificacoes FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not), leitos_agg AS (SELECT UF, SUM(UTI_TOTAL_SUS) AS uti_sus, COMP AS competencia FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF, COMP) SELECT s.uf, s.notificacoes, l.uti_sus, l.competencia FROM srag_agg AS s LEFT JOIN leitos_agg AS l ON s.uf = l.UF WHERE s.notificacoes = (SELECT MAX(notificacoes) FROM srag_agg) ORDER BY s.notificacoes DESC",
+        "columns": [
+          "uf",
+          "notificacoes",
+          "uti_sus",
+          "competencia"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Foram encontrados 1 resultado. Destaques: SP, 202602 — notificacoes: 19.467, uti sus: 7.325."
+    },
+    {
+      "id": 66,
+      "elapsed_seconds": 352.2960000000894,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag"
+        ],
+        "relationships": [
+          "srag_leitos_uf_notificacao"
+        ],
+        "sql_generation_mode": "llm_error",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Não foi possível gerar uma consulta multibase válida."
+    },
+    {
+      "id": 67,
+      "elapsed_seconds": 536.2969999997877,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "vacinacao_ubs_uf_residencia"
+        ],
+        "sql_generation_mode": "llm_error",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Não foi possível gerar uma consulta multibase válida."
+    },
+    {
+      "id": 68,
+      "elapsed_seconds": 486.4379999998491,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao",
+          "ubs_leitos_municipio"
+        ],
+        "sql_generation_mode": "llm_error",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      },
+      "interpreted_response": "Não foi possível gerar uma consulta multibase válida."
+    }
+  ]
+}

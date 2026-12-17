@@ -22,11 +22,8 @@ MANIFEST
 
 # Local environment files
 .env
-.env.local
-.env.*.local
-.env.*.secret
-.env.lock
-backend/.env
+.env.*
+!.env.example
 
 # Editors and IDEs
 .vscode/
@@ -50,9 +47,19 @@ desktop.ini
 .directory
 .trash*
 
-# Local documentation and cleanup metadata
+# Local research materials and generated documents
 /docs/
-/experimentos/manifesto_dissertacao.json
+/backend/docs/
+/experimentos/
+/output/
+/.tmp_info/
+*.pdf
+*.xlsx
+*.pptx
+
+# Local dialogue evaluation inputs
+/backend/evaluation/conversational_cases*.json
+/backend/evaluation/refinement_cases*.json
 
 # Data files
 data/datasets/*/*.csv

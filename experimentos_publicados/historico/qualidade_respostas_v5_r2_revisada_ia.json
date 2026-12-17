@@ -1,0 +1,4422 @@
+[
+  {
+    "id": 1,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "fail",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "partial",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 24,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 25,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 26,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "fail",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 27,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 28,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 29,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 30,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 31,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 32,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "partial",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 33,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 34,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "partial",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 35,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 36,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 37,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 38,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "fail",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 39,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 40,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 41,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "partial",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 42,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 43,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 44,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 45,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 46,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 47,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 48,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "fail",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 49,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 50,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 51,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 52,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "fail",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 53,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 54,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 55,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 56,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 57,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 58,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 59,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "fail",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "partial",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 60,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 61,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "fail",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_assessable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_assessable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_assessable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 62,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 63,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 64,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "aggregation": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "identification": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "main_information": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "completeness": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "output_contract": {
+        "status": "pass",
+        "method": "ai_assisted"
+      },
+      "text_fidelity": {
+        "status": "pass",
+        "method": "ai_assisted"
+      }
+    }
+  },
+  {
+    "id": 65,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_applicable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 66,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_applicable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 67,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_applicable",
+        "method": "review"
+      }
+    }
+  },
+  {
+    "id": 68,
+    "dimensions": {
+      "dataset_selection": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "relationship_selection": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "sql_accepted": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "operational_success": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "result_equivalence": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "row_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "column_count": {
+        "status": "not_applicable",
+        "method": "automatic"
+      },
+      "controlled_limitation": {
+        "status": "pass",
+        "method": "automatic"
+      },
+      "filters": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "aggregation": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "identification": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "main_information": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "completeness": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "output_contract": {
+        "status": "not_applicable",
+        "method": "review"
+      },
+      "text_fidelity": {
+        "status": "not_applicable",
+        "method": "review"
+      }
+    }
+  }
+]

@@ -1,0 +1,1899 @@
+{
+  "timestamp": "2026-08-16T11:03:28.413571",
+  "model": "llama3.1:8b",
+  "resolved_model": "llama3.1:8b",
+  "sql_generation_strategy": "llm_first",
+  "total_questions": 68,
+  "passed": 62,
+  "failed": 2,
+  "controlled_limitations": 4,
+  "results": [
+    {
+      "question_id": 16,
+      "question": "Quantas Unidades Básicas de Saúde (UBS) estão ativas no Brasil?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM atencao_basica",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 2.388021469116211,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.15,
+        "sql_generation_llm": 2.15,
+        "sanitization": 0.01,
+        "validation": 0.0,
+        "database_execution": 0.23,
+        "interpretation_llm": 0.0,
+        "total": 2.39
+      }
+    },
+    {
+      "question_id": 17,
+      "question": "Qual é a distribuição de UBS por estado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT uf, COUNT(*) AS total FROM atencao_basica GROUP BY uf ORDER BY total DESC",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 29.430623054504395,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 29.41,
+        "sql_generation_llm": 29.41,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.02,
+        "interpretation_llm": 0.0,
+        "total": 29.43
+      }
+    },
+    {
+      "question_id": 18,
+      "question": "Qual estado tem o maior número absoluto de UBS cadastradas?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT uf, COUNT(*) AS total FROM atencao_basica GROUP BY uf ORDER BY total DESC LIMIT 1",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.229497194290161,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.17,
+        "sql_generation_llm": 4.17,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 4.23
+      }
+    },
+    {
+      "question_id": 19,
+      "question": "Em quantos municípios há pelo menos uma UBS cadastrada?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(DISTINCT ibge) FROM atencao_basica",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 3.350749969482422,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.3,
+        "sql_generation_llm": 3.3,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 3.35
+      }
+    },
+    {
+      "question_id": 20,
+      "question": "Quais municípios possuem o maior número de UBS cadastradas?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT ibge, COUNT(*) AS total FROM atencao_basica GROUP BY ibge ORDER BY total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.6011128425598145,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.54,
+        "sql_generation_llm": 4.54,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 4.6
+      }
+    },
+    {
+      "question_id": 21,
+      "question": "Qual município tem o maior número de UBS cadastradas no recorte carregado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT ibge, COUNT(*) AS total FROM atencao_basica GROUP BY ibge ORDER BY total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.779125928878784,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.72,
+        "sql_generation_llm": 4.72,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 4.78
+      }
+    },
+    {
+      "question_id": 22,
+      "question": "Qual é o padrão de distribuição de UBS nos municípios da região Nordeste?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT ibge, COUNT(*) AS total FROM atencao_basica WHERE uf IN (11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 31, 32) GROUP BY ibge ORDER BY total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 10.61248779296875,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 10.6,
+        "sql_generation_llm": 10.6,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 0.0,
+        "total": 10.61
+      }
+    },
+    {
+      "question_id": 23,
+      "question": "Quantas UBS possuem informações completas de localização (latitude/longitude)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM atencao_basica",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 3.3242428302764893,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.27,
+        "sql_generation_llm": 3.27,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 3.32
+      }
+    },
+    {
+      "question_id": 24,
+      "question": "Quais municípios possuem maior número de UBS com coordenadas geográficas registradas?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT ibge AS ibge, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE ibge > 0 GROUP BY ibge ORDER BY total_ubs DESC LIMIT 10",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 6.247500896453857,
+      "result_rows": 10,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 6.18,
+        "sql_generation_llm": 6.18,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.07,
+        "interpretation_llm": 0.0,
+        "total": 6.25
+      }
+    },
+    {
+      "question_id": 25,
+      "question": "Qual é a distribuição de UBS por bairro no conjunto de dados carregado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT bairro, COUNT(*) AS total FROM atencao_basica GROUP BY bairro ORDER BY total DESC",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.454492807388306,
+      "result_rows": 16059,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.37,
+        "sql_generation_llm": 4.37,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.07,
+        "interpretation_llm": 0.01,
+        "total": 4.45
+      }
+    },
+    {
+      "question_id": 26,
+      "question": "Qual é a distribuição de UBS por código de UF?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT uf, COUNT(*) AS total FROM atencao_basica GROUP BY uf ORDER BY total DESC",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 3.53749680519104,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.47,
+        "sql_generation_llm": 3.47,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 3.54
+      }
+    },
+    {
+      "question_id": 27,
+      "question": "Qual código de UF concentra o maior número de UBS cadastradas?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT uf, COUNT(*) AS total FROM atencao_basica GROUP BY uf ORDER BY total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.249736785888672,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.19,
+        "sql_generation_llm": 4.19,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 4.25
+      }
+    },
+    {
+      "question_id": 28,
+      "question": "Quantas UBS possuem logradouro e bairro registrados?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM atencao_basica",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 3.567352533340454,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.52,
+        "sql_generation_llm": 3.52,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 3.57
+      }
+    },
+    {
+      "question_id": 29,
+      "question": "Qual é a distribuição de UBS por bairro no município com código IBGE 355030?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT bairro, COUNT(*) AS total FROM atencao_basica WHERE ibge = 355030 GROUP BY bairro ORDER BY total DESC",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 5.50494384765625,
+      "result_rows": 449,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.45,
+        "sql_generation_llm": 5.45,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 5.5
+      }
+    },
+    {
+      "question_id": 30,
+      "question": "Quais municípios possuem menor número de UBS cadastradas entre os municípios presentes na base?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT ibge, MIN(COUNT(*)) AS total FROM atencao_basica GROUP BY ibge LIMIT 100",
+      "status": "error",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 5.493157148361206,
+      "result_rows": 0,
+      "timing_s": null
+    },
+    {
+      "question_id": 1,
+      "question": "Quantas doses de vacina contra a COVID-19 foram registradas no conjunto de dados carregado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM vacinacao WHERE vacina_nome = 'COVID-19'",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 2.873082160949707,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.82,
+        "sql_generation_llm": 2.82,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 2.87
+      }
+    },
+    {
+      "question_id": 2,
+      "question": "Qual estado apresentou o maior número de registros de primeira dose de COVID-19?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_endereco_uf FROM vacinacao WHERE vacina_descricao_dose = '1ª dose' GROUP BY paciente_endereco_uf ORDER BY COUNT(*) DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 6.451852560043335,
+      "result_rows": 0,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 6.39,
+        "sql_generation_llm": 6.39,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 6.45
+      }
+    },
+    {
+      "question_id": 3,
+      "question": "Quantos registros de segunda dose contra a COVID-19 existem no conjunto de dados carregado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM vacinacao WHERE vacina_descricao_dose = '2ª dose' AND vacina_nome = 'COVID-19'",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.297641277313232,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.24,
+        "sql_generation_llm": 4.24,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 4.3
+      }
+    },
+    {
+      "question_id": 4,
+      "question": "Qual é a diferença entre registros de primeira dose e segunda dose por estado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_endereco_uf, SUM(CASE WHEN vacina_descricao_dose = '1ª dose' THEN 1 ELSE 0 END) - SUM(CASE WHEN vacina_descricao_dose = '2ª dose' THEN 1 ELSE 0 END) AS diferenca FROM vacinacao GROUP BY paciente_endereco_uf ORDER BY diferenca DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 11.718535423278809,
+      "result_rows": 29,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 11.68,
+        "sql_generation_llm": 11.68,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 0.0,
+        "total": 11.72
+      }
+    },
+    {
+      "question_id": 5,
+      "question": "Quantos registros de doses de reforço existem em relação aos registros de primeira dose?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM vacinacao",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 10.678319215774536,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 10.67,
+        "sql_generation_llm": 10.67,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 0.0,
+        "total": 10.68
+      }
+    },
+    {
+      "question_id": 6,
+      "question": "Qual é o percentual de mulheres em relação a homens na campanha de vacinação?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_enumSexoBiologico, COUNT(*) AS total, ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM vacinacao WHERE paciente_enumSexoBiologico = 'M')) AS porcentagem FROM vacinacao GROUP BY paciente_enumSexoBiologico ORDER BY paciente_enumSexoBiologico LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 18.663668394088745,
+      "result_rows": 2,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 12.91,
+        "sql_generation_llm": 12.91,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 5.73,
+        "total": 18.66
+      }
+    },
+    {
+      "question_id": 7,
+      "question": "Qual faixa etária teve menor número de registros de vacinação?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_idade, COUNT(*) FROM vacinacao GROUP BY paciente_idade ORDER BY COUNT(*) ASC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 8.718018531799316,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.65,
+        "sql_generation_llm": 4.65,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 4.06,
+        "total": 8.72
+      }
+    },
+    {
+      "question_id": 8,
+      "question": "Quais municípios apresentam maior número de registros de vacinação contra a COVID-19?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_endereco_nmMunicipio, COUNT(*) FROM vacinacao GROUP BY paciente_endereco_nmMunicipio ORDER BY COUNT(*) DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 5.62374210357666,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.56,
+        "sql_generation_llm": 5.56,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 5.62
+      }
+    },
+    {
+      "question_id": 9,
+      "question": "Qual é a distribuição de vacinados por faixa etária e estado (análise de duas dimensões)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_endereco_uf, paciente_idade, COUNT(*) FROM vacinacao GROUP BY paciente_endereco_uf, paciente_idade ORDER BY paciente_endereco_uf, paciente_idade LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 10.822341680526733,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 7.25,
+        "sql_generation_llm": 7.25,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 3.51,
+        "total": 10.82
+      }
+    },
+    {
+      "question_id": 10,
+      "question": "Qual é a distribuição de doses registradas por sistema de origem dos dados?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT sistema_origem, COUNT(*) FROM vacinacao GROUP BY sistema_origem",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 3.5131022930145264,
+      "result_rows": 5,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.46,
+        "sql_generation_llm": 3.46,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 3.51
+      }
+    },
+    {
+      "question_id": 11,
+      "question": "Qual vacina foi mais utilizada na campanha (em % de doses totais)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT vacina_nome, COUNT(*) AS total FROM vacinacao GROUP BY vacina_nome ORDER BY total DESC",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.3995935916900635,
+      "result_rows": 16,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.34,
+        "sql_generation_llm": 4.34,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 4.4
+      }
+    },
+    {
+      "question_id": 12,
+      "question": "Qual fabricante aparece com maior número de registros de doses aplicadas?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT vacina_fabricante_nome, COUNT(*) FROM vacinacao GROUP BY vacina_fabricante_nome ORDER BY COUNT(*) DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 5.359790325164795,
+      "result_rows": 13,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.29,
+        "sql_generation_llm": 5.29,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.07,
+        "interpretation_llm": 0.0,
+        "total": 5.36
+      }
+    },
+    {
+      "question_id": 13,
+      "question": "Qual é a evolução temporal de doses aplicadas por mês (tendência da campanha)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT toYYYYMM(vacina_dataAplicacao) AS mes, COUNT(*) AS total FROM vacinacao GROUP BY mes ORDER BY mes",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 9.05002212524414,
+      "result_rows": 45,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.47,
+        "sql_generation_llm": 5.47,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 3.52,
+        "total": 9.05
+      }
+    },
+    {
+      "question_id": 14,
+      "question": "Qual estado teve o maior pico de vacinação em um único mês?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT paciente_endereco_uf, toYYYYMM(vacina_dataAplicacao) AS mes, COUNT(*) AS total FROM vacinacao GROUP BY paciente_endereco_uf, mes ORDER BY paciente_endereco_uf, total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 8.161456823348999,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 8.13,
+        "sql_generation_llm": 8.13,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 0.0,
+        "total": 8.14
+      }
+    },
+    {
+      "question_id": 15,
+      "question": "Quantos registros existem para cada tipo de dose de reforço (Reforço 1, Reforço 2, etc.)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "covid-19-vacinacao"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros, vacina_descricao_dose FROM vacinacao GROUP BY vacina_descricao_dose",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 15.714668989181519,
+      "result_rows": 16,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.36,
+        "sql_generation_llm": 3.36,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 12.29,
+        "total": 15.71
+      }
+    },
+    {
+      "question_id": 61,
+      "question": "Em quantos municípios há notificações de SRAG e também UBS cadastradas?",
+      "expected_datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "expected_relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "sql_generated": "WITH srag_municipalities AS (SELECT DISTINCT co_mun_not AS ibge FROM srag), ubs_municipalities AS (SELECT DISTINCT ibge AS ibge FROM atencao_basica) SELECT COUNT(*) AS total_municipios FROM srag_municipalities AS s INNER JOIN ubs_municipalities AS u ON s.ibge = u.ibge",
+      "status": "success",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 14.24976921081543,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0.0,
+        "relationship_lookup": 0.0,
+        "context_construction": 0.0,
+        "sql_generation": 14.2,
+        "sql_generation_llm": 14.2,
+        "validation": 0.01,
+        "database_execution": 0.03,
+        "interpretation_llm": 0.0,
+        "total": 14.25
+      }
+    },
+    {
+      "question_id": 62,
+      "question": "Quais municípios possuem maior número de notificações de SRAG e quantas UBS existem em cada um?",
+      "expected_datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "expected_relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "sql_generated": "WITH srag_ubs AS (SELECT co_mun_not AS CO_MUN_NOTIFIC, COUNT(*) AS NUM_NOTIFIC, SUM(CASE WHEN tp_flu_pcr = 'SARS-CoV-2' THEN 1 ELSE 0 END) AS NUM_SARS_COV2 FROM srag GROUP BY co_mun_not), ubs_municipio AS (SELECT ibge AS CO_MUN_NOTIFIC, COUNT(*) AS NUM_UBS FROM atencao_basica GROUP BY ibge) SELECT srag_ubs.CO_MUN_NOTIFIC, srag_ubs.NUM_NOTIFIC, srag_ubs.NUM_SARS_COV2, ubs_municipio.NUM_UBS FROM srag_ubs JOIN ubs_municipio ON srag_ubs.CO_MUN_NOTIFIC = ubs_municipio.CO_MUN_NOTIFIC ORDER BY srag_ubs.NUM_NOTIFIC DESC",
+      "status": "error",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 26.342267274856567,
+      "result_rows": 0,
+      "timing_s": null
+    },
+    {
+      "question_id": 63,
+      "question": "Quais estados possuem simultaneamente registros de vacinação contra a COVID-19 e leitos de UTI na competência mais recente, e quais são os respectivos totais?",
+      "expected_datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "expected_relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "sql_generated": "WITH vaccination_by_state AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS total_doses FROM vacinacao WHERE paciente_endereco_uf <> '' GROUP BY paciente_endereco_uf), beds_by_state AS (SELECT UF AS uf, SUM(UTI_TOTAL_EXIST) AS total_uti_beds FROM leitos WHERE UF <> '' AND COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT v.uf, v.total_doses, b.total_uti_beds FROM vaccination_by_state AS v INNER JOIN beds_by_state AS b ON v.uf = b.uf ORDER BY v.total_doses DESC, b.total_uti_beds DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 30.85861301422119,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0.0,
+        "relationship_lookup": 0.0,
+        "context_construction": 0.0,
+        "sql_generation": 30.82,
+        "sql_generation_llm": 30.82,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 0.0,
+        "total": 30.86
+      }
+    },
+    {
+      "question_id": 64,
+      "question": "Compare o número de doses registradas contra a COVID-19 com a quantidade de leitos de UTI por estado.",
+      "expected_datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "expected_relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "sql_generated": "WITH vaccination_by_state AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS total_doses FROM vacinacao WHERE paciente_endereco_uf <> '' GROUP BY paciente_endereco_uf), beds_by_state AS (SELECT UF AS uf, SUM(UTI_TOTAL_EXIST) AS total_uti_beds FROM leitos WHERE UF <> '' AND COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF) SELECT v.uf, v.total_doses, b.total_uti_beds FROM vaccination_by_state AS v INNER JOIN beds_by_state AS b ON v.uf = b.uf ORDER BY v.total_doses DESC, b.total_uti_beds DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 16.26996350288391,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0.0,
+        "relationship_lookup": 0.0,
+        "context_construction": 0.0,
+        "sql_generation": 16.22,
+        "sql_generation_llm": 16.22,
+        "validation": 0.0,
+        "database_execution": 0.04,
+        "interpretation_llm": 0.0,
+        "total": 16.27
+      }
+    },
+    {
+      "question_id": 65,
+      "question": "Qual é a quantidade de leitos de UTI SUS nos estados com maior número de notificações de SRAG?",
+      "expected_datasets": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "datasets": [
+        "leitos",
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": null,
+      "status": "controlled_limitation",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "none",
+      "execution_time": 0.0,
+      "result_rows": 0,
+      "timing_s": null
+    },
+    {
+      "question_id": 66,
+      "question": "Qual estado teve mais hospitalizações por SRAG e qual era sua quantidade de leitos existentes na competência mais recente?",
+      "expected_datasets": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "datasets": [
+        "leitos",
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": null,
+      "status": "controlled_limitation",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "none",
+      "execution_time": 0.0,
+      "result_rows": 0,
+      "timing_s": null
+    },
+    {
+      "question_id": 67,
+      "question": "Qual é a relação entre quantidade de UBS e número de registros de vacinação contra a COVID-19 por estado?",
+      "expected_datasets": [
+        "atencao-basica",
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "datasets": [
+        "covid-19-vacinacao",
+        "atencao-basica"
+      ],
+      "relationships": [],
+      "sql_generated": null,
+      "status": "controlled_limitation",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "none",
+      "execution_time": 0.0,
+      "result_rows": 0,
+      "timing_s": null
+    },
+    {
+      "question_id": 68,
+      "question": "Quais municípios combinam alto número de notificações de SRAG, UBS cadastradas e baixa disponibilidade de leitos?",
+      "expected_datasets": [
+        "surtos-srag",
+        "leitos",
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "datasets": [
+        "leitos",
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "sql_generated": null,
+      "status": "controlled_limitation",
+      "routing_mode": "heuristic_multi_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 38.33718490600586,
+      "result_rows": 0,
+      "timing_s": null
+    },
+    {
+      "question_id": 46,
+      "question": "Quantos leitos totais de internação estão disponíveis no Brasil?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_leitos FROM leitos WHERE LEITOS_SUS > 0",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.663355350494385,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.69,
+        "sql_generation_llm": 2.69,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.02,
+        "interpretation_llm": 1.95,
+        "total": 4.66
+      }
+    },
+    {
+      "question_id": 47,
+      "question": "Quantos desses são leitos SUS?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) FROM leitos WHERE LEITOS_SUS > 0",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 2.256600856781006,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.19,
+        "sql_generation_llm": 2.19,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 2.26
+      }
+    },
+    {
+      "question_id": 48,
+      "question": "Qual é a proporção de leitos SUS em relação ao total (% de cobertura pública)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT REGIAO AS regiao, SUM(LEITOS_SUS) AS leitos_sus, SUM(LEITOS_EXISTENTES) AS leitos_totais, ROUND(100.0 * SUM(LEITOS_SUS) / nullIf(SUM(LEITOS_EXISTENTES), 0), 2) AS percentual_sus FROM leitos WHERE REGIAO <> '' AND COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY REGIAO ORDER BY percentual_sus DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 10.724868059158325,
+      "result_rows": 5,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 6.66,
+        "sql_generation_llm": 6.66,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 4.01,
+        "total": 10.72
+      }
+    },
+    {
+      "question_id": 49,
+      "question": "Qual estado possui maior capacidade absoluta de leitos?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT UF, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF ORDER BY total_leitos DESC LIMIT 1",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 7.500716924667358,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 7.49,
+        "sql_generation_llm": 7.49,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 0.0,
+        "total": 7.5
+      }
+    },
+    {
+      "question_id": 50,
+      "question": "Qual é a quantidade de leitos existentes por estado na competência mais recente?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 6.248620986938477,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.42,
+        "sql_generation_llm": 3.42,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 2.77,
+        "total": 6.25
+      }
+    },
+    {
+      "question_id": 51,
+      "question": "Quantos leitos de UTI estão disponíveis no Brasil no total?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_leitos FROM leitos WHERE UTI_TOTAL_SUS > 0",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 5.072613716125488,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.61,
+        "sql_generation_llm": 2.61,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 2.41,
+        "total": 5.07
+      }
+    },
+    {
+      "question_id": 52,
+      "question": "Qual é a proporção de leitos de UTI em relação aos leitos totais?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT ROUND((SUM(UTI_TOTAL_EXIST) / SUM(LEITOS_EXISTENTES)) * 100, 2) AS porcentagem FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 11.480573177337646,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 8.53,
+        "sql_generation_llm": 8.53,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 2.91,
+        "total": 11.48
+      }
+    },
+    {
+      "question_id": 53,
+      "question": "Qual tipo de unidade (Hospital Geral, Pronto Socorro, etc) possui maior volume de leitos?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT DS_TIPO_UNIDADE, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos GROUP BY DS_TIPO_UNIDADE ORDER BY total_leitos DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 7.321434020996094,
+      "result_rows": 5,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 7.31,
+        "sql_generation_llm": 7.31,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 0.0,
+        "total": 7.32
+      }
+    },
+    {
+      "question_id": 54,
+      "question": "Qual é a distribuição de especialidades de UTI (Adulto, Pediátrica, Neonatal, Coronariana, Queimados)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT DS_TIPO_UNIDADE, SUM(UTI_ADULTO_EXIST) AS uti_adulto, SUM(UTI_PEDIATRICO_EXIST) AS uti_pediatria, SUM(UTI_NEONATAL_EXIST) AS uti_neonatal, SUM(UTI_CORONARIANA_EXIST) AS uti_coronariana, SUM(UTI_QUEIMADO_EXIST) AS uti_queimados FROM leitos GROUP BY DS_TIPO_UNIDADE ORDER BY uti_adulto DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 25.886314868927002,
+      "result_rows": 5,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 17.6,
+        "sql_generation_llm": 17.6,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 8.27,
+        "total": 25.89
+      }
+    },
+    {
+      "question_id": 55,
+      "question": "Qual estado tem a menor quantidade absoluta de leitos de UTI neonatal na competência mais recente?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT UF AS uf, SUM(UTI_NEONATAL_EXIST) AS total_uti_neonatal FROM leitos WHERE UF <> '' AND COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF ORDER BY total_uti_neonatal ASC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 8.539316892623901,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 8.5,
+        "sql_generation_llm": 8.5,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 0.0,
+        "total": 8.54
+      }
+    },
+    {
+      "question_id": 56,
+      "question": "Qual é o tipo de gestão predominante (Pública, Privada, Filantrópica) nas unidades de saúde?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT TP_GESTAO, COUNT(*) FROM leitos GROUP BY TP_GESTAO ORDER BY COUNT(*) DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 9.352354526519775,
+      "result_rows": 3,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.66,
+        "sql_generation_llm": 5.66,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.04,
+        "interpretation_llm": 3.64,
+        "total": 9.35
+      }
+    },
+    {
+      "question_id": 57,
+      "question": "Quantos leitos SUS existem em estabelecimentos da iniciativa privada (parcerias)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM leitos WHERE TP_GESTAO = 'Privada' AND LEITOS_SUS > 0",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 3.904323101043701,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.85,
+        "sql_generation_llm": 3.85,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 3.9
+      }
+    },
+    {
+      "question_id": 58,
+      "question": "Qual estado tem o maior percentual de leitos SUS em relação ao total (maior compromisso público)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT UF, ROUND((SUM(LEITOS_SUS) / SUM(LEITOS_EXISTENTES)) * 100, 2) AS percentual_sus FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY UF ORDER BY percentual_sus DESC LIMIT 1",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 10.68327522277832,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 10.65,
+        "sql_generation_llm": 10.65,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 0.0,
+        "total": 10.68
+      }
+    },
+    {
+      "question_id": 59,
+      "question": "Qual é a distribuição de capacidade de leitos entre regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT REGIAO, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY REGIAO ORDER BY total_leitos DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 9.060797452926636,
+      "result_rows": 5,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 8.99,
+        "sql_generation_llm": 8.99,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 9.06
+      }
+    },
+    {
+      "question_id": 60,
+      "question": "Qual município possui maior quantidade absoluta de leitos existentes na competência mais recente?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "leitos"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT MUNICIPIO, SUM(LEITOS_EXISTENTES) AS total_leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) GROUP BY MUNICIPIO ORDER BY total_leitos DESC LIMIT 1",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 8.748327493667603,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 8.68,
+        "sql_generation_llm": 8.68,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 8.75
+      }
+    },
+    {
+      "question_id": 31,
+      "question": "Quantos casos de SRAG foram notificados no período analisado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM srag WHERE classi_fin = 1",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 2.9463706016540527,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.88,
+        "sql_generation_llm": 2.88,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.07,
+        "interpretation_llm": 0.0,
+        "total": 2.95
+      }
+    },
+    {
+      "question_id": 32,
+      "question": "Qual é a evolução semanal de notificações de SRAG?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT YEAR(dt_notific) AS ano, sem_not, COUNT(*) AS total FROM srag GROUP BY ano, sem_not ORDER BY ano, sem_not",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 20.174002408981323,
+      "result_rows": 20,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 6.33,
+        "sql_generation_llm": 6.33,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 13.78,
+        "total": 20.17
+      }
+    },
+    {
+      "question_id": 33,
+      "question": "Qual estado apresentou o maior número de casos de SRAG no período?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT sg_uf_not, COUNT(*) AS total FROM srag GROUP BY sg_uf_not ORDER BY total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 5.347987651824951,
+      "result_rows": 28,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.32,
+        "sql_generation_llm": 5.32,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.02,
+        "interpretation_llm": 0.0,
+        "total": 5.35
+      }
+    },
+    {
+      "question_id": 34,
+      "question": "Qual é a distribuição de notificações de SRAG por estado?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT sg_uf_not, COUNT(*) AS total FROM srag GROUP BY sg_uf_not ORDER BY total DESC",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 4.975675582885742,
+      "result_rows": 28,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.91,
+        "sql_generation_llm": 4.91,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 4.98
+      }
+    },
+    {
+      "question_id": 35,
+      "question": "Em quantos municípios foram registrados casos de SRAG?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(DISTINCT co_mun_not) FROM srag",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 3.7189528942108154,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 3.65,
+        "sql_generation_llm": 3.65,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 0.0,
+        "total": 3.72
+      }
+    },
+    {
+      "question_id": 36,
+      "question": "Qual é a taxa de hospitalização entre os casos notificados de SRAG?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT CAST(SUM(hospital) AS Float64) / COUNT(*) AS taxa_hospitalizacao FROM srag",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 8.61029839515686,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.95,
+        "sql_generation_llm": 4.95,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 3.6,
+        "total": 8.61
+      }
+    },
+    {
+      "question_id": 37,
+      "question": "Quantos casos evoluíram para morte?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM srag WHERE evolucao = 2",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 2.990772008895874,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.94,
+        "sql_generation_llm": 2.94,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 2.99
+      }
+    },
+    {
+      "question_id": 38,
+      "question": "Qual é a taxa de mortalidade entre os casos hospitalizados?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT CAST(SUM(CASE WHEN evolucao = 2 THEN 1 ELSE 0 END) AS Float32) / SUM(CASE WHEN hospital = 1 THEN 1 ELSE 0 END) * 100 AS taxa_mortalidade FROM srag",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 12.548540830612183,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 9.23,
+        "sql_generation_llm": 9.23,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 3.26,
+        "total": 12.55
+      }
+    },
+    {
+      "question_id": 39,
+      "question": "Qual é a taxa de internação em UTI entre todos os casos?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT CAST(SUM(uti) AS Float64) / COUNT(*) AS taxa_internacao FROM srag",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 7.838649272918701,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 4.7,
+        "sql_generation_llm": 4.7,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.06,
+        "interpretation_llm": 3.08,
+        "total": 7.84
+      }
+    },
+    {
+      "question_id": 40,
+      "question": "Qual estado teve a maior taxa de mortalidade (por casos)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT sg_uf_not, COUNT(*) AS total, SUM(evolucao = 2) AS mortes FROM srag WHERE evolucao = 2 GROUP BY sg_uf_not ORDER BY mortes DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 8.694218873977661,
+      "result_rows": 27,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 8.66,
+        "sql_generation_llm": 8.66,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 0.0,
+        "total": 8.69
+      }
+    },
+    {
+      "question_id": 41,
+      "question": "Qual é a distribuição de sintomas primários entre os casos (febre, tosse, dispneia, etc)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT febre, tosse, dispneia, COUNT(*) AS total FROM srag GROUP BY febre, tosse, dispneia",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 13.330094814300537,
+      "result_rows": 52,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 6.73,
+        "sql_generation_llm": 6.73,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 6.54,
+        "total": 13.33
+      }
+    },
+    {
+      "question_id": 42,
+      "question": "Qual é a faixa etária mais acometida por SRAG no período?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT nu_idade_n, COUNT(*) AS total FROM srag GROUP BY nu_idade_n ORDER BY total DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 9.32369875907898,
+      "result_rows": 100,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 5.51,
+        "sql_generation_llm": 5.51,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 3.78,
+        "total": 9.32
+      }
+    },
+    {
+      "question_id": 43,
+      "question": "Qual é a proporção de casos com comorbidades (diabetes, asma, cardiopatia, etc) entre os notificados?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_casos, countIf(cardiopati = 1 OR diabetes = 1 OR asma = 1 OR pneumopati = 1 OR obesidade = 1 OR renal = 1 OR imunodepre = 1) AS casos_com_comorbidades, ROUND(100.0 * countIf(cardiopati = 1 OR diabetes = 1 OR asma = 1 OR pneumopati = 1 OR obesidade = 1 OR renal = 1 OR imunodepre = 1) / nullIf(COUNT(*), 0), 2) AS percentual_com_comorbidades FROM srag",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "deterministic_fallback",
+      "execution_time": 15.488561868667603,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 13.45,
+        "sql_generation_llm": 13.45,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.01,
+        "interpretation_llm": 2.02,
+        "total": 15.49
+      }
+    },
+    {
+      "question_id": 44,
+      "question": "Quantos casos tiveram confirmação laboratorial (PCR positivo)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT COUNT(*) AS total_registros FROM srag WHERE pcr_sars2 = 1",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 2.94173002243042,
+      "result_rows": 1,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 2.88,
+        "sql_generation_llm": 2.88,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.05,
+        "interpretation_llm": 0.0,
+        "total": 2.94
+      }
+    },
+    {
+      "question_id": 45,
+      "question": "Qual agente etiológico foi mais frequentemente identificado (SARS-CoV-2, Influenza, VSR, etc)?",
+      "expected_datasets": null,
+      "expected_relationships": null,
+      "datasets": [
+        "surtos-srag"
+      ],
+      "relationships": [],
+      "sql_generated": "SELECT tp_flu_pcr, COUNT(*) FROM srag WHERE pcr_sars2 = 1 OR pcr_vsr = 1 OR pos_pcrflu = 1 GROUP BY tp_flu_pcr ORDER BY COUNT(*) DESC LIMIT 100",
+      "status": "success",
+      "routing_mode": "single_dataset",
+      "sql_generation_mode": "llm",
+      "execution_time": 12.502548694610596,
+      "result_rows": 3,
+      "timing_s": {
+        "dataset_selection": 0,
+        "relationship_lookup": 0,
+        "context_construction": 0,
+        "sql_generation": 9.83,
+        "sql_generation_llm": 9.83,
+        "sanitization": 0.0,
+        "validation": 0.0,
+        "database_execution": 0.03,
+        "interpretation_llm": 2.64,
+        "total": 12.5
+      }
+    }
+  ]
+}

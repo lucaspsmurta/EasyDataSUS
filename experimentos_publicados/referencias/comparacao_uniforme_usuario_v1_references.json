@@ -1,0 +1,1691 @@
+{
+  "version": "usuario_v2_intencao_alinhamento_v1",
+  "global_specification": "Cada pergunta contém seu escopo. Resultados descrevem somente os dados carregados; não implicam cobertura nacional, representatividade populacional ou equivalência temporal entre bases. As convenções de campos/códigos são operacionais e não substituem validação do dicionário da fonte.",
+  "cases": [
+    {
+      "id": 1,
+      "original_question": "Quantas doses de vacina contra a COVID-19 foram registradas no conjunto de dados carregado?",
+      "question": "Quantas doses de vacina contra a COVID-19 estão registradas nos dados disponíveis? Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT count() AS total FROM vacinacao",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 2,
+      "original_question": "Qual estado apresentou o maior número de registros de primeira dose de COVID-19?",
+      "question": "Qual estado de residência tem mais registros de primeira dose contra a COVID-19? Mostre também a quantidade. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT paciente_endereco_uf AS uf, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND vacina_descricao_dose = '1ª Dose' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 3,
+      "original_question": "Quantos registros de segunda dose contra a COVID-19 existem no conjunto de dados carregado?",
+      "question": "Quantos registros de segunda dose contra a COVID-19 existem? Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT countIf(vacina_descricao_dose = '2ª Dose') AS total FROM vacinacao",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 4,
+      "original_question": "Qual é a diferença entre registros de primeira dose e segunda dose por estado?",
+      "question": "Em cada estado de residência, qual é a diferença entre o número de registros de primeira dose e o de segunda dose contra a COVID-19? Inclua também os estados onde uma dessas quantidades é zero. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT paciente_endereco_uf AS uf, toInt64(countIf(vacina_descricao_dose = '1ª Dose')) - toInt64(countIf(vacina_descricao_dose = '2ª Dose')) AS diferenca FROM vacinacao WHERE paciente_endereco_uf != '' GROUP BY uf",
+      "columns": [
+        "uf",
+        "diferenca"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 5,
+      "original_question": "Quantos registros de doses de reforço existem em relação aos registros de primeira dose?",
+      "question": "Quantos registros de doses de reforço contra a COVID-19 existem para cada registro de primeira dose? Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT countIf(positionCaseInsensitiveUTF8(ifNull(vacina_descricao_dose,''), 'reforço') > 0) / nullIf(countIf(vacina_descricao_dose = '1ª Dose'),0) AS razao FROM vacinacao",
+      "columns": [
+        "razao"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 1e-06
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "original_question": "Qual é o percentual de mulheres em relação a homens na campanha de vacinação?",
+      "question": "Entre os registros de vacinação contra a COVID-19 com sexo informado como feminino ou masculino, qual é a porcentagem de cada um? Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT 'F' AS sexo, 100.0 * countIf(paciente_enumSexoBiologico = 'F') / nullIf(countIf(paciente_enumSexoBiologico IN ('F','M')),0) AS percentual FROM vacinacao UNION ALL SELECT 'M' AS sexo, 100.0 * countIf(paciente_enumSexoBiologico = 'M') / nullIf(countIf(paciente_enumSexoBiologico IN ('F','M')),0) AS percentual FROM vacinacao",
+      "columns": [
+        "sexo",
+        "percentual"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "original_question": "Qual faixa etária teve menor número de registros de vacinação?",
+      "question": "Qual faixa etária tem menos registros de vacinação contra a COVID-19: até 18 anos, de 19 a 59 anos ou 60 anos ou mais? Considere apenas faixas com registros e idades informadas e não negativas. Mostre também a quantidade. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT multiIf(paciente_idade < 0, 'ignorada', paciente_idade <= 18, '0-18', paciente_idade <= 59, '19-59', '60+') AS faixa, count() AS total FROM vacinacao WHERE paciente_idade >= 0 GROUP BY faixa) SELECT faixa,total FROM grouped WHERE total = (SELECT min(total) FROM grouped)",
+      "columns": [
+        "faixa",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 8,
+      "original_question": "Quais municípios apresentam maior número de registros de vacinação contra a COVID-19?",
+      "question": "Qual município de residência tem mais registros de vacinação contra a COVID-19? Identifique o município e seu estado e mostre a quantidade. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT paciente_endereco_uf AS uf, paciente_endereco_coIbgeMunicipio AS municipio, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND notEmpty(ifNull(paciente_endereco_coIbgeMunicipio,'')) GROUP BY uf,municipio) SELECT uf,municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 9,
+      "original_question": "Qual é a distribuição de vacinados por faixa etária e estado (análise de duas dimensões)?",
+      "question": "Quantos registros de vacinação contra a COVID-19 há em cada estado de residência, separados nas faixas de até 18 anos, de 19 a 59 anos e de 60 anos ou mais? Considere apenas idades informadas e não negativas. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT paciente_endereco_uf AS uf, multiIf(paciente_idade < 0, 'ignorada', paciente_idade <= 18, '0-18', paciente_idade <= 59, '19-59', '60+') AS faixa, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND paciente_idade >= 0 GROUP BY uf,faixa",
+      "columns": [
+        "uf",
+        "faixa",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 10,
+      "original_question": "Qual é a distribuição de doses registradas por sistema de origem dos dados?",
+      "question": "Quantos registros de vacinação contra a COVID-19 vieram de cada sistema de origem? Mostre também os registros sem essa informação, mantendo separadas as categorias de ausência existentes na base. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT sistema_origem, count() AS total FROM vacinacao GROUP BY sistema_origem",
+      "columns": [
+        "sistema_origem",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 11,
+      "original_question": "Qual vacina foi mais utilizada na campanha (em % de doses totais)?",
+      "question": "Qual vacina contra a COVID-19 aparece em mais registros e que porcentagem ela representa do total, incluindo no total os registros sem nome de vacina? Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT vacina_nome AS vacina, 100.0 * count() / nullIf((SELECT count() FROM vacinacao),0) AS percentual FROM vacinacao WHERE notEmpty(ifNull(vacina_nome,'')) GROUP BY vacina) SELECT vacina,percentual FROM grouped WHERE percentual = (SELECT max(percentual) FROM grouped)",
+      "columns": [
+        "vacina",
+        "percentual"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "original_question": "Qual fabricante aparece com maior número de registros de doses aplicadas?",
+      "question": "Qual fabricante aparece em mais registros de vacinação contra a COVID-19? Mostre também a quantidade, mantendo separados os nomes diferentes registrados na base. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT vacina_fabricante_nome AS fabricante, count() AS total FROM vacinacao WHERE notEmpty(ifNull(vacina_fabricante_nome,'')) GROUP BY fabricante) SELECT fabricante,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "fabricante",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 13,
+      "original_question": "Qual é a evolução temporal de doses aplicadas por mês (tendência da campanha)?",
+      "question": "Quantos registros de vacinação contra a COVID-19 há por mês e ano de aplicação? Considere apenas registros com data informada. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT formatDateTime(vacina_dataAplicacao,'%Y-%m') AS mes, count() AS total FROM vacinacao WHERE vacina_dataAplicacao IS NOT NULL GROUP BY mes",
+      "columns": [
+        "mes",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 14,
+      "original_question": "Qual estado teve o maior pico de vacinação em um único mês?",
+      "question": "Em qual estado de residência e em qual mês e ano houve a maior quantidade de registros de vacinação contra a COVID-19? Mostre também a quantidade e considere apenas registros com estado e data informados. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT paciente_endereco_uf AS uf, formatDateTime(vacina_dataAplicacao,'%Y-%m') AS mes, count() AS total FROM vacinacao WHERE paciente_endereco_uf != '' AND vacina_dataAplicacao IS NOT NULL GROUP BY uf,mes) SELECT uf,mes,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "mes",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 15,
+      "original_question": "Quantos registros existem para cada tipo de dose de reforço (Reforço 1, Reforço 2, etc.)?",
+      "question": "Quantos registros há de cada descrição de dose de reforço contra a COVID-19? Considere as descrições que mencionam reforço e mantenha suas denominações separadas. Considere todo o período e todos os locais presentes nos dados disponíveis, contando registros de doses, não pessoas diferentes.",
+      "reference_sql": "SELECT vacina_descricao_dose AS dose, count() AS total FROM vacinacao WHERE positionCaseInsensitiveUTF8(ifNull(vacina_descricao_dose,''), 'reforço') > 0 GROUP BY dose",
+      "columns": [
+        "dose",
+        "total"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 16,
+      "original_question": "Quantas Unidades Básicas de Saúde (UBS) estão ativas no Brasil?",
+      "question": "Quantas UBS diferentes constam no cadastro disponível? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "Original pede ativas; schema não possui situação. Versão revisada mede cadastradas.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 17,
+      "original_question": "Qual é a distribuição de UBS por estado?",
+      "question": "Quantas UBS diferentes constam no cadastro de cada estado? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 26,
+      "original_question": "Qual é a distribuição de UBS por código de UF?",
+      "question": "Como as UBS cadastradas se distribuem entre os estados, contando cada unidade uma vez? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 18,
+      "original_question": "Qual estado tem o maior número absoluto de UBS cadastradas?",
+      "question": "Qual estado tem mais UBS cadastradas? Mostre também a quantidade de unidades diferentes. Considere o cadastro disponível, contando cada UBS uma vez. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 27,
+      "original_question": "Qual código de UF concentra o maior número de UBS cadastradas?",
+      "question": "Em qual estado está a maior quantidade de UBS diferentes do cadastro? Mostre essa quantidade. Considere o cadastro disponível, contando cada UBS uma vez. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT uf, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 19,
+      "original_question": "Em quantos municípios há pelo menos uma UBS cadastrada?",
+      "question": "Quantos municípios têm pelo menos uma UBS cadastrada? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uniqExact(ibge) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 20,
+      "original_question": "Quais municípios possuem o maior número de UBS cadastradas?",
+      "question": "Qual município tem mais UBS cadastradas? Mostre também a quantidade de unidades diferentes. Considere o cadastro disponível, contando cada UBS uma vez. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 21,
+      "original_question": "Qual município tem o maior número de UBS cadastradas no recorte carregado?",
+      "question": "Em qual município está a maior quantidade de UBS diferentes do cadastro? Mostre essa quantidade. Considere o cadastro disponível, contando cada UBS uma vez. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 30,
+      "original_question": "Quais municípios possuem menor número de UBS cadastradas entre os municípios presentes na base?",
+      "question": "Entre os municípios que têm UBS cadastradas, quais têm a menor quantidade de unidades diferentes? Mostre também essa quantidade. Considere o cadastro disponível, contando cada UBS uma vez. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT min(total) FROM grouped)",
+      "columns": [
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 22,
+      "original_question": "Qual é o padrão de distribuição de UBS nos municípios da região Nordeste?",
+      "question": "Quantas UBS diferentes estão cadastradas em cada município do Nordeste? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 AND uf IN ('21','22','23','24','25','26','27','28','29') GROUP BY municipio",
+      "columns": [
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 23,
+      "original_question": "Quantas UBS possuem informações completas de localização (latitude/longitude)?",
+      "question": "Quantas UBS têm latitude e longitude preenchidas, ambas diferentes de zero e dentro dos limites possíveis dessas coordenadas? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND latitude != 0 AND longitude != 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "ETL converte coordenadas ausentes/inválidas em zero; não basta IS NOT NULL.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 24,
+      "original_question": "Quais municípios possuem maior número de UBS com coordenadas geográficas registradas?",
+      "question": "Qual município tem mais UBS com latitude e longitude preenchidas, ambas diferentes de zero e dentro dos limites possíveis dessas coordenadas? Mostre também a quantidade de unidades diferentes. Considere o cadastro disponível, contando cada UBS uma vez. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT ibge AS municipio, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge > 0 AND latitude != 0 AND longitude != 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180 GROUP BY municipio) SELECT municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 25,
+      "original_question": "Qual é a distribuição de UBS por bairro no conjunto de dados carregado?",
+      "question": "Quantas UBS diferentes estão cadastradas em cada bairro de cada município? Identifique também o estado e considere apenas bairros informados, sem juntar bairros de municípios diferentes. Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uf, ibge AS municipio, bairro, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) != '' AND ibge > 0 AND trimBoth(bairro) != '' GROUP BY uf,municipio,bairro",
+      "columns": [
+        "uf",
+        "municipio",
+        "bairro",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 28,
+      "original_question": "Quantas UBS possuem logradouro e bairro registrados?",
+      "question": "Quantas UBS têm logradouro e bairro preenchidos no mesmo registro de endereço? Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND trimBoth(logradouro) != '' AND trimBoth(bairro) != ''",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 29,
+      "original_question": "Qual é a distribuição de UBS por bairro no município com código IBGE 355030?",
+      "question": "Quantas UBS diferentes estão cadastradas em cada bairro da cidade de São Paulo? Inclua também os registros sem bairro informado. Considere o cadastro disponível, contando cada UBS uma vez.",
+      "reference_sql": "SELECT bairro, uniqExact(cnes) AS total FROM atencao_basica WHERE cnes > 0 AND ibge = 355030 GROUP BY bairro",
+      "columns": [
+        "bairro",
+        "total"
+      ],
+      "expected_datasets": [
+        "atencao-basica"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 31,
+      "original_question": "Quantos casos de SRAG foram notificados no período analisado?",
+      "question": "Quantas notificações de SRAG existem nos dados disponíveis? Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT count() AS total FROM srag",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 32,
+      "original_question": "Qual é a evolução semanal de notificações de SRAG?",
+      "question": "Quantas notificações de SRAG há em cada semana de notificação, separadas por ano? Use a semana registrada na notificação e considere apenas datas de notificação conhecidas. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT toYear(dt_notific) AS ano, sem_not AS semana, count() AS total FROM srag WHERE dt_notific != toDate('1970-01-01') GROUP BY ano,semana",
+      "columns": [
+        "ano",
+        "semana",
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "normalization": "year"
+          }
+        }
+      }
+    },
+    {
+      "id": 33,
+      "original_question": "Qual estado apresentou o maior número de casos de SRAG no período?",
+      "question": "Qual estado registrou mais notificações de SRAG? Considere o local de notificação, não o de residência, e mostre a quantidade. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT sg_uf_not AS uf, count() AS total FROM srag WHERE sg_uf_not != '' GROUP BY uf) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 34,
+      "original_question": "Qual é a distribuição de notificações de SRAG por estado?",
+      "question": "Quantas notificações de SRAG foram registradas em cada estado de notificação? Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT sg_uf_not AS uf, count() AS total FROM srag WHERE sg_uf_not != '' GROUP BY uf",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 35,
+      "original_question": "Em quantos municípios foram registrados casos de SRAG?",
+      "question": "Em quantos municípios diferentes foram registradas notificações de SRAG? Considere o município de notificação, não o de residência. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT uniqExact(co_mun_not) AS total FROM srag WHERE co_mun_not > 0",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 36,
+      "original_question": "Qual é a taxa de hospitalização entre os casos notificados de SRAG?",
+      "question": "Do total de notificações de SRAG, qual porcentagem tem hospitalização informada como ocorrida? Inclua no total também as notificações sem informação sobre hospitalização. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT 100.0 * countIf(hospital = 1) / nullIf(count(),0) AS percentual FROM srag",
+      "columns": [
+        "percentual"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 38,
+      "original_question": "Qual é a taxa de mortalidade entre os casos hospitalizados?",
+      "question": "Entre as notificações de SRAG com hospitalização informada como ocorrida, qual porcentagem registra evolução para óbito por SRAG? Inclua no total das hospitalizadas também as notificações sem desfecho informado. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT 100.0 * countIf(evolucao = 2 AND hospital = 1) / nullIf(countIf(hospital = 1),0) AS percentual FROM srag",
+      "columns": [
+        "percentual"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 39,
+      "original_question": "Qual é a taxa de internação em UTI entre todos os casos?",
+      "question": "Do total de notificações de SRAG, qual porcentagem informa internação em UTI? Inclua no total também as notificações sem informação sobre UTI. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT 100.0 * countIf(uti = 1) / nullIf(count(),0) AS percentual FROM srag",
+      "columns": [
+        "percentual"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 37,
+      "original_question": "Quantos casos evoluíram para morte?",
+      "question": "Quantas notificações de SRAG registram evolução para óbito por SRAG? Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT countIf(evolucao = 2) AS total FROM srag",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 40,
+      "original_question": "Qual estado teve a maior taxa de mortalidade (por casos)?",
+      "question": "Qual estado de notificação tem a maior porcentagem de notificações com evolução para óbito por SRAG? Calcule em relação a todas as notificações de cada estado, incluindo as que não têm desfecho informado, e mostre a porcentagem. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT sg_uf_not AS uf, 100.0 * countIf(evolucao = 2) / count() AS percentual FROM srag WHERE sg_uf_not != '' GROUP BY uf) SELECT uf,percentual FROM grouped WHERE percentual = (SELECT max(percentual) FROM grouped)",
+      "columns": [
+        "uf",
+        "percentual"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 41,
+      "original_question": "Qual é a distribuição de sintomas primários entre os casos (febre, tosse, dispneia, etc)?",
+      "question": "Quantas notificações de SRAG registram cada um destes sintomas: febre, tosse, dor de garganta, dificuldade para respirar, diarreia e vômito? Uma notificação pode ter mais de um sintoma. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT countIf(febre = 1) AS febre, countIf(tosse = 1) AS tosse, countIf(garganta = 1) AS garganta, countIf(dispneia = 1) AS dispneia, countIf(diarreia = 1) AS diarreia, countIf(vomito = 1) AS vomito FROM srag",
+      "columns": [
+        "febre",
+        "tosse",
+        "garganta",
+        "dispneia",
+        "diarreia",
+        "vomito"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 42,
+      "original_question": "Qual é a faixa etária mais acometida por SRAG no período?",
+      "question": "Qual faixa etária tem mais notificações de SRAG: menores de 19 anos, de 19 a menos de 60 anos ou 60 anos ou mais? Considere apenas idades conhecidas e não negativas, inclusive as registradas em dias ou meses, e mostre a quantidade. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT multiIf((multiIf(tp_idade = 1, nu_idade_n / 365.25, tp_idade = 2, nu_idade_n / 12.0, toFloat64(nu_idade_n))) < 19, '0-18', (multiIf(tp_idade = 1, nu_idade_n / 365.25, tp_idade = 2, nu_idade_n / 12.0, toFloat64(nu_idade_n))) < 60, '19-59', '60+') AS faixa, count() AS total FROM srag WHERE tp_idade IN (1,2,3) AND nu_idade_n IS NOT NULL AND nu_idade_n >= 0 GROUP BY faixa) SELECT faixa,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "faixa",
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "Conversão operacional aproximada explicitada na pergunta, não cálculo clínico de idade completa. Revisar codificação na fonte antes da validação científica.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 43,
+      "original_question": "Qual é a proporção de casos com comorbidades (diabetes, asma, cardiopatia, etc) entre os notificados?",
+      "question": "Qual porcentagem de todas as notificações de SRAG informa pelo menos uma destas condições: cardiopatia, doença hematológica, doença hepática, asma, diabetes, doença neurológica, pneumopatia, imunodepressão, doença renal ou obesidade? Conte cada notificação uma vez e mantenha no total também as que não têm essas informações. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT 100.0 * countIf(cardiopati = 1 OR hematologi = 1 OR hepatica = 1 OR asma = 1 OR diabetes = 1 OR neurologic = 1 OR pneumopati = 1 OR imunodepre = 1 OR renal = 1 OR obesidade = 1) / nullIf(count(),0) AS percentual FROM srag",
+      "columns": [
+        "percentual"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 44,
+      "original_question": "Quantos casos tiveram confirmação laboratorial (PCR positivo)?",
+      "question": "Quantas notificações de SRAG têm resultado positivo de PCR para SARS-CoV-2 ou influenza? Conte uma notificação uma vez, mesmo quando os dois resultados forem positivos. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso.",
+      "reference_sql": "SELECT countIf(pcr_sars2 = 1 OR pos_pcrflu = 1) AS total FROM srag",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 45,
+      "original_question": "Qual agente etiológico foi mais frequentemente identificado (SARS-CoV-2, Influenza, VSR, etc)?",
+      "question": "Entre SARS-CoV-2, influenza e vírus sincicial respiratório, qual tem mais resultados positivos de PCR nas notificações de SRAG? Mostre a quantidade e considere que uma mesma notificação pode ter mais de um resultado positivo. Considere todo o período e todos os locais disponíveis, contando notificações independentemente da classificação final do caso. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT 'pcr_sars2' AS agente, countIf(pcr_sars2 = 1) AS total FROM srag UNION ALL SELECT 'pos_pcrflu' AS agente, countIf(pos_pcrflu = 1) AS total FROM srag UNION ALL SELECT 'pcr_vsr' AS agente, countIf(pcr_vsr = 1) AS total FROM srag) SELECT agente,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "agente",
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "normalization": "casefold"
+          }
+        }
+      }
+    },
+    {
+      "id": 46,
+      "original_question": "Quantos leitos totais de internação estão disponíveis no Brasil?",
+      "question": "Quantos leitos estão cadastrados no levantamento mais recente disponível? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 47,
+      "original_question": "Quantos desses são leitos SUS?",
+      "question": "Quantos leitos destinados ao SUS estão cadastrados no levantamento mais recente disponível? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT sum(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 51,
+      "original_question": "Quantos leitos de UTI estão disponíveis no Brasil no total?",
+      "question": "Quantos leitos de UTI estão cadastrados no levantamento mais recente disponível? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT sum(UTI_TOTAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 48,
+      "original_question": "Qual é a proporção de leitos SUS em relação ao total (% de cobertura pública)?",
+      "question": "No levantamento mais recente disponível, que porcentagem dos leitos cadastrados é destinada ao SUS? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT 100.0 * sum(LEITOS_SUS) / nullIf(sum(LEITOS_EXISTENTES),0) AS percentual FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "columns": [
+        "percentual"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 52,
+      "original_question": "Qual é a proporção de leitos de UTI em relação aos leitos totais?",
+      "question": "No levantamento mais recente disponível, que porcentagem de todos os leitos cadastrados corresponde a leitos de UTI? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT 100.0 * sum(UTI_TOTAL_EXIST) / nullIf(sum(LEITOS_EXISTENTES),0) AS percentual FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "columns": [
+        "percentual"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "0": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 49,
+      "original_question": "Qual estado possui maior capacidade absoluta de leitos?",
+      "question": "Qual estado tem a maior quantidade de leitos cadastrados no levantamento mais recente disponível? Mostre também a quantidade. Considere todos os locais presentes nesse levantamento. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF) SELECT uf,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 55,
+      "original_question": "Qual estado tem a menor quantidade absoluta de leitos de UTI neonatal na competência mais recente?",
+      "question": "Entre os estados presentes no levantamento mais recente disponível, qual tem menos leitos de UTI neonatal cadastrados? Considere também os estados com quantidade zero e mostre a quantidade. Considere todos os locais presentes nesse levantamento. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, sum(UTI_NEONATAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF) SELECT uf,total FROM grouped WHERE total = (SELECT min(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 50,
+      "original_question": "Qual é a quantidade de leitos existentes por estado na competência mais recente?",
+      "question": "Quantos leitos estão cadastrados em cada estado no levantamento mais recente disponível? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT UF AS uf, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF",
+      "columns": [
+        "uf",
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 53,
+      "original_question": "Qual tipo de unidade (Hospital Geral, Pronto Socorro, etc) possui maior volume de leitos?",
+      "question": "Qual tipo de unidade de saúde reúne mais leitos cadastrados no levantamento mais recente disponível? Mostre também a quantidade. Considere todos os locais presentes nesse levantamento. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT DS_TIPO_UNIDADE AS tipo, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND DS_TIPO_UNIDADE != '' GROUP BY tipo) SELECT tipo,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "tipo",
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 54,
+      "original_question": "Qual é a distribuição de especialidades de UTI (Adulto, Pediátrica, Neonatal, Coronariana, Queimados)?",
+      "question": "No levantamento mais recente disponível, quantos leitos de UTI estão cadastrados em cada modalidade: adulto, pediátrica, neonatal, coronariana e para queimados? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT sum(UTI_ADULTO_EXIST) AS UTI_ADULTO_EXIST, sum(UTI_PEDIATRICO_EXIST) AS UTI_PEDIATRICO_EXIST, sum(UTI_NEONATAL_EXIST) AS UTI_NEONATAL_EXIST, sum(UTI_CORONARIANA_EXIST) AS UTI_CORONARIANA_EXIST, sum(UTI_QUEIMADO_EXIST) AS UTI_QUEIMADO_EXIST FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos)",
+      "columns": [
+        "UTI_ADULTO_EXIST",
+        "UTI_PEDIATRICO_EXIST",
+        "UTI_NEONATAL_EXIST",
+        "UTI_CORONARIANA_EXIST",
+        "UTI_QUEIMADO_EXIST"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 56,
+      "original_question": "Qual é o tipo de gestão predominante (Pública, Privada, Filantrópica) nas unidades de saúde?",
+      "question": "Qual tipo de gestão reúne mais estabelecimentos diferentes no cadastro de leitos do levantamento mais recente disponível? Mostre o tipo de gestão e a quantidade de estabelecimentos. Considere todos os locais presentes nesse levantamento. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT TP_GESTAO AS gestao, uniqExact(CNES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND TP_GESTAO != '' AND CNES != '' GROUP BY gestao) SELECT gestao,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "gestao",
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "TP_GESTAO não é classificação de natureza jurídica. Pergunta revisada para códigos reais.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 57,
+      "original_question": "Quantos leitos SUS existem em estabelecimentos da iniciativa privada (parcerias)?",
+      "question": "No levantamento mais recente disponível, quantos leitos SUS estão cadastrados em estabelecimentos cujos códigos de natureza jurídica começam por 2 ou 3? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT sum(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND (startsWith(trimBoth(NATUREZA_JURIDICA),'2') OR startsWith(trimBoth(NATUREZA_JURIDICA),'3'))",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "Pergunta revisada para filtro explícito de códigos. Não equivale automaticamente à formulação original sobre iniciativa privada; revisar classificação jurídica da fonte antes de interpretar como setor privado.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 58,
+      "original_question": "Qual estado tem o maior percentual de leitos SUS em relação ao total (maior compromisso público)?",
+      "question": "Entre os estados com leitos cadastrados no levantamento mais recente disponível, qual tem a maior porcentagem de leitos destinados ao SUS em relação ao total de leitos do estado? Mostre a porcentagem. Considere todos os locais presentes nesse levantamento. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, 100.0 * sum(LEITOS_SUS) / sum(LEITOS_EXISTENTES) AS percentual FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF HAVING sum(LEITOS_EXISTENTES) > 0) SELECT uf,percentual FROM grouped WHERE percentual = (SELECT max(percentual) FROM grouped)",
+      "columns": [
+        "uf",
+        "percentual"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {
+          "1": {
+            "absolute_tolerance": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": 59,
+      "original_question": "Qual é a distribuição de capacidade de leitos entre regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul)?",
+      "question": "No levantamento mais recente disponível, quantos leitos estão cadastrados em cada região e quantos deles são destinados ao SUS? Considere todos os locais presentes nesse levantamento.",
+      "reference_sql": "SELECT REGIAO AS regiao, sum(LEITOS_EXISTENTES) AS existentes, sum(LEITOS_SUS) AS sus FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND REGIAO != '' GROUP BY REGIAO",
+      "columns": [
+        "regiao",
+        "existentes",
+        "sus"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 60,
+      "original_question": "Qual município possui maior quantidade absoluta de leitos existentes na competência mais recente?",
+      "question": "Qual município tem mais leitos cadastrados no levantamento mais recente disponível? Identifique também o estado e mostre a quantidade. Considere todos os locais presentes nesse levantamento. Se houver empate, mostre todos os empatados.",
+      "reference_sql": "WITH grouped AS (SELECT UF AS uf, CO_IBGE AS municipio, sum(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' AND CO_IBGE != '' GROUP BY UF,CO_IBGE) SELECT uf,municipio,total FROM grouped WHERE total = (SELECT max(total) FROM grouped)",
+      "columns": [
+        "uf",
+        "municipio",
+        "total"
+      ],
+      "expected_datasets": [
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 61,
+      "original_question": "Em quantos municípios há notificações de SRAG e também UBS cadastradas?",
+      "question": "Em quantos municípios há tanto notificações de SRAG quanto UBS cadastradas? Considere o município onde a notificação foi registrada e todo o período disponível.",
+      "reference_sql": "SELECT count() AS total FROM (SELECT DISTINCT co_mun_not AS municipio FROM srag WHERE co_mun_not > 0) s INNER JOIN (SELECT DISTINCT ibge AS municipio FROM atencao_basica WHERE ibge > 0 AND cnes > 0) u ON s.municipio = u.municipio",
+      "columns": [
+        "total"
+      ],
+      "expected_datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "expected_relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 62,
+      "original_question": "Quais municípios possuem maior número de notificações de SRAG e quantas UBS existem em cada um?",
+      "question": "Nos municípios que têm notificações de SRAG e UBS cadastradas, quantas notificações e quantas UBS diferentes há em cada um? Considere o município de notificação e todo o período disponível. Liste todos, do maior para o menor número de notificações; em caso de empate, use a ordem crescente do código do município.",
+      "reference_sql": "WITH s AS (SELECT co_mun_not AS municipio, count() AS notificacoes FROM srag WHERE co_mun_not > 0 GROUP BY municipio), u AS (SELECT ibge AS municipio, uniqExact(cnes) AS ubs FROM atencao_basica WHERE ibge > 0 AND cnes > 0 GROUP BY municipio) SELECT s.municipio, s.notificacoes, u.ubs FROM s INNER JOIN u ON s.municipio=u.municipio ORDER BY s.notificacoes DESC,s.municipio ASC",
+      "columns": [
+        "municipio",
+        "notificacoes",
+        "ubs"
+      ],
+      "expected_datasets": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "expected_relationships": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": true,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 63,
+      "original_question": "Quais estados possuem simultaneamente registros de vacinação contra a COVID-19 e leitos de UTI na competência mais recente, e quais são os respectivos totais?",
+      "question": "Nos estados que têm registros de vacinação contra a COVID-19 e leitos de UTI cadastrados, quantos registros de vacinação há por estado de residência e quantos leitos de UTI há no levantamento mais recente? Considere toda a vacinação disponível e somente estados com pelo menos um leito de UTI cadastrado.",
+      "reference_sql": "WITH v AS (SELECT paciente_endereco_uf AS uf, count() AS doses FROM vacinacao WHERE paciente_endereco_uf != '' GROUP BY uf), b AS (SELECT UF AS uf, sum(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF HAVING sum(UTI_TOTAL_EXIST)>0) SELECT v.uf,v.doses,b.leitos FROM v INNER JOIN b ON v.uf=b.uf",
+      "columns": [
+        "uf",
+        "doses",
+        "leitos"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "expected_relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 64,
+      "original_question": "Compare o número de doses registradas contra a COVID-19 com a quantidade de leitos de UTI por estado.",
+      "question": "Mostre, para cada estado com registros de vacinação contra a COVID-19 e pelo menos um leito de UTI cadastrado, o total de registros de vacinação por residência e o total de leitos de UTI. Use toda a vacinação disponível e o levantamento mais recente de leitos.",
+      "reference_sql": "WITH v AS (SELECT paciente_endereco_uf AS uf, count() AS doses FROM vacinacao WHERE paciente_endereco_uf != '' GROUP BY uf), b AS (SELECT UF AS uf, sum(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT max(COMP) FROM leitos) AND UF != '' GROUP BY UF HAVING sum(UTI_TOTAL_EXIST)>0) SELECT v.uf,v.doses,b.leitos FROM v INNER JOIN b ON v.uf=b.uf",
+      "columns": [
+        "uf",
+        "doses",
+        "leitos"
+      ],
+      "expected_datasets": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "expected_relationships": [
+        "vacinacao_leitos_uf"
+      ],
+      "expected_behavior": "answer",
+      "implementation_supported": true,
+      "review_status": "draft",
+      "specification": "",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 65,
+      "original_question": "Qual é a quantidade de leitos de UTI SUS nos estados com maior número de notificações de SRAG?",
+      "question": "Qual estado de notificação tem mais notificações de SRAG em todo o período disponível e quantos leitos de UTI destinados ao SUS estão cadastrados nele no levantamento mais recente? Mostre também o total de notificações e a data do levantamento de leitos. Se não houver informação sobre os leitos, indique isso. Se houver empate, mostre todos os empatados.",
+      "reference_sql": null,
+      "columns": [],
+      "expected_datasets": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "limitation",
+      "implementation_supported": false,
+      "review_status": "draft",
+      "specification": "Maior número definido como máximo global com todos os empates; acumulado de SRAG versus última COMP; UF sem estoque fica ausente, não zero. Integração ainda não implementada; não é referência numérica validada.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 66,
+      "original_question": "Qual estado teve mais hospitalizações por SRAG e qual era sua quantidade de leitos existentes na competência mais recente?",
+      "question": "Qual estado de notificação tem mais notificações de SRAG com hospitalização informada em todo o período disponível? Para ele, mostre essa quantidade, o total de leitos cadastrados no levantamento mais recente e a data desse levantamento. Se não houver informação sobre os leitos, indique isso. Se houver empate, mostre todos os empatados.",
+      "reference_sql": null,
+      "columns": [],
+      "expected_datasets": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "limitation",
+      "implementation_supported": false,
+      "review_status": "draft",
+      "specification": "Hospitalizações operacionalizadas como linhas com hospital=1; máximo com empates; estoque da última COMP, sem inferir leitos na data do evento. Integração ainda não implementada; não é referência numérica validada.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 67,
+      "original_question": "Qual é a relação entre quantidade de UBS e número de registros de vacinação contra a COVID-19 por estado?",
+      "question": "Nos estados presentes tanto no cadastro de UBS quanto nos registros de vacinação contra a COVID-19, quantas UBS diferentes e quantos registros de vacinação por residência há? Mostre também quantos registros de vacinação existem por UBS, considerando todos os dados disponíveis.",
+      "reference_sql": null,
+      "columns": [],
+      "expected_datasets": [
+        "atencao-basica",
+        "covid-19-vacinacao"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "limitation",
+      "implementation_supported": false,
+      "review_status": "draft",
+      "specification": "Relação operacionalizada como totais lado a lado e razão registros/UBS; não como correlação ou produção atribuída às UBS. Integração ainda não implementada; não é referência numérica validada.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    },
+    {
+      "id": 68,
+      "original_question": "Quais municípios combinam alto número de notificações de SRAG, UBS cadastradas e baixa disponibilidade de leitos?",
+      "question": "Entre os municípios presentes nas três bases, com pelo menos uma UBS e quantidade de leitos conhecida, quais têm notificações de SRAG acima da mediana desse conjunto e leitos cadastrados abaixo da mediana? Use o município de notificação, todas as notificações disponíveis e o levantamento mais recente de leitos. Inclua quantidades de leitos iguais a zero quando informadas. Mostre as quantidades de notificações, UBS diferentes e leitos de cada município, além da data do levantamento de leitos.",
+      "reference_sql": null,
+      "columns": [],
+      "expected_datasets": [
+        "surtos-srag",
+        "atencao-basica",
+        "leitos"
+      ],
+      "expected_relationships": [],
+      "expected_behavior": "limitation",
+      "implementation_supported": false,
+      "review_status": "draft",
+      "specification": "Alto/baixo operacionalizados por cortes estritos acima/abaixo da mediana no universo comum às três bases; leitos totais existentes, sem denominador populacional. Integração ainda não implementada; não é referência numérica validada.",
+      "comparison": {
+        "ordered": false,
+        "absolute_tolerance": 0.0,
+        "relative_tolerance": 0.0,
+        "columns": {}
+      }
+    }
+  ]
+}

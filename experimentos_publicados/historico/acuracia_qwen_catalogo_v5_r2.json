@@ -1,0 +1,1891 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "resolved_model": "qwen2.5-coder:7b",
+  "strategy": "llm_first",
+  "snapshot_unchanged": true,
+  "valid_for_claims": false,
+  "catalogo": "referencias_68_catalogo_v5.json",
+  "summary": {
+    "total": 68,
+    "analytical_denominator": 64,
+    "correct": 52,
+    "execution_accuracy": 0.8125,
+    "operational_successes": 56,
+    "operational_success_rate": 0.875,
+    "statuses": {
+      "correct": 52,
+      "technical_failure": 8,
+      "incorrect": 4,
+      "expected_limitation": 4
+    },
+    "limitations_correct": 4,
+    "limitation_denominator": 4,
+    "dataset_selection": {
+      "evaluated": 68,
+      "tp": 77,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "relationship_selection": {
+      "evaluated": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "elapsed_seconds": 67.03099999995902,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM vacinacao",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 2,
+      "elapsed_seconds": 28.266000000061467,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 3,
+      "elapsed_seconds": 13.422000000020489,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM vacinacao WHERE vacina_descricao_dose = '2ª Dose'",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 4,
+      "elapsed_seconds": 69.15599999995902,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 28,
+        "actual_row_count": 28
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "WITH dose_counts AS (SELECT paciente_endereco_uf, vacina_descricao_dose, COUNT(*) AS dose_count FROM vacinacao WHERE paciente_endereco_uf <> '' AND NOT (paciente_endereco_uf IS NULL) GROUP BY paciente_endereco_uf, vacina_descricao_dose) SELECT paciente_endereco_uf AS uf, SUM(CASE WHEN vacina_descricao_dose = '1ª Dose' THEN dose_count ELSE 0 END) - SUM(CASE WHEN vacina_descricao_dose = '2ª Dose' THEN dose_count ELSE 0 END) AS diferenca FROM dose_counts GROUP BY paciente_endereco_uf ORDER BY diferenca DESC",
+        "columns": [
+          "uf",
+          "diferenca"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 5,
+      "elapsed_seconds": 37.35999999998603,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH reforco_count AS (SELECT COUNT(*) AS reforco FROM vacinacao WHERE positionCaseInsensitiveUTF8(vacina_descricao_dose, 'reforço') > 0), primeira_dose_count AS (SELECT COUNT(*) AS primeira_dose FROM vacinacao WHERE vacina_descricao_dose = '1ª Dose') SELECT COALESCE(primeira_dose_count.primeira_dose / nullIf(reforco_count.reforco, 0), NULL) AS razao FROM reforco_count CROSS JOIN primeira_dose_count",
+        "columns": [
+          "razao"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 6,
+      "elapsed_seconds": 50.32799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 2,
+        "actual_row_count": 2
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "WITH total_sexo AS (SELECT paciente_enumSexoBiologico, COUNT(*) AS total FROM vacinacao WHERE paciente_enumSexoBiologico IN ('F', 'M') GROUP BY paciente_enumSexoBiologico) SELECT paciente_enumSexoBiologico AS sexo, (total * 100.0 / nullIf(SUM(total) OVER (), 0)) AS percentual FROM total_sexo ORDER BY sexo",
+        "columns": [
+          "sexo",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 7,
+      "elapsed_seconds": 32.40600000007544,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH faixas AS (SELECT '0-18' AS faixa, COUNT(*) AS total FROM vacinacao WHERE paciente_idade BETWEEN 0 AND 18 AND NOT (paciente_idade IS NULL) AND paciente_idade >= 0 UNION ALL SELECT '19-59' AS faixa, COUNT(*) AS total FROM vacinacao WHERE paciente_idade BETWEEN 19 AND 59 AND NOT (paciente_idade IS NULL) AND paciente_idade >= 0 UNION ALL SELECT '60+' AS faixa, COUNT(*) AS total FROM vacinacao WHERE paciente_idade >= 60 AND NOT (paciente_idade IS NULL) AND paciente_idade >= 0) SELECT faixa, total FROM faixas WHERE total = (SELECT MIN(total) FROM faixas)",
+        "columns": [
+          "faixa",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 8,
+      "elapsed_seconds": 18.171999999904074,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte AS (SELECT paciente_endereco_uf AS uf, paciente_endereco_nmMunicipio AS municipio, COUNT(*) AS total FROM vacinacao WHERE paciente_endereco_uf <> '' AND paciente_endereco_nmMunicipio <> '' GROUP BY uf, municipio) SELECT uf, municipio, total FROM cte WHERE total = (SELECT MAX(total) FROM cte)",
+        "columns": [
+          "uf",
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 9,
+      "elapsed_seconds": 19.67200000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 83,
+        "actual_row_count": 83
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT paciente_endereco_uf AS uf, CASE WHEN paciente_idade BETWEEN 0 AND 18 THEN '0-18' WHEN paciente_idade BETWEEN 19 AND 59 THEN '19-59' ELSE '60+' END AS faixa, COUNT(*) AS total FROM vacinacao WHERE paciente_idade >= 0 AND paciente_endereco_uf <> '' GROUP BY uf, faixa ORDER BY uf, faixa",
+        "columns": [
+          "uf",
+          "faixa",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 10,
+      "elapsed_seconds": 27.59299999999348,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 5,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT sistema_origem, COUNT(*) AS total FROM vacinacao GROUP BY sistema_origem ORDER BY total DESC",
+        "columns": [
+          "sistema_origem",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 11,
+      "elapsed_seconds": 49.85999999998603,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 12,
+      "elapsed_seconds": 30.04700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH fabricante_count AS (SELECT vacina_fabricante_nome, COUNT(*) AS total FROM vacinacao WHERE NOT (vacina_fabricante_nome IS NULL) AND vacina_fabricante_nome <> '' GROUP BY vacina_fabricante_nome) SELECT vacina_fabricante_nome AS fabricante, total FROM fabricante_count WHERE total = (SELECT MAX(total) FROM fabricante_count)",
+        "columns": [
+          "fabricante",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 13,
+      "elapsed_seconds": 30.484000000054948,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 45,
+        "actual_row_count": 45
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT formatDateTime(vacina_dataAplicacao, '%Y-%m') AS mes, COUNT(*) AS total FROM vacinacao WHERE NOT (vacina_dataAplicacao IS NULL) GROUP BY mes ORDER BY mes",
+        "columns": [
+          "mes",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 14,
+      "elapsed_seconds": 19.32799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH monthly_vaccinations AS (SELECT paciente_endereco_uf AS uf, formatDateTime(vacina_dataAplicacao, '%Y-%m') AS mes, COUNT(*) AS total FROM vacinacao WHERE paciente_endereco_uf <> '' AND NOT (paciente_endereco_uf IS NULL) AND NOT (vacina_dataAplicacao IS NULL) GROUP BY uf, mes) SELECT uf, mes, total FROM monthly_vaccinations WHERE total = (SELECT MAX(total) FROM monthly_vaccinations)",
+        "columns": [
+          "uf",
+          "mes",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 15,
+      "elapsed_seconds": 31.68700000003446,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 4,
+        "actual_row_count": 4
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT vacina_descricao_dose AS dose, COUNT(*) AS total FROM vacinacao WHERE positionCaseInsensitiveUTF8(vacina_descricao_dose, 'reforço') > 0 GROUP BY vacina_descricao_dose ORDER BY total DESC",
+        "columns": [
+          "dose",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 16,
+      "elapsed_seconds": 24.95299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 17,
+      "elapsed_seconds": 38.25,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT uf, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE NOT (uf IS NULL) AND toString(uf) <> '' GROUP BY uf ORDER BY total DESC",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 26,
+      "elapsed_seconds": 29.92200000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT uf, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE NOT (uf IS NULL) AND toString(uf) <> '' GROUP BY uf ORDER BY total DESC",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 18,
+      "elapsed_seconds": 31.936999999918044,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_ubs AS (SELECT uf, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) <> '' AND NOT (uf IS NULL) GROUP BY uf) SELECT uf, total FROM cte_ubs WHERE total = (SELECT MAX(total) FROM cte_ubs)",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 27,
+      "elapsed_seconds": 29.45299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_ubs AS (SELECT uf, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 AND toString(uf) <> '' AND NOT (uf IS NULL) GROUP BY uf) SELECT uf, total FROM cte_ubs WHERE total = (SELECT MAX(total) FROM cte_ubs)",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 19,
+      "elapsed_seconds": 15.172000000020489,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT ibge) AS total FROM atencao_basica WHERE cnes > 0",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 20,
+      "elapsed_seconds": 16.67200000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY ibge) SELECT ibge AS municipio, total_ubs FROM cte_municipios WHERE total_ubs = (SELECT MAX(total_ubs) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 21,
+      "elapsed_seconds": 13.51500000001397,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY ibge) SELECT ibge AS municipio, total_ubs FROM cte_municipios WHERE total_ubs = (SELECT MAX(total_ubs) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 30,
+      "elapsed_seconds": 18.43700000003446,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 720,
+        "actual_row_count": 720
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 AND ibge > 0 GROUP BY ibge) SELECT ibge AS municipio, total_ubs FROM cte_municipios WHERE total_ubs = (SELECT MIN(total_ubs) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 22,
+      "elapsed_seconds": 35.26599999994505,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1783,
+        "actual_row_count": 1783
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE uf IN (21, 22, 23, 24, 25, 26, 27, 28, 29) AND cnes > 0 GROUP BY ibge ORDER BY total DESC",
+        "columns": [
+          "municipio",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 23,
+      "elapsed_seconds": 25.391000000061467,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 AND latitude <> 0 AND longitude <> 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 24,
+      "elapsed_seconds": 23.109000000054948,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH cte_municipios AS (SELECT ibge, COUNT(DISTINCT cnes) AS total_ubs FROM atencao_basica WHERE cnes > 0 AND latitude <> 0 AND longitude <> 0 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180 GROUP BY ibge) SELECT ibge AS municipio, total_ubs FROM cte_municipios WHERE total_ubs = (SELECT MAX(total_ubs) FROM cte_municipios)",
+        "columns": [
+          "municipio",
+          "total_ubs"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 25,
+      "elapsed_seconds": 52.45299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 33696,
+        "actual_row_count": 33696
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT toString(uf) AS uf, toString(ibge) AS municipio, bairro, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE atencao_basica.uf > 0 AND ibge > 0 AND bairro <> '' GROUP BY uf, ibge, bairro ORDER BY uf, ibge, bairro",
+        "columns": [
+          "uf",
+          "municipio",
+          "bairro",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 28,
+      "elapsed_seconds": 68.65600000007544,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE cnes > 0 AND TRIM(logradouro) <> '' AND TRIM(bairro) <> ''",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 29,
+      "elapsed_seconds": 31.70299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 449,
+        "actual_row_count": 449
+      },
+      "response": {
+        "datasets": [
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT bairro, COUNT(DISTINCT cnes) AS total FROM atencao_basica WHERE ibge = 355030 GROUP BY bairro ORDER BY total DESC",
+        "columns": [
+          "bairro",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 31,
+      "elapsed_seconds": 82.23499999998603,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM srag",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 32,
+      "elapsed_seconds": 35.79700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 20,
+        "actual_row_count": 20
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT formatDateTime(dt_notific, '%Y') AS ano, sem_not AS semana, COUNT(*) AS total FROM srag WHERE NOT (dt_notific IS NULL) AND dt_notific <> '1970-01-01' GROUP BY ano, semana ORDER BY ano, semana",
+        "columns": [
+          "ano",
+          "semana",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 33,
+      "elapsed_seconds": 16.90700000000652,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH uf_counts AS (SELECT sg_uf_not AS uf, COUNT(*) AS total FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not) SELECT uf, total FROM uf_counts WHERE total = (SELECT MAX(total) FROM uf_counts)",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 34,
+      "elapsed_seconds": 11.09299999999348,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "SELECT sg_uf_not AS uf, COUNT(*) AS total FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not ORDER BY total DESC",
+        "columns": [
+          "uf",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 35,
+      "elapsed_seconds": 19.32799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(DISTINCT co_mun_not) AS total FROM srag WHERE co_mun_not > 0",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 36,
+      "elapsed_seconds": 25.719000000040978,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT 100.0 * SUM(CASE WHEN hospital = 1 THEN 1 ELSE 0 END) / nullIf(COUNT(*), 0) AS percentual FROM srag",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 38,
+      "elapsed_seconds": 37.20299999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH hospitalizados AS (SELECT COUNT(*) AS total_hospitalizados FROM srag WHERE hospital = 1), hospitalizados_com_obito AS (SELECT COUNT(*) AS total_hospitalizados_com_obito FROM srag WHERE hospital = 1 AND evolucao = 2) SELECT 100.0 * total_hospitalizados_com_obito / nullIf(total_hospitalizados, 0) AS percentual FROM hospitalizados CROSS JOIN hospitalizados_com_obito",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 39,
+      "elapsed_seconds": 30.75,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH total_linhas AS (SELECT COUNT(*) AS total FROM srag), uti_1 AS (SELECT COUNT(*) AS uti_1 FROM srag WHERE uti = 1) SELECT CASE WHEN total.total = 0 THEN NULL ELSE 100.0 * uti_1.uti_1 / nullIf(total.total, 0) END AS percentual FROM total_linhas AS total CROSS JOIN uti_1",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 37,
+      "elapsed_seconds": 14.25,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT COUNT(*) AS total FROM srag WHERE evolucao = 2",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 40,
+      "elapsed_seconds": 26.39000000001397,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "incorrect",
+        "result_correct": false,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH EvolucaoPorUF AS (SELECT sg_uf_not, COUNT(*) AS TotalNotificacoes, countIf(evolucao = 2) AS TotalObitos FROM srag WHERE NOT (sg_uf_not IS NULL) AND sg_uf_not <> '' GROUP BY sg_uf_not) SELECT sg_uf_not AS uf, (100.0 * TotalObitos / TotalNotificacoes) AS percentual FROM EvolucaoPorUF WHERE TotalObitos = (SELECT MAX(TotalObitos) FROM EvolucaoPorUF) ORDER BY percentual DESC",
+        "columns": [
+          "uf",
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 41,
+      "elapsed_seconds": 35.45400000002701,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT countIf(febre = 1) AS febre, countIf(tosse = 1) AS tosse, countIf(garganta = 1) AS garganta, countIf(dispneia = 1) AS dispneia, countIf(diarreia = 1) AS diarreia, countIf(vomito = 1) AS vomito FROM srag",
+        "columns": [
+          "febre",
+          "tosse",
+          "garganta",
+          "dispneia",
+          "diarreia",
+          "vomito"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 42,
+      "elapsed_seconds": 152.84299999999348,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 43,
+      "elapsed_seconds": 46.64000000001397,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH total_linhas AS (SELECT COUNT(*) AS total FROM srag), linhas_com_indicadores AS (SELECT COUNT(*) AS com_indicadores FROM srag WHERE (cardiopati = 1 OR hematologi = 1 OR hepatica = 1 OR asma = 1 OR diabetes = 1 OR neurologic = 1 OR pneumopati = 1 OR imunodepre = 1 OR renal = 1 OR obesidade = 1)) SELECT CASE WHEN total = 0 THEN NULL ELSE 100.0 * com_indicadores / nullIf(total, 0) END AS percentual FROM linhas_com_indicadores CROSS JOIN total_linhas",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 44,
+      "elapsed_seconds": 18.85999999998603,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT countIf(pcr_sars2 = 1 OR pos_pcrflu = 1) AS total FROM srag",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 45,
+      "elapsed_seconds": 47.84400000004098,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH pcr_counts AS (SELECT 'PCR_SARS2' AS agente, COUNT(*) AS total FROM srag WHERE pcr_sars2 = 1 UNION ALL SELECT 'POS_PCRFLU' AS agente, COUNT(*) AS total FROM srag WHERE pos_pcrflu = 1 UNION ALL SELECT 'PCR_VSR' AS agente, COUNT(*) AS total FROM srag WHERE pcr_vsr = 1) SELECT agente, total FROM pcr_counts WHERE total = (SELECT MAX(total) FROM pcr_counts)",
+        "columns": [
+          "agente",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 46,
+      "elapsed_seconds": 61.32799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 47,
+      "elapsed_seconds": 14.172000000020489,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 51,
+      "elapsed_seconds": 14.563000000081956,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(UTI_TOTAL_EXIST) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 48,
+      "elapsed_seconds": 24.92099999997299,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT 100.0 * SUM(LEITOS_SUS) / nullIf(SUM(LEITOS_EXISTENTES), 0) AS percentual FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp)",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 52,
+      "elapsed_seconds": 28.07799999997951,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT 100.0 * SUM(UTI_TOTAL_EXIST) / nullIf(SUM(LEITOS_EXISTENTES), 0) AS percentual FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp)",
+        "columns": [
+          "percentual"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 49,
+      "elapsed_seconds": 31.983999999938533,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 55,
+      "elapsed_seconds": 30.54700000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 50,
+      "elapsed_seconds": 12.39000000001397,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT UF, SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM max_comp) GROUP BY UF ORDER BY UF",
+        "columns": [
+          "UF",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 53,
+      "elapsed_seconds": 41.57900000002701,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH latest_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT DS_TIPO_UNIDADE AS tipo, SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp) AND NOT (DS_TIPO_UNIDADE IS NULL) AND DS_TIPO_UNIDADE <> '' GROUP BY DS_TIPO_UNIDADE HAVING total = (SELECT MAX(total) FROM (SELECT DS_TIPO_UNIDADE, SUM(LEITOS_EXISTENTES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM latest_comp) AND NOT (DS_TIPO_UNIDADE IS NULL) AND DS_TIPO_UNIDADE <> '' GROUP BY DS_TIPO_UNIDADE))",
+        "columns": [
+          "tipo",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 54,
+      "elapsed_seconds": 40.51500000001397,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_fallback",
+        "success": true,
+        "sql": "SELECT SUM(UTI_ADULTO_EXIST) AS UTI_ADULTO_EXIST, SUM(UTI_PEDIATRICO_EXIST) AS UTI_PEDIATRICO_EXIST, SUM(UTI_NEONATAL_EXIST) AS UTI_NEONATAL_EXIST, SUM(UTI_CORONARIANA_EXIST) AS UTI_CORONARIANA_EXIST, SUM(UTI_QUEIMADO_EXIST) AS UTI_QUEIMADO_EXIST FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos)",
+        "columns": [
+          "UTI_ADULTO_EXIST",
+          "UTI_PEDIATRICO_EXIST",
+          "UTI_NEONATAL_EXIST",
+          "UTI_CORONARIANA_EXIST",
+          "UTI_QUEIMADO_EXIST"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 56,
+      "elapsed_seconds": 45.21799999999348,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT TP_GESTAO, COUNT(DISTINCT CNES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM max_comp) AND NOT (TP_GESTAO IS NULL) AND TP_GESTAO <> '' AND NOT (CNES IS NULL) AND CNES <> '' GROUP BY TP_GESTAO HAVING COUNT(DISTINCT CNES) = (SELECT MAX(total) FROM (SELECT COUNT(DISTINCT CNES) AS total FROM leitos WHERE COMP = (SELECT max_comp FROM max_comp) AND NOT (TP_GESTAO IS NULL) AND TP_GESTAO <> '' AND NOT (CNES IS NULL) AND CNES <> '' GROUP BY TP_GESTAO))",
+        "columns": [
+          "TP_GESTAO",
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 57,
+      "elapsed_seconds": 37.25,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1,
+        "actual_row_count": 1
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "llm_grounded",
+        "success": true,
+        "sql": "SELECT SUM(LEITOS_SUS) AS total FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND (TRIM(NATUREZA_JURIDICA) LIKE '2%' OR TRIM(NATUREZA_JURIDICA) LIKE '3%')",
+        "columns": [
+          "total"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 58,
+      "elapsed_seconds": 52.06299999996554,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 59,
+      "elapsed_seconds": 14.452999999979511,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 5,
+        "actual_row_count": 5
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH max_comp AS (SELECT MAX(COMP) AS max_comp FROM leitos) SELECT REGIAO, SUM(LEITOS_EXISTENTES) AS existentes, SUM(LEITOS_SUS) AS sus FROM leitos WHERE COMP = (SELECT max_comp FROM max_comp) GROUP BY REGIAO ORDER BY REGIAO",
+        "columns": [
+          "REGIAO",
+          "existentes",
+          "sus"
+        ],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 60,
+      "elapsed_seconds": 43.42200000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "leitos"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "llm_error",
+        "interpretation_mode": "none",
+        "success": false,
+        "sql": null,
+        "columns": [],
+        "routing_mode": "heuristic_single_dataset"
+      }
+    },
+    {
+      "id": 61,
+      "elapsed_seconds": 88.81199999991804,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "technical_failure",
+        "result_correct": false
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao"
+        ],
+        "sql_generation_mode": "llm_error",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 62,
+      "elapsed_seconds": 74.32900000002701,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 1198,
+        "actual_row_count": 1198
+      },
+      "response": {
+        "datasets": [
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [
+          "srag_ubs_municipio_notificacao"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH srag_agg AS (SELECT co_mun_not AS municipio, COUNT(*) AS notificacoes FROM srag WHERE co_mun_not > 0 GROUP BY co_mun_not), ubs_agg AS (SELECT ibge AS municipio, COUNT(DISTINCT cnes) AS ubs FROM atencao_basica WHERE cnes > 0 GROUP BY ibge) SELECT s.municipio, s.notificacoes, u.ubs FROM srag_agg AS s INNER JOIN ubs_agg AS u ON s.municipio = u.municipio ORDER BY s.notificacoes DESC, s.municipio ASC",
+        "columns": [
+          "municipio",
+          "notificacoes",
+          "ubs"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 63,
+      "elapsed_seconds": 77.23400000005495,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "leitos"
+        ],
+        "relationships": [
+          "vacinacao_leitos_uf"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH vacinacao_agg AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS doses FROM vacinacao WHERE NOT (paciente_endereco_uf IS NULL) AND paciente_endereco_uf <> '' GROUP BY paciente_endereco_uf), leitos_agg AS (SELECT UF, SUM(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND NOT (UF IS NULL) AND UF <> '' GROUP BY UF) SELECT v.uf, v.doses, l.leitos FROM vacinacao_agg AS v JOIN leitos_agg AS l ON v.uf = l.UF WHERE l.leitos > 0",
+        "columns": [
+          "uf",
+          "doses",
+          "leitos"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 64,
+      "elapsed_seconds": 20.67200000002049,
+      "expected_behavior": "answer",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "correct",
+        "result_correct": true,
+        "expected_row_count": 27,
+        "actual_row_count": 27
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "leitos"
+        ],
+        "relationships": [
+          "vacinacao_leitos_uf"
+        ],
+        "sql_generation_mode": "llm",
+        "interpretation_mode": "deterministic_factual",
+        "success": true,
+        "sql": "WITH vacinacao_agg AS (SELECT paciente_endereco_uf AS uf, COUNT(*) AS doses FROM vacinacao WHERE NOT (paciente_endereco_uf IS NULL) AND paciente_endereco_uf <> '' GROUP BY paciente_endereco_uf), leitos_agg AS (SELECT UF, SUM(UTI_TOTAL_EXIST) AS leitos FROM leitos WHERE COMP = (SELECT MAX(COMP) FROM leitos) AND NOT (UF IS NULL) AND UF <> '' GROUP BY UF) SELECT v.uf, v.doses, l.leitos FROM vacinacao_agg AS v JOIN leitos_agg AS l ON v.uf = l.UF WHERE l.leitos > 0",
+        "columns": [
+          "uf",
+          "doses",
+          "leitos"
+        ],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 65,
+      "elapsed_seconds": 0.0,
+      "expected_behavior": "limitation",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "expected_limitation",
+        "result_correct": null
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "none",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 66,
+      "elapsed_seconds": 0.0,
+      "expected_behavior": "limitation",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "expected_limitation",
+        "result_correct": null
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "none",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 67,
+      "elapsed_seconds": 0.0,
+      "expected_behavior": "limitation",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "expected_limitation",
+        "result_correct": null
+      },
+      "response": {
+        "datasets": [
+          "covid-19-vacinacao",
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "none",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    },
+    {
+      "id": 68,
+      "elapsed_seconds": 0.0,
+      "expected_behavior": "limitation",
+      "dataset_selection_exact_match": true,
+      "relationship_selection_exact_match": true,
+      "assessment": {
+        "status": "expected_limitation",
+        "result_correct": null
+      },
+      "response": {
+        "datasets": [
+          "leitos",
+          "surtos-srag",
+          "atencao-basica"
+        ],
+        "relationships": [],
+        "sql_generation_mode": "none",
+        "success": false,
+        "columns": [],
+        "routing_mode": "heuristic_multi_dataset"
+      }
+    }
+  ]
+}

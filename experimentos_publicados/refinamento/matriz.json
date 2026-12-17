@@ -1,0 +1,4469 @@
+{
+  "sqlglot": "30.12.0",
+  "rodadas": {
+    "A": "acuracia_qwen_estruturado_v11_r1.json",
+    "B1": "refinamento_qwen_68_v11_r1.json",
+    "B2": "refinamento_qwen_68_v11_r2.json",
+    "C1": "refinamento_conversacional_r1.json",
+    "C2": "refinamento_conversacional_v2_r1.json",
+    "C3": "refinamento_conversacional_v3_r1.json",
+    "C4": "refinamento_conversacional_v4_r1.json",
+    "C5": "refinamento_conversacional_v5_r1.json"
+  },
+  "acuracia_macro_sql": {
+    "A": 0.9375,
+    "B1": 0.9140625,
+    "B2": 0.9140625,
+    "C1": 0.484375,
+    "C2": 0.59375,
+    "C3": 0.59375,
+    "C4": 0.59375,
+    "C5": 0.34375
+  },
+  "casos": [
+    {
+      "id": 1,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 0,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 0,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": true,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        4
+      ]
+    },
+    {
+      "id": 5,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 0,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": true,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "technical_failure",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        5
+      ]
+    },
+    {
+      "id": 6,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 0,
+      "N": 1,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": true,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": true,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        7
+      ]
+    },
+    {
+      "id": 8,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto",
+        "várias chaves"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 4,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": true,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        8
+      ]
+    },
+    {
+      "id": 9,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Difícil",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "WHERE composto",
+        "várias chaves"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": true,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": true,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        9
+      ]
+    },
+    {
+      "id": 10,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções"
+      ],
+      "B": 1,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        10
+      ]
+    },
+    {
+      "id": 11,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        11
+      ]
+    },
+    {
+      "id": 12,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        12
+      ]
+    },
+    {
+      "id": 13,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": true,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        13
+      ]
+    },
+    {
+      "id": 14,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto",
+        "várias chaves"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 4,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": true,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": true,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        14
+      ]
+    },
+    {
+      "id": 15,
+      "fontes": [
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [],
+      "dominio": "Vacinação",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        15
+      ]
+    },
+    {
+      "id": 16,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 1,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        16
+      ]
+    },
+    {
+      "id": 17,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        17,
+        26
+      ]
+    },
+    {
+      "id": 18,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        18,
+        27
+      ]
+    },
+    {
+      "id": 19,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "WHERE composto"
+      ],
+      "B": 1,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        19
+      ]
+    },
+    {
+      "id": 20,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": 21,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        20,
+        21
+      ]
+    },
+    {
+      "id": 22,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        22
+      ]
+    },
+    {
+      "id": 23,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "WHERE composto"
+      ],
+      "B": 1,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        23
+      ]
+    },
+    {
+      "id": 24,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        24
+      ]
+    },
+    {
+      "id": 25,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Difícil",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "WHERE composto",
+        "várias chaves"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": true,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        25
+      ]
+    },
+    {
+      "id": 26,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        17,
+        26
+      ]
+    },
+    {
+      "id": 27,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        18,
+        27
+      ]
+    },
+    {
+      "id": 28,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "WHERE composto"
+      ],
+      "B": 1,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "incorrect",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        28
+      ]
+    },
+    {
+      "id": 29,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        29
+      ]
+    },
+    {
+      "id": 30,
+      "fontes": [
+        "atencao-basica"
+      ],
+      "relacoes": [],
+      "dominio": "UBS",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        30
+      ]
+    },
+    {
+      "id": 31,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 0,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        31
+      ]
+    },
+    {
+      "id": 32,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções",
+        "várias chaves"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": true,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": true,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        32
+      ]
+    },
+    {
+      "id": 33,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        33
+      ]
+    },
+    {
+      "id": 34,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias projeções"
+      ],
+      "B": 2,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        34
+      ]
+    },
+    {
+      "id": 35,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 1,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        35
+      ]
+    },
+    {
+      "id": 36,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 0,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        36
+      ]
+    },
+    {
+      "id": 37,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 0,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        37
+      ]
+    },
+    {
+      "id": 38,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 0,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        38
+      ]
+    },
+    {
+      "id": 39,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 0,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        39
+      ]
+    },
+    {
+      "id": 40,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "technical_failure",
+        "B2": "technical_failure",
+        "C1": "incorrect",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        40
+      ]
+    },
+    {
+      "id": 41,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 0,
+      "N": 0,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        41
+      ]
+    },
+    {
+      "id": 42,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": true,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "technical_failure",
+        "B1": "technical_failure",
+        "B2": "technical_failure",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        42
+      ]
+    },
+    {
+      "id": 43,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Média",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 0,
+      "N": 0,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        43
+      ]
+    },
+    {
+      "id": 44,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Fácil",
+      "componentes": {
+        "WHERE": 0,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase simples",
+      "adicionais": [],
+      "B": 0,
+      "N": 0,
+      "O": 0,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": false,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": false,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        44
+      ]
+    },
+    {
+      "id": 45,
+      "fontes": [
+        "surtos-srag"
+      ],
+      "relacoes": [],
+      "dominio": "SRAG",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 1,
+      "N": 4,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": true,
+        "Distinção de entidades": false,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": true,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "technical_failure",
+        "B2": "technical_failure",
+        "C1": "technical_failure",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        45
+      ]
+    },
+    {
+      "id": 46,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 1,
+      "N": 1,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        46
+      ]
+    },
+    {
+      "id": 47,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 1,
+      "N": 1,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        47
+      ]
+    },
+    {
+      "id": 48,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 1,
+      "N": 1,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "correct",
+        "C3": "incorrect",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        48
+      ]
+    },
+    {
+      "id": 49,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        49
+      ]
+    },
+    {
+      "id": 50,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 1,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        50
+      ]
+    },
+    {
+      "id": 51,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 1,
+      "N": 1,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        51
+      ]
+    },
+    {
+      "id": 52,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações"
+      ],
+      "B": 1,
+      "N": 1,
+      "O": 1,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "correct",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        52
+      ]
+    },
+    {
+      "id": 53,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        53
+      ]
+    },
+    {
+      "id": 54,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 1,
+      "N": 1,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        54
+      ]
+    },
+    {
+      "id": 55,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        55
+      ]
+    },
+    {
+      "id": 56,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        56
+      ]
+    },
+    {
+      "id": 57,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 1
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 1,
+      "O": 2,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "technical_failure",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        57
+      ]
+    },
+    {
+      "id": 58,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": true,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": true,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "technical_failure",
+        "B2": "technical_failure",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "technical_failure",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        58
+      ]
+    },
+    {
+      "id": 59,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 2,
+      "N": 1,
+      "O": 3,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        59
+      ]
+    },
+    {
+      "id": 60,
+      "fontes": [
+        "leitos"
+      ],
+      "relacoes": [],
+      "dominio": "Leitos",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 1,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 0,
+        "OR/LIKE": 0
+      },
+      "perfil": "Unibase composta",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto",
+        "várias chaves"
+      ],
+      "B": 3,
+      "N": 3,
+      "O": 4,
+      "cobertura": {
+        "Contagem": false,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": true,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": false,
+        "Três fontes": false,
+        "JOIN": false,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        60
+      ]
+    },
+    {
+      "id": 61,
+      "fontes": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relacoes": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 0,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "WHERE composto"
+      ],
+      "B": 3,
+      "N": 2,
+      "O": 1,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": false,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": false,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "correct",
+        "C2": "correct",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        61
+      ]
+    },
+    {
+      "id": 62,
+      "fontes": [
+        "surtos-srag",
+        "atencao-basica"
+      ],
+      "relacoes": [
+        "srag_ubs_municipio_notificacao"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 2,
+        "ORDER BY": 1,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 6,
+      "N": 2,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": true,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "incorrect",
+        "C4": "incorrect",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        62
+      ]
+    },
+    {
+      "id": 63,
+      "fontes": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "relacoes": [
+        "vacinacao_leitos_uf"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 2,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 5,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": true,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "technical_failure",
+        "B2": "technical_failure",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": 64,
+      "fontes": [
+        "covid-19-vacinacao",
+        "leitos"
+      ],
+      "relacoes": [
+        "vacinacao_leitos_uf"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 2,
+        "GROUP BY": 2,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 5,
+      "N": 3,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": true,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "correct",
+        "C4": "correct",
+        "C5": "correct"
+      },
+      "grupo_sql": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": 65,
+      "fontes": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "relacoes": [
+        "srag_leitos_uf_notificacao"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 3,
+        "GROUP BY": 2,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 6,
+      "N": 5,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "technical_failure",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "incorrect",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        65
+      ]
+    },
+    {
+      "id": 66,
+      "fontes": [
+        "surtos-srag",
+        "leitos"
+      ],
+      "relacoes": [
+        "srag_leitos_uf_notificacao"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 3,
+        "GROUP BY": 2,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 6,
+      "N": 5,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": false,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": false,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": true,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": false,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "correct",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "technical_failure",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        66
+      ]
+    },
+    {
+      "id": 67,
+      "fontes": [
+        "atencao-basica",
+        "covid-19-vacinacao"
+      ],
+      "relacoes": [
+        "vacinacao_ubs_uf_residencia"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 1,
+        "GROUP BY": 2,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 1,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções"
+      ],
+      "B": 4,
+      "N": 2,
+      "O": 2,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": false,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": true,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": false,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": false,
+        "JOIN": true,
+        "HAVING": true,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "technical_failure",
+        "B1": "correct",
+        "B2": "correct",
+        "C1": "incorrect",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "incorrect"
+      },
+      "grupo_sql": [
+        67
+      ]
+    },
+    {
+      "id": 68,
+      "fontes": [
+        "surtos-srag",
+        "atencao-basica",
+        "leitos"
+      ],
+      "relacoes": [
+        "srag_ubs_municipio_notificacao",
+        "ubs_leitos_municipio"
+      ],
+      "dominio": "Integração",
+      "nivel": "Extra",
+      "componentes": {
+        "WHERE": 5,
+        "GROUP BY": 3,
+        "ORDER BY": 0,
+        "LIMIT": 0,
+        "JOIN": 2,
+        "OR/LIKE": 0
+      },
+      "perfil": "Multibase",
+      "adicionais": [
+        "várias agregações",
+        "várias projeções",
+        "WHERE composto"
+      ],
+      "B": 10,
+      "N": 10,
+      "O": 3,
+      "cobertura": {
+        "Contagem": true,
+        "Contagem condicional": false,
+        "Distinção de entidades": true,
+        "Soma": true,
+        "Filtro WHERE": true,
+        "Agrupamento": true,
+        "Múltiplas chaves": false,
+        "Divisão": true,
+        "Subtração": false,
+        "Percentual (escala 100)": false,
+        "Razão na saída sem escala": false,
+        "Intervalos ou categorias (multiIf)": false,
+        "Extremo de medida": false,
+        "Última competência": true,
+        "Série por ano/mês ou semana": false,
+        "Ordenação explícita": false,
+        "Mais de um SELECT": true,
+        "CTE": true,
+        "União": false,
+        "Integração": true,
+        "Três fontes": true,
+        "JOIN": true,
+        "HAVING": true,
+        "LIMIT": false,
+        "Janela": false
+      },
+      "resultados": {
+        "A": "technical_failure",
+        "B1": "technical_failure",
+        "B2": "technical_failure",
+        "C1": "technical_failure",
+        "C2": "incorrect",
+        "C3": "technical_failure",
+        "C4": "technical_failure",
+        "C5": "technical_failure"
+      },
+      "grupo_sql": [
+        68
+      ]
+    }
+  ]
+}
